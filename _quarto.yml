@@ -83,6 +83,9 @@ format:
     filters:
       - compact-tables.lua
     include-in-header: table-math-config.html
+    include-after-body:
+      text: |
+        <script defer src="/Regression/assets/melon-tracker.js" data-book="regression-analysis"></script>
     mainfont: Georgia
     monofont: Fira Code
     highlight-style: arrow
