@@ -1,0 +1,32 @@
+# Preface {.unnumbered}
+
+This book grew out of lectures on regression given to M.Sc. and Ph.D. students at the College of Agriculture, Vellayani. Two groups of students attend these lectures. The first group, students of Agricultural Statistics, need the theory: they must be able to derive the least squares estimator, prove the Gauss–Markov theorem and explain why the residual mean square is unbiased for $\sigma^2$. The second group, students of agronomy, soil science, plant breeding, agricultural economics and extension, need to fit models to their own thesis data and to defend those models before an advisory committee. Both groups need the same core ideas, but at different depths.
+
+The book is written for both groups. Derivations are given in full, but each one is separated from the worked example that follows it, so that a reader who wants only the method can move straight to the example and the R code. Callout boxes marked **Note** highlight points that are frequently misunderstood, and boxes marked **Historical Insights** describe how the methods came to be.
+
+The handwritten lecture notes on the matrix theory of regression, the Gauss–Markov theorem, standardized coefficients, the analysis of variance for regression and the influence diagnostics (Cook's distance, DFBETAS, DFFITS, COVRATIO and PRESS) form the backbone of Chapters 4 to 9. The worked example on twelve observations with two regressors that runs through those notes is used throughout the book, so the reader sees one data set analysed from every angle.
+
+### What this book covers
+
+-   Correlation: simple, grouped, biserial, rank, partial and multiple, with their tests.
+-   Simple and multiple linear regression by least squares, in scalar and matrix form.
+-   Maximum likelihood estimation and the Gauss–Markov theorem.
+-   Standardized regression coefficients by unit normal and unit length scaling.
+-   Tests of significance, confidence intervals and regions, $R^2$ and adjusted $R^2$, sub-hypothesis testing and restricted least squares.
+-   Residual analysis, tests for normality and constant variance, lack of fit and pure error.
+-   Leverage and influence: hat values, Cook's $D$, DFBETAS, DFFITS, COVRATIO and PRESS.
+-   Autocorrelation and the Durbin–Watson test; multicollinearity and its remedies.
+-   Weighted least squares, heteroscedastic models and the Box–Cox family of transformations.
+-   Polynomial regression with orthogonal polynomials, economic and optimal doses.
+-   Indicator (dummy) variables; forward, backward, stepwise and stagewise selection.
+-   Least median of squares and robust regression.
+-   Nonlinear models: exponential, power and growth curves, and nonlinear least squares.
+
+### Acknowledgements
+
+The author thanks the students of the Department of Agricultural Statistics, College of Agriculture, Vellayani, whose lecture notes and questions shaped this book, and the College for fostering an environment that encourages the open sharing of teaching material.
+
+Dr. Pratheesh P. Gopinath\
+Department of Agricultural Statistics\
+College of Agriculture, Vellayani\
+Kerala Agricultural University

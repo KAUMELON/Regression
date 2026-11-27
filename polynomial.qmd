@@ -1,0 +1,340 @@
+# Polynomial Regression, Orthogonal Polynomials and Optimum Doses {#sec-polynomial}
+
+```{r}
+#| include: false
+library(knitr)
+f3 <- function(x, d = 3) formatC(x, format = "f", digits = d)
+sci <- function(x, d = 3) { e <- floor(log10(abs(x))); paste0(formatC(x / 10^e, format = "f", digits = d), "\\times10^{", e, "}") }
+nd <- read.csv("csv/ndose.csv")
+fq <- lm(yield ~ N + I(N^2), data = nd)
+fsat <- lm(yield ~ factor(N), data = nd)
+lof2 <- anova(fq, fsat)
+b <- coef(fq)
+xopt <- -b[2] / (2 * b[3]); ymax <- b[1] + b[2] * xopt + b[3] * xopt^2
+py <- 23000; px <- 13; ratio <- px / py
+xeco <- (ratio - b[2]) / (2 * b[3]); yeco <- b[1] + b[2] * xeco + b[3] * xeco^2
+means <- as.numeric(tapply(nd$yield, nd$N, mean)); r <- 3
+P <- cbind(L = c(-5, -3, -1, 1, 3, 5), Q = c(5, -1, -4, -4, -1, 5),
+           C = c(-5, 7, 4, -4, -7, 5), Qr = c(1, -3, 2, 2, -3, 1), Qn = c(-1, 5, -10, 10, -5, 1))
+SP <- colSums(P * means); SP2 <- colSums(P^2); SScomp <- r * SP^2 / SP2
+SStrt <- r * sum((means - mean(nd$yield))^2)
+SSerr <- sum(resid(fsat)^2); MSerr <- SSerr / 12
+```
+
+When the relation between $y$ and $x$ is curved, but the curvature is smooth and the range of $x$ is limited, a **polynomial** in $x$ is often an adequate empirical model. Yield response to fertilizer, irrigation, plant density and seed rate typically rises, levels off and may fall (diminishing returns), a shape well described by a quadratic. Although the fitted curve is not a straight line, the polynomial model is **linear in the parameters**, so all the theory of the previous chapters applies [@Draper1998; @Montgomery2021; @Gomez1984].
+
+## Polynomial models
+
+The $k$th degree polynomial in one variable is
+
+$$y=\beta_0+\beta_1x+\beta_2x^2+\cdots+\beta_kx^k+\varepsilon.$$ {#eq-poly-model}
+
+Setting $x_j=x^j$ turns it into a multiple linear regression, so $\hat{\boldsymbol\beta}=(\mathbf X'\mathbf X)^{-1}\mathbf X'\mathbf y$ with $\mathbf X$ having columns $\mathbf 1,\mathbf x,\mathbf x^2,\ldots,\mathbf x^k$. The second degree (quadratic) model
+
+$$y=\beta_0+\beta_1x+\beta_2x^2+\varepsilon$$ {#eq-poly-quad}
+
+is the most widely used. $\beta_1$ is the linear effect and $\beta_2$ the quadratic effect (curvature): $\beta_2<0$ gives a curve that is concave downwards with a maximum, $\beta_2>0$ a curve with a minimum.
+
+[**Guidelines for polynomial fitting**]{.underline}
+
+1.  **Order**: keep the order as low as possible. A polynomial of degree $n-1$ passes through all $n$ points but is useless. Transformations or nonlinear models (@sec-nonlinear) are often better than high-order polynomials. Rarely use more than degree 3.
+2.  **Model building**: either increase the order until the highest term is non-significant (forward selection), or start with a high order and delete non-significant terms from the top (backward elimination). The two need not agree.
+3.  **Hierarchy**: if $x^2$ is in the model, $x$ should be too, because the model should be invariant to shifting the origin of $x$.
+4.  **Ill-conditioning**: $x$, $x^2$, $x^3$ are highly correlated when the range of $x$ is narrow relative to its mean. **Centering** $x$ (using $x-\bar x$) or using orthogonal polynomials removes this non-essential collinearity.
+5.  **Extrapolation**: polynomials behave wildly outside the range of the data. A fitted quadratic predicts negative yields at high doses.
+
+::: {#exm-poly-quad}
+The replicated nitrogen trial of @exm-res-lof showed significant lack of fit for a straight line. Fit a quadratic and test it.
+
+**Solution**
+
+The quadratic fit is
+
+$$\hat y=`r f3(b[1],4)`+`r f3(b[2],5)`N`r sci(b[3])`N^2,$$
+
+with $R^2=`r f3(summary(fq)$r.squared,4)`$. Both $\hat\beta_1$ ($t=`r f3(summary(fq)$coef[2,3],2)`$) and $\hat\beta_2$ ($t=`r f3(summary(fq)$coef[3,3],2)`$) are highly significant. The lack of fit test now gives $F=`r f3(lof2$F[2],3)`$ on (3, 12) df ($p=`r f3(lof2[2,"Pr(>F)"],3)`$), which is not significant: the quadratic adequately describes the response.
+:::
+
+## Orthogonal polynomials {#sec-poly-orth}
+
+Fitting $1,x,x^2,\ldots$ directly has two drawbacks: the columns are highly correlated, and adding a higher-order term changes all the lower-order coefficients, so the model must be refitted. Both are avoided by using **orthogonal polynomials**:
+
+$$y_i=\alpha_0P_0(x_i)+\alpha_1P_1(x_i)+\alpha_2P_2(x_i)+\cdots+\alpha_kP_k(x_i)+\varepsilon_i,$$ {#eq-poly-orth}
+
+where $P_j(x)$ is a polynomial of degree $j$ and the polynomials are orthogonal over the design points:
+
+$$\sum_{i=1}^nP_j(x_i)=0\ (j\ge1),\qquad \sum_{i=1}^nP_j(x_i)P_l(x_i)=0\ (j\neq l),\qquad P_0(x)=1.$$
+
+Then $\mathbf X'\mathbf X$ is **diagonal**, and
+
+$$\hat\alpha_j=\frac{\sum_{i=1}^nP_j(x_i)y_i}{\sum_{i=1}^nP_j^2(x_i)},\qquad SS(\hat\alpha_j)=\frac{\left[\sum_iP_j(x_i)y_i\right]^2}{\sum_iP_j^2(x_i)},\qquad V(\hat\alpha_j)=\frac{\sigma^2}{\sum_iP_j^2(x_i)}.$$ {#eq-poly-alpha}
+
+The estimates are uncorrelated, adding a term of higher degree does not alter the earlier estimates, and the regression sum of squares splits into independent single-degree-of-freedom components (linear, quadratic, cubic, ...), each tested by $F=SS(\hat\alpha_j)/MS_{Res}$.
+
+[**Equally spaced levels**]{.underline}
+
+When the $n$ levels of $x$ are equally spaced with interval $d$, write $u=(x-\bar x)/d$. The orthogonal polynomials are
+
+$$\begin{aligned}
+P_1(x)&=\lambda_1u,\\
+P_2(x)&=\lambda_2\left[u^2-\frac{n^2-1}{12}\right],\\
+P_3(x)&=\lambda_3\left[u^3-u\left(\frac{3n^2-7}{20}\right)\right],\\
+P_4(x)&=\lambda_4\left[u^4-u^2\left(\frac{3n^2-13}{14}\right)+\frac{3(n^2-1)(n^2-9)}{560}\right],
+\end{aligned}$$ {#eq-poly-pj}
+
+where the constants $\lambda_j$ are chosen to make all values integers. These values are tabulated (@tbl-poly-coef) and are widely used for partitioning treatment sums of squares in quantitative factor experiments.
+
+: Orthogonal polynomial coefficients for equally spaced levels {#tbl-poly-coef .bordered}
+
+| Levels | Degree | Coefficients | $\sum P^2$ | $\lambda$ |
+|:---:|:---:|:---|:---:|:---:|
+| 3 | 1 | $-1,\ 0,\ 1$ | 2 | 1 |
+|  | 2 | $1,\ -2,\ 1$ | 6 | 3 |
+| 4 | 1 | $-3,\ -1,\ 1,\ 3$ | 20 | 2 |
+|  | 2 | $1,\ -1,\ -1,\ 1$ | 4 | 1 |
+|  | 3 | $-1,\ 3,\ -3,\ 1$ | 20 | 10/3 |
+| 5 | 1 | $-2,\ -1,\ 0,\ 1,\ 2$ | 10 | 1 |
+|  | 2 | $2,\ -1,\ -2,\ -1,\ 2$ | 14 | 1 |
+|  | 3 | $-1,\ 2,\ 0,\ -2,\ 1$ | 10 | 5/6 |
+|  | 4 | $1,\ -4,\ 6,\ -4,\ 1$ | 70 | 35/12 |
+| 6 | 1 | $-5,\ -3,\ -1,\ 1,\ 3,\ 5$ | 70 | 2 |
+|  | 2 | $5,\ -1,\ -4,\ -4,\ -1,\ 5$ | 84 | 3/2 |
+|  | 3 | $-5,\ 7,\ 4,\ -4,\ -7,\ 5$ | 180 | 5/3 |
+|  | 4 | $1,\ -3,\ 2,\ 2,\ -3,\ 1$ | 28 | 7/12 |
+|  | 5 | $-1,\ 5,\ -10,\ 10,\ -5,\ 1$ | 252 | 21/10 |
+
+When each level is replicated $r$ times, the computations use the level means $\bar y_i$ and are multiplied by $r$: $SS_j=r\left(\sum P_j\bar y_i\right)^2/\sum P_j^2$.
+
+::: {#exm-poly-orth}
+In the nitrogen trial (six equally spaced doses 0, 40, ..., 200 kg/ha; $r=3$), partition the dose sum of squares into linear, quadratic, cubic, quartic and quintic components.
+
+**Solution**
+
+The dose means are $`r paste(f3(means), collapse=",\\ ")`$. Using the six-level coefficients of @tbl-poly-coef:
+
+```{r}
+#| echo: false
+#| label: tbl-poly-part
+#| tbl-cap: "Partition of the dose sum of squares by orthogonal polynomials"
+dfp <- data.frame(Source = c("Doses", "\\ \\ Linear", "\\ \\ Quadratic", "\\ \\ Cubic", "\\ \\ Quartic", "\\ \\ Quintic", "Error", "Total"),
+  sumPy = c("", f3(SP, 3), "", ""), SS = f3(c(SStrt, SScomp, SSerr, SStrt + SSerr), 4),
+  df = c(5, 1, 1, 1, 1, 1, 12, 17),
+  F = c(f3((SStrt / 5) / MSerr, 2), f3(SScomp / MSerr, 2), "", ""))
+names(dfp) <- c("Source", "$\\sum P_j\\bar y$", "SS", "df", "$F$")
+kable(dfp, align = "lcccc", escape = FALSE)
+```
+
+For example, the linear component is $SS_L=3(`r f3(SP[1],3)`)^2/70=`r f3(SScomp[1],4)`$. The five components add up to the dose SS (`r f3(SStrt,4)`). With $MS_{Error}=`r f3(MSerr,5)`$ and $F_{0.05}(1,12)=`r f3(qf(.95,1,12),2)`$, the linear and quadratic components are significant and the higher-order components are not: the response is adequately described by a quadratic, in agreement with @exm-poly-quad.
+:::
+
+## Optimum and economic doses {#sec-poly-dose}
+
+For the quadratic response $\hat y=b_0+b_1x+b_2x^2$ with $b_2<0$:
+
+[**Physical (technical) optimum**]{.underline}
+
+The dose giving maximum yield satisfies $d\hat y/dx=b_1+2b_2x=0$:
+
+$$x_{\max}=-\frac{b_1}{2b_2},\qquad \hat y_{\max}=b_0-\frac{b_1^2}{4b_2}.$$ {#eq-poly-xmax}
+
+The second derivative $2b_2<0$ confirms a maximum.
+
+[**Economic optimum dose**]{.underline}
+
+The farmer's aim is maximum profit, not maximum yield. With price $p_y$ per unit of produce and cost $p_x$ per unit of input, profit (above other costs) is $\pi=p_y\hat y-p_xx$. Setting $d\pi/dx=0$:
+
+$$p_y(b_1+2b_2x)=p_x\quad\Rightarrow\quad x^*=\frac{p_x/p_y-b_1}{2b_2}.$$ {#eq-poly-xeco}
+
+At $x^*$ the **marginal product** $d\hat y/dx$ equals the **price ratio** $p_x/p_y$: the last unit of input just pays for itself. Since $p_x/p_y>0$ and $b_2<0$, $x^*<x_{\max}$. The economic optimum is less sensitive to the exact curve than the physical optimum, because the profit curve is flat near its maximum.
+
+::: {#exm-poly-dose}
+For the quadratic response of @exm-poly-quad (yield in t/ha, N in kg/ha), find the physical optimum dose and the economic optimum dose when paddy sells at Rs 23,000 per tonne and nitrogen costs Rs 13 per kg.
+
+**Solution**
+
+By @eq-poly-xmax,
+
+$$x_{\max}=-\frac{`r f3(b[2],5)`}{2(`r sci(b[3])`)}=`r f3(xopt,1)`\ \text{kg N/ha},\qquad\hat y_{\max}=`r f3(ymax,3)`\ \text{t/ha}.$$
+
+The price ratio is $p_x/p_y=13/23000=`r sci(ratio)`$ t per kg. By @eq-poly-xeco,
+
+$$x^*=\frac{`r sci(ratio)`-`r f3(b[2],5)`}{2(`r sci(b[3])`)}=`r f3(xeco,1)`\ \text{kg N/ha},$$
+
+with expected yield `r f3(yeco,3)` t/ha. Reducing N from `r round(xopt)` to `r round(xeco)` kg/ha costs only `r f3(1000*(ymax-yeco),1)` kg/ha of grain while saving `r round(xopt-xeco)` kg of N.
+:::
+
+::: {.callout-important title="Note"}
+The quadratic forces a symmetric response around the maximum, and often overestimates the optimum dose. Other response functions used in fertilizer research are the **square-root** model $y=b_0+b_1\sqrt x+b_2x$, the **Mitscherlich** (exponential) model $y=A(1-e^{-c(x+b)})$ [@Mitscherlich1909], and the **linear-plateau** model. The latter two are nonlinear (@sec-nonlinear). When two or more quantitative factors are studied together (for example N and K), a second-order **response surface** $y=\beta_0+\sum\beta_ix_i+\sum\beta_{ii}x_i^2+\sum\sum\beta_{ij}x_ix_j+\varepsilon$ is fitted, and its stationary point is found by solving the equations $\partial\hat y/\partial x_i=0$.
+:::
+
+## R practical
+
+```{r}
+#| echo: true
+nd <- read.csv("csv/ndose.csv")
+q  <- lm(yield ~ N + I(N^2), data = nd)        # raw quadratic
+summary(q)
+anova(q, lm(yield ~ factor(N), data = nd))     # lack of fit of the quadratic
+
+# Orthogonal polynomials: poly() and contr.poly()
+qo <- lm(yield ~ poly(N, 2), data = nd)
+summary(qo)$coef                               # uncorrelated estimates
+contr.poly(6)                                  # normalized coefficients for 6 levels
+
+# Partition of dose SS into polynomial components
+nd$Nf <- factor(nd$N); contrasts(nd$Nf) <- contr.poly(6)
+summary(aov(yield ~ Nf, data = nd),
+        split = list(Nf = list(Linear = 1, Quadratic = 2, Cubic = 3, Quartic = 4, Quintic = 5)))
+
+# Optimum doses
+b <- coef(q); px <- 13; py <- 23000
+c(physical = unname(-b[2] / (2 * b[3])),
+  economic = unname((px / py - b[2]) / (2 * b[3])))
+```
+
+```{r}
+#| echo: true
+#| label: fig-poly-curve
+#| fig-cap: "Quadratic nitrogen response with physical (dashed) and economic (dotted) optimum doses"
+plot(yield ~ N, data = nd, pch = 19, col = "darkgreen",
+     xlab = "Nitrogen (kg/ha)", ylab = "Grain yield (t/ha)")
+xx <- seq(0, 200, 1); lines(xx, predict(q, data.frame(N = xx)), lwd = 2)
+abline(v = -b[2] / (2 * b[3]), lty = 2); abline(v = (px / py - b[2]) / (2 * b[3]), lty = 3)
+```
+
+::: {.callout-caution title="Historical Insights"}
+**Fisher, Yates and orthogonal polynomials**
+
+Tables of orthogonal polynomial coefficients were published by R. A. Fisher in 1921 for the analysis of the Broadbalk wheat yields [@Fisher1921], and later extended by Fisher and Yates in their *Statistical Tables for Biological, Agricultural and Medical Research* (1938). Before computers, orthogonal polynomials turned the formidable task of fitting a cubic into a few additions and multiplications. The economics of fertilizer response, including the economic optimum dose, was developed by Earl Heady and John Dillon at Iowa State in the 1950s and became the basis of fertilizer recommendations worldwide.
+:::
+
+::: {.callout-tip title="Quotes to Inspire"}
+**"With four parameters I can fit an elephant, and with five I can make him wiggle his trunk."**\
+**- John von Neumann**
+:::
+
+## Chapter Summary
+
+### Fill in the blanks {.unnumbered}
+
+Answers are given at the end of the chapter.
+
+1. A polynomial regression model is linear in the __________.
+
+2. In $y=\beta_0+\beta_1x+\beta_2x^2+\varepsilon$, $\beta_2<0$ gives a curve with a __________.
+
+3. If $x^2$ is in a polynomial model, $x$ should also be included; this is the principle of __________.
+
+4. The collinearity between $x$ and $x^2$ can be reduced by __________ $x$.
+
+5. With orthogonal polynomials, the matrix $\mathbf X'\mathbf X$ is __________.
+
+6. The estimate of the $j$th orthogonal polynomial coefficient is $\hat\alpha_j=$ __________.
+
+7. The linear coefficients for four equally spaced levels are __________.
+
+8. The dose giving maximum yield in a quadratic response is __________.
+
+9. At the economic optimum, the marginal product equals the __________.
+
+10. The economic optimum dose is always __________ than the physical optimum.
+
+### Short-answer questions {.unnumbered}
+
+1. Why is a polynomial model called a linear model?
+
+2. State the guidelines for fitting polynomial models.
+
+3. What is ill-conditioning in polynomial regression and how is it overcome?
+
+4. What are orthogonal polynomials? State their advantages.
+
+5. Write the orthogonal polynomials of degree 1 and 2 for equally spaced levels.
+
+6. How is a treatment sum of squares partitioned into polynomial components?
+
+7. Derive the physical optimum dose for a quadratic response.
+
+8. Derive the economic optimum dose.
+
+9. Why is the economic optimum smaller than the physical optimum?
+
+10. Name other response functions used in fertilizer experiments.
+
+### Numerical and conceptual questions {.unnumbered}
+
+Answers are given at the end of the chapter.
+
+1. A quadratic response is $\hat y=2.5+0.04x-0.0001x^2$ (t/ha, kg/ha). Find the physical optimum dose and maximum yield.
+
+2. For Question 1, with output price Rs 20,000/t and input cost Rs 20/kg, find the economic optimum.
+
+3. Four equally spaced doses with $r=4$ gave means 20, 28, 33, 35. Compute the linear and quadratic sums of squares.
+
+4. For Question 3, verify that the linear, quadratic and cubic SS add to the dose SS.
+
+5. Write the coefficients of $P_1$ and $P_2$ for five levels and verify orthogonality.
+
+6. If $\hat y=10+3x-0.5x^2$, what is the marginal product at $x=2$?
+
+7. Why should a fitted quadratic not be used to predict at doses beyond the experimental range?
+
+8. Using @eq-poly-pj, derive the quadratic coefficients for three levels.
+
+### Important formulae {.unnumbered}
+
+Quadratic model:
+
+$$
+y=\beta_0+\beta_1x+\beta_2x^2+\varepsilon
+$$
+
+Orthogonal polynomial estimates and sums of squares:
+
+$$
+\hat\alpha_j=\frac{\sum P_j(x_i)y_i}{\sum P_j^2(x_i)},\qquad SS_j=\frac{(\sum P_jy_i)^2}{\sum P_j^2}
+$$
+
+Orthogonal polynomials for equally spaced levels:
+
+$$
+P_1=\lambda_1u,\qquad P_2=\lambda_2\left[u^2-\frac{n^2-1}{12}\right],\qquad u=\frac{x-\bar x}d
+$$
+
+Optimum doses:
+
+$$
+x_{\max}=-\frac{b_1}{2b_2},\qquad x^*=\frac{p_x/p_y-b_1}{2b_2}
+$$
+
+### Quick revision {.unnumbered}
+
+-   Polynomials → linear in parameters; keep low order; respect hierarchy.
+-   Centering or orthogonal polynomials → remove collinearity among powers.
+-   Orthogonal polynomials → diagonal $\mathbf X'\mathbf X$, independent single-df SS components.
+-   Physical optimum → $-b_1/2b_2$; economic optimum → marginal product = price ratio.
+-   Do not extrapolate polynomials.
+
+### Answers to fill in the blanks {.unnumbered}
+
+::: {.answer-key}
+`1.` Parameters `2.` Maximum `3.` Hierarchy `4.` Centering `5.` Diagonal `6.` $\sum P_jy/\sum P_j^2$ `7.` $-3,\ -1,\ 1,\ 3$ `8.` $-b_1/(2b_2)$ `9.` Price ratio ($p_x/p_y$) `10.` Smaller
+:::
+
+### Solutions to numerical and conceptual questions {.unnumbered}
+
+1.  $x_{\max}=0.04/0.0002=200$ kg/ha; $\hat y_{\max}=2.5+8-4=6.5$ t/ha (@eq-poly-xmax).
+
+2.  $p_x/p_y=20/20000=0.001$; $x^*=(0.001-0.04)/(-0.0002)=195$ kg/ha (@eq-poly-xeco).
+
+3.  $\sum P_1\bar y=-60-28+33+105=50$, $SS_L=4(50)^2/20=500$; $\sum P_2\bar y=20-28-33+35=-6$, $SS_Q=4(36)/4=36$.
+
+4.  $\sum P_3\bar y=-20+84-99+35=0$, $SS_C=0$. Dose SS $=4\sum(\bar y-29)^2=4(81+1+16+36)=536=500+36+0$.
+
+5.  $P_1=(-2,-1,0,1,2)$, $P_2=(2,-1,-2,-1,2)$; $\sum P_1=\sum P_2=0$ and $\sum P_1P_2=-4+1+0-1+4=0$.
+
+6.  $d\hat y/dx=3-x=1$ at $x=2$.
+
+7.  The quadratic is an empirical approximation within the range; beyond it the curve falls symmetrically and can predict negative yields.
+
+8.  $n=3$, $u=-1,0,1$, $(n^2-1)/12=2/3$: $u^2-2/3=1/3,\ -2/3,\ 1/3$; with $\lambda_2=3$: $1,\ -2,\ 1$.

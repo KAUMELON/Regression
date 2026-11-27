@@ -1,0 +1,290 @@
+# Multicollinearity {#sec-multicollinearity}
+
+```{r}
+#| include: false
+library(knitr)
+f3 <- function(x, d = 3) formatC(x, format = "f", digits = d)
+rc <- read.csv("csv/ricecomp.csv")
+fit <- lm(yield ~ ., data = rc)
+vif <- car::vif(fit)
+R <- cor(rc[, -1]); ev <- eigen(R)$values; kappa <- max(ev) / min(ev)
+fit2 <- lm(yield ~ height + prodtill + panicle + grains, data = rc)
+s1 <- summary(fit)$coef
+```
+
+The least squares estimator requires $\mathbf X'\mathbf X$ to be non-singular. When there are **exact** linear relations among the columns of $\mathbf X$ (for example, a regressor that is the sum of two others), $\mathbf X'\mathbf X$ is singular and $\boldsymbol\beta$ cannot be estimated uniquely. This is **perfect multicollinearity**. Far more common in practice is **near multicollinearity**: the regressors are so strongly interrelated that $\mathbf X'\mathbf X$ is nearly singular. The estimates can then be computed, but they are imprecise and unstable [@Montgomery2021; @Belsley1980; @Chatterjee2012]. In agricultural research, yield component analysis is a classic setting: tiller number and productive tiller number, plant height and panicle length, or rainfall and number of rainy days move together.
+
+## Sources of multicollinearity
+
+-   **The data collection method**: sampling only a limited region of the regressor space, for example farms where high N is always accompanied by high P.
+-   **Constraints in the population**: in a crop, the number of productive tillers cannot exceed the number of tillers, and the two are strongly related biologically.
+-   **Model specification**: polynomial terms ($x$ and $x^2$ when $x$ has a small range), interaction terms.
+-   **Over-defined models**: more regressors than the data can support ($p$ close to $n$).
+-   **Time series** in which several regressors share a common trend.
+
+## Effects of multicollinearity
+
+Write $\mathbf X'\mathbf X$ in correlation form (@sec-standardized). The $j$th diagonal element of $(\mathbf W'\mathbf W)^{-1}$ is
+
+$$C_{jj}=\frac1{1-R_j^2},$$
+
+where $R_j^2$ is the coefficient of determination of the regression of $x_j$ on all the other regressors. Hence, in the original units,
+
+$$V(\hat\beta_j)=\frac{\sigma^2}{S_{jj}}\cdot\frac1{1-R_j^2}.$$ {#eq-mc-var}
+
+As $x_j$ becomes more nearly a linear combination of the other regressors, $R_j^2\to1$ and $V(\hat\beta_j)\to\infty$. The consequences are:
+
+1.  **Large variances and covariances** of the estimates; wide confidence intervals.
+2.  **Unstable estimates**: small changes in the data (deleting a few observations, adding a regressor) produce large changes in the coefficients.
+3.  **Wrong signs**: coefficients may have signs contrary to theory or experience.
+4.  **Insignificant $t$ values despite a significant overall $F$ and high $R^2$**: jointly the regressors explain $y$ well, but the data cannot separate their individual effects.
+5.  The expected squared distance from $\hat{\boldsymbol\beta}$ to $\boldsymbol\beta$ is large: $E\left(\|\hat{\boldsymbol\beta}-\boldsymbol\beta\|^2\right)=\sigma^2\operatorname{tr}(\mathbf X'\mathbf X)^{-1}=\sigma^2\sum_j1/\lambda_j$, which explodes when any eigenvalue $\lambda_j$ is near zero.
+
+::: {.callout-important title="Note"}
+Multicollinearity does **not** bias the estimates and need not harm **prediction**, provided new observations follow the same pattern of interrelation among the regressors as the sample. It is a problem of *interpretation* and *precision* of individual coefficients, and of prediction outside the pattern of the data.
+:::
+
+## Detecting multicollinearity
+
+[**1. Examination of the correlation matrix**]{.underline}
+
+Large pairwise correlations ($|r_{ij}|>0.8$) between regressors indicate collinearity. However, near-dependence among three or more regressors can exist even when no pairwise correlation is large, so this check is not sufficient.
+
+[**2. Variance inflation factors**]{.underline}
+
+$$VIF_j=C_{jj}=\frac1{1-R_j^2}.$$ {#eq-mc-vif}
+
+$VIF_j$ is the factor by which the variance of $\hat\beta_j$ is inflated relative to the case of orthogonal regressors. A VIF exceeding 10 (some authors use 5) indicates that the coefficient is poorly estimated. **Tolerance** $=1-R_j^2=1/VIF_j$.
+
+[**3. Eigensystem analysis of $\mathbf X'\mathbf X$**]{.underline}
+
+Let $\lambda_1\ge\lambda_2\ge\cdots\ge\lambda_k$ be the eigenvalues of $\mathbf X'\mathbf X$ in correlation form. One or more small eigenvalues indicate near-linear dependencies. The **condition number** and **condition indices** are
+
+$$\kappa=\frac{\lambda_{\max}}{\lambda_{\min}},\qquad \kappa_j=\frac{\lambda_{\max}}{\lambda_j}.$$ {#eq-mc-kappa}
+
+$\kappa<100$: no serious problem; $100\le\kappa\le1000$: moderate to strong multicollinearity; $\kappa>1000$: severe multicollinearity. (Belsley, Kuh and Welsch use the square roots, with critical values of about 10 and 30.) The number of large condition indices equals the number of near-dependencies, and the corresponding eigenvectors show which regressors are involved: if $\lambda_j\approx0$ with eigenvector $\mathbf t_j$, then $\mathbf W\mathbf t_j\approx\mathbf 0$.
+
+[**4. Other indicators**]{.underline}
+
+-   The determinant $|\mathbf W'\mathbf W|=\prod\lambda_j$ lies between 0 (exact dependence) and 1 (orthogonal regressors).
+-   A significant overall $F$ with no significant $t$ values.
+-   Coefficients with unexpected signs or magnitudes.
+-   **Klein's rule**: multicollinearity is troublesome if any $R_j^2$ exceeds the $R^2$ of the regression of $y$ on all regressors.
+-   **Variance decomposition proportions** [@Belsley1980]: the proportion of each $V(\hat\beta_j)$ associated with each eigenvalue; two or more coefficients with high proportions (>0.5) on the same small eigenvalue are involved in the same dependency.
+
+::: {#exm-mc-rice}
+Rice grain yield (g/hill) was regressed on plant height (cm), tillers per hill, productive tillers per hill, panicle length (cm) and grains per panicle for 25 hills (`csv/ricecomp.csv`). Examine the regression for multicollinearity.
+
+**Solution**
+
+The full fit gives $R^2=`r f3(summary(fit)$r.squared)`$ and overall $F=`r f3(summary(fit)$fstatistic[1],2)`$ (highly significant), but the coefficients of tillers and productive tillers are `r f3(s1["tillers",1])` ($t=`r f3(s1["tillers",3],2)`$) and `r f3(s1["prodtill",1])` ($t=`r f3(s1["prodtill",3],2)`$): neither is significant and tillers even has a negative sign, although both are known to raise yield. Their standard errors are very large. The correlation between tillers and productive tillers is `r f3(cor(rc$tillers, rc$prodtill))`.
+
+```{r}
+#| echo: false
+#| label: tbl-mc-vif
+#| tbl-cap: "Variance inflation factors and eigenvalues of the correlation matrix of regressors"
+kable(data.frame(Regressor = names(vif), VIF = f3(vif, 2), `$R_j^2$` = f3(1 - 1 / vif, 4),
+                 Eigenvalue = f3(ev, 4), `Condition index` = f3(max(ev) / ev, 1), check.names = FALSE),
+      align = "lcccc", escape = FALSE)
+```
+
+The VIFs of tillers and productive tillers are about `r round(vif["tillers"])` (@tbl-mc-vif), far above 10. The smallest eigenvalue is `r f3(min(ev),4)`, giving a condition number $\kappa=`r f3(max(ev),3)`/`r f3(min(ev),4)`=`r f3(kappa,1)`$, which lies in the range 100 to 1000 and indicates one strong near-dependency. Its eigenvector, $(`r paste(f3(eigen(R)$vectors[,5]), collapse=",\\ ")`)$, loads almost entirely on tillers and productive tillers.
+
+Dropping tillers (which carries the same information as productive tillers) gives VIFs all below `r ceiling(max(car::vif(fit2)))`, $R^2=`r f3(summary(fit2)$r.squared)`$ (almost unchanged), and a productive-tiller coefficient of `r f3(coef(fit2)["prodtill"])` with $t=`r f3(summary(fit2)$coef["prodtill",3],2)`$.
+:::
+
+## Remedies for multicollinearity
+
+1.  **Collect additional data** in the region of the regressor space that is poorly covered, if possible (for example, include farms with high N but low P). Often impossible in observational studies.
+2.  **Respecify the model**: drop one of a set of collinear regressors, or combine them into a single index (for example, total nutrients, or a ratio). Use subject-matter knowledge to decide which variable carries the information.
+3.  **Use prior information**: impose restrictions by restricted least squares (@sec-inf-restricted).
+4.  **Centering** regressors before forming polynomial or interaction terms removes the "non-essential" collinearity between $x$ and $x^2$ (@sec-polynomial).
+5.  **Biased estimation**: ridge regression and principal component regression trade a small bias for a large reduction in variance.
+
+### Ridge regression
+
+Hoerl and Kennard [@Hoerl1970] proposed adding a small constant $k\ge0$ to the diagonal of $\mathbf X'\mathbf X$ (in correlation form):
+
+$$\hat{\boldsymbol\beta}_R(k)=(\mathbf W'\mathbf W+k\mathbf I)^{-1}\mathbf W'\mathbf y^0.$$ {#eq-mc-ridge}
+
+$\hat{\boldsymbol\beta}_R(k)$ is biased for $k>0$, but its variance $\sigma^2(\mathbf W'\mathbf W+k\mathbf I)^{-1}\mathbf W'\mathbf W(\mathbf W'\mathbf W+k\mathbf I)^{-1}$ falls rapidly as $k$ increases. There always exists a $k>0$ for which the mean squared error of the ridge estimator is less than that of OLS. In practice $k$ is chosen from the **ridge trace** (a plot of the coefficients against $k$, choosing the smallest $k$ at which they stabilize), by generalized cross-validation, or by the Hoerl–Kennard–Baldwin formula $k=p\hat\sigma^2/\hat{\boldsymbol\beta}'\hat{\boldsymbol\beta}$.
+
+### Principal component regression
+
+Transform the standardized regressors to their principal components $\mathbf Z=\mathbf W\mathbf T$, where $\mathbf T$ is the matrix of eigenvectors of $\mathbf W'\mathbf W$. The components are orthogonal with variances $\lambda_j$. Regress $y$ on the components, **delete** those with small eigenvalues (which carry the near-dependencies), and transform the remaining coefficients back: $\hat{\boldsymbol\beta}_{PC}=\mathbf T_r\hat{\boldsymbol\alpha}_r$. Deleting a component imposes the restriction that the corresponding linear combination of coefficients is zero.
+
+## R practical
+
+```{r}
+#| echo: true
+rc  <- read.csv("csv/ricecomp.csv")
+fit <- lm(yield ~ ., data = rc)
+summary(fit)
+round(cor(rc[, -1]), 3)               # correlation matrix of regressors
+car::vif(fit)                         # variance inflation factors
+
+e <- eigen(cor(rc[, -1]))             # eigensystem of W'W
+e$values
+max(e$values) / min(e$values)         # condition number
+round(e$vectors[, 5], 3)              # direction of the near-dependency
+det(cor(rc[, -1]))                    # determinant of W'W
+```
+
+```{r}
+#| echo: true
+#| label: fig-mc-ridge
+#| fig-cap: "Ridge trace for the rice yield component data"
+library(MASS)
+rr <- lm.ridge(yield ~ ., data = rc, lambda = seq(0, 10, by = 0.1))
+matplot(rr$lambda, t(rr$coef), type = "l", lty = 1, lwd = 2,
+        xlab = "k (lambda)", ylab = "Standardized coefficient")
+legend("topright", names(rc)[-1], col = 1:5, lty = 1, bty = "n")
+select(rr)                            # HKB, L-W and GCV choices of k
+```
+
+```{r}
+#| echo: true
+# Principal component regression: drop the smallest component
+W  <- scale(rc[, -1]); pc <- prcomp(W)
+Z  <- pc$x[, 1:4]                     # keep 4 of 5 components
+fpc <- lm(scale(rc$yield) ~ Z - 1)
+bpc <- pc$rotation[, 1:4] %*% coef(fpc) # standardized coefficients
+round(drop(bpc), 3)
+```
+
+::: {.callout-caution title="Historical Insights"}
+**Frisch's confluence analysis and Hoerl's ridge**
+
+The term *multicollinearity* was coined by the Norwegian economist Ragnar Frisch in 1934, in his work on "confluence analysis", which studied how interrelations among economic variables make it impossible to identify separate effects. Frisch shared the first Nobel Prize in Economics in 1969. Arthur Hoerl, a chemical engineer at DuPont, introduced ridge analysis for response surfaces in 1962 and, with Robert Kennard, ridge regression in 1970 [@Hoerl1970]. The idea of accepting bias to reduce variance, controversial at the time, is now central to modern statistical learning (the lasso and elastic net are its descendants).
+:::
+
+::: {.callout-tip title="Quotes to Inspire"}
+**"It is the mark of an educated mind to rest satisfied with the degree of precision which the nature of the subject admits."**\
+**- Aristotle**
+:::
+
+## Chapter Summary
+
+### Fill in the blanks {.unnumbered}
+
+Answers are given at the end of the chapter.
+
+1. An exact linear relation among the columns of $\mathbf X$ makes $\mathbf X'\mathbf X$ __________.
+
+2. $VIF_j=$ __________, where $R_j^2$ is from regressing $x_j$ on the other regressors.
+
+3. A VIF greater than __________ is usually taken to indicate serious multicollinearity.
+
+4. The reciprocal of VIF is called __________.
+
+5. The condition number is $\kappa=$ __________.
+
+6. A condition number above __________ indicates severe multicollinearity.
+
+7. Multicollinearity does not cause __________ in the OLS estimates.
+
+8. The ridge estimator is $\hat{\boldsymbol\beta}_R=$ __________.
+
+9. The plot of ridge coefficients against $k$ is called the __________.
+
+10. In principal component regression, components with small __________ are deleted.
+
+### Short-answer questions {.unnumbered}
+
+1. Distinguish between perfect and near multicollinearity.
+
+2. List the sources of multicollinearity in agricultural data.
+
+3. Derive the relation between $V(\hat\beta_j)$ and $R_j^2$.
+
+4. Explain the effects of multicollinearity on regression results.
+
+5. Why is examination of pairwise correlations not sufficient to detect multicollinearity?
+
+6. Explain VIF, eigenvalues and the condition number as diagnostics.
+
+7. State Klein's rule.
+
+8. Describe the remedies for multicollinearity.
+
+9. Explain ridge regression. Why is a biased estimator acceptable?
+
+10. Explain principal component regression.
+
+### Numerical and conceptual questions {.unnumbered}
+
+Answers are given at the end of the chapter.
+
+1. Regressing $x_2$ on the other regressors gives $R_2^2=0.92$. Find $VIF_2$ and the tolerance.
+
+2. For two regressors with correlation $r_{12}=0.95$, find the VIF of each.
+
+3. The eigenvalues of $\mathbf W'\mathbf W$ are 2.8, 1.1, 0.098 and 0.002. Find the condition number and condition indices and interpret.
+
+4. For Question 3, find $|\mathbf W'\mathbf W|$.
+
+5. A model has $R^2=0.85$; the auxiliary $R^2$ values are 0.62, 0.90 and 0.45. Apply Klein's rule.
+
+6. If $V(\hat\beta_j)=0.04$ with orthogonal regressors, what is it when $VIF_j=25$?
+
+7. A regression has overall $F$ significant at 1% but no $t$ value significant at 5%. What is the likely cause?
+
+8. Why does centering reduce the correlation between $x$ and $x^2$?
+
+### Important formulae {.unnumbered}
+
+Variance of a coefficient:
+
+$$
+V(\hat\beta_j)=\frac{\sigma^2}{S_{jj}(1-R_j^2)}
+$$
+
+Variance inflation factor:
+
+$$
+VIF_j=\frac1{1-R_j^2}
+$$
+
+Condition number and indices:
+
+$$
+\kappa=\frac{\lambda_{\max}}{\lambda_{\min}},\qquad\kappa_j=\frac{\lambda_{\max}}{\lambda_j}
+$$
+
+Ridge estimator:
+
+$$
+\hat{\boldsymbol\beta}_R(k)=(\mathbf W'\mathbf W+k\mathbf I)^{-1}\mathbf W'\mathbf y^0
+$$
+
+### Quick revision {.unnumbered}
+
+-   Multicollinearity → near-dependence among regressors → $\mathbf X'\mathbf X$ nearly singular.
+-   Effects → large SEs, unstable and wrong-signed coefficients, high $R^2$ with insignificant $t$.
+-   Detect → correlations, VIF > 10, small eigenvalues, $\kappa>1000$.
+-   Remedy → more data, respecify, restrictions, centering, ridge, principal components.
+-   No bias; prediction within the data pattern is unaffected.
+
+### Answers to fill in the blanks {.unnumbered}
+
+::: {.answer-key}
+`1.` Singular `2.` $1/(1-R_j^2)$ `3.` 10 `4.` Tolerance `5.` $\lambda_{\max}/\lambda_{\min}$ `6.` 1000 `7.` Bias `8.` $(\mathbf W'\mathbf W+k\mathbf I)^{-1}\mathbf W'\mathbf y^0$ `9.` Ridge trace `10.` Eigenvalues
+:::
+
+### Solutions to numerical and conceptual questions {.unnumbered}
+
+1.  $VIF_2=1/0.08=12.5$; tolerance $=0.08$ (@eq-mc-vif).
+
+2.  $VIF=1/(1-0.9025)=10.26$ for both.
+
+3.  $\kappa=2.8/0.002=1400>1000$: severe; condition indices 1, 2.55, 28.6, 1400; one severe dependency (and possibly a weak one).
+
+4.  $|\mathbf W'\mathbf W|=2.8\times1.1\times0.098\times0.002=0.000604$, close to 0.
+
+5.  $0.90>0.85$, so by Klein's rule multicollinearity involving the second regressor is troublesome.
+
+6.  $0.04\times25=1.0$ (standard error 5 times larger).
+
+7.  Multicollinearity: jointly the regressors explain $y$, but their separate effects cannot be distinguished.
+
+8.  When $x$ takes only positive values over a narrow range, $x$ and $x^2$ increase together almost linearly; after centering, $(x-\bar x)$ and $(x-\bar x)^2$ are nearly uncorrelated for a symmetric design.

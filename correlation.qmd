@@ -1,0 +1,430 @@
+# Correlation Analysis {#sec-correlation}
+
+```{r}
+#| include: false
+library(knitr)
+f3 <- function(x, d = 3) formatC(x, format = "f", digits = d)
+```
+
+Before modelling how one variable depends on another, it is useful to measure how closely two variables move together. **Correlation analysis** measures the strength and direction of the *linear* association between variables, treating them symmetrically: neither is designated as the response [@Ezekiel1959; @Kleinbaum1998]. This chapter covers the measures of correlation listed in Unit I of STAT 521: the product moment correlation for ungrouped and grouped data, biserial correlation, rank correlation, partial and multiple correlation, and the tests associated with each.
+
+## Pearson's product moment correlation coefficient
+
+For $n$ pairs $(x_i,y_i)$ the sample correlation coefficient is
+
+$$r=\frac{\operatorname{cov}(x,y)}{s_xs_y}=\frac{\sum_{i=1}^n(x_i-\bar x)(y_i-\bar y)}{\sqrt{\sum_{i=1}^n(x_i-\bar x)^2\sum_{i=1}^n(y_i-\bar y)^2}}=\frac{S_{xy}}{\sqrt{S_{xx}S_{yy}}}$$ {#eq-cor-r}
+
+A convenient computing form is
+
+$$r=\frac{n\sum x_iy_i-\sum x_i\sum y_i}{\sqrt{\left[n\sum x_i^2-(\sum x_i)^2\right]\left[n\sum y_i^2-(\sum y_i)^2\right]}}$$ {#eq-cor-rcomp}
+
+[**Properties**]{.underline}
+
+1.  $-1\le r\le 1$. The value $r=\pm1$ occurs only when all points lie on a straight line.
+2.  $r$ is unaffected by change of origin and scale: if $u=(x-a)/h$ and $v=(y-b)/k$ with $h,k>0$, then $r_{uv}=r_{xy}$.
+3.  $r$ is symmetric: $r_{xy}=r_{yx}$.
+4.  $r$ is the geometric mean of the two regression coefficients: $r^2=b_{yx}b_{xy}$, with the common sign of $b_{yx}$ and $b_{xy}$.
+5.  $r=0$ means no *linear* association; a strong curved relation (for example $y=x^2$ on a symmetric range of $x$) can give $r=0$.
+6.  If $x$ and $y$ are independent, the population correlation $\rho=0$; the converse holds only when $(x,y)$ is bivariate normal.
+
+## Correlation from grouped data
+
+When a large number of pairs is summarized in a **bivariate (correlation) frequency table**, with $f_{ij}$ observations in the cell with class mid-points $x_i$ and $y_j$, the sums in @eq-cor-rcomp are replaced by frequency-weighted sums. Coding $u_i=(x_i-a)/h$ and $v_j=(y_j-b)/k$ simplifies the arithmetic and, by property 2, does not change $r$:
+
+$$r=\frac{N\sum_i\sum_jf_{ij}u_iv_j-\left(\sum_if_{i\cdot}u_i\right)\left(\sum_jf_{\cdot j}v_j\right)}{\sqrt{\left[N\sum_if_{i\cdot}u_i^2-\left(\sum_if_{i\cdot}u_i\right)^2\right]\left[N\sum_jf_{\cdot j}v_j^2-\left(\sum_jf_{\cdot j}v_j\right)^2\right]}}$$ {#eq-cor-grouped}
+
+where $f_{i\cdot}$ and $f_{\cdot j}$ are the marginal frequencies and $N=\sum\sum f_{ij}$.
+
+::: {#exm-cor-grouped}
+The plant height (cm) and panicle weight (g) of 100 rice hills were classified as follows. Compute the correlation coefficient.
+
+```{r}
+#| echo: false
+ft <- matrix(c(3, 2, 0, 0,
+               4, 9, 5, 1,
+               1, 8, 16, 7,
+               0, 3, 11, 12,
+               0, 0, 4, 14), nrow = 5, byrow = TRUE)
+xm <- c(70, 80, 90, 100, 110)          # height mid-points (rows)
+ym <- c(2.5, 3.5, 4.5, 5.5)            # panicle weight mid-points (cols)
+tab <- data.frame(Height = xm, ft)
+names(tab) <- c("Height (cm) \\ Panicle wt (g)", "2.5", "3.5", "4.5", "5.5")
+kable(tab, align = "c", caption = "Bivariate frequency table of plant height and panicle weight")
+```
+
+**Solution**
+
+Take $u=(x-90)/10$ and $v=(y-4.5)/1$, so $u\in\{-2,-1,0,1,2\}$ and $v\in\{-2,-1,0,1\}$.
+
+```{r}
+#| echo: false
+u <- (xm - 90) / 10; v <- (ym - 4.5) / 1
+N <- sum(ft); fi <- rowSums(ft); fj <- colSums(ft)
+Su <- sum(fi * u); Su2 <- sum(fi * u^2)
+Sv <- sum(fj * v); Sv2 <- sum(fj * v^2)
+Suv <- sum(ft * outer(u, v))
+rg <- (N * Suv - Su * Sv) / sqrt((N * Su2 - Su^2) * (N * Sv2 - Sv^2))
+```
+
+From the table: $N=`r N`$, $\sum f_{i\cdot}u_i=`r Su`$, $\sum f_{i\cdot}u_i^2=`r Su2`$, $\sum f_{\cdot j}v_j=`r Sv`$, $\sum f_{\cdot j}v_j^2=`r Sv2`$ and $\sum\sum f_{ij}u_iv_j=`r Suv`$. Using @eq-cor-grouped,
+
+$$r=\frac{`r N`(`r Suv`)-(`r Su`)(`r Sv`)}{\sqrt{[`r N`(`r Su2`)-(`r Su`)^2][`r N`(`r Sv2`)-(`r Sv`)^2]}}=`r f3(rg)`$$
+
+There is a strong positive correlation between plant height and panicle weight.
+:::
+
+## Biserial and point biserial correlation
+
+Sometimes one variable is measured on a continuous scale while the other is **dichotomous**, for example yield (continuous) and disease incidence (infected or healthy).
+
+-   If the dichotomy is *genuine* (sex of an animal, presence of a gene), the **point biserial correlation** is used. It is simply Pearson's $r$ with the dichotomous variable coded 0 and 1:
+
+$$r_{pb}=\frac{\bar y_1-\bar y_0}{s_y}\sqrt{pq}$$ {#eq-cor-pb}
+
+-   If the dichotomy is an *artificial* cut of an underlying normally distributed variable (for example "tall" and "short" plants, or "resistant" and "susceptible" when resistance is really continuous), the **biserial correlation** estimates the correlation with that underlying variable:
+
+$$r_b=\frac{\bar y_1-\bar y_0}{s_y}\cdot\frac{pq}{z}$$ {#eq-cor-biserial}
+
+Here $\bar y_1$ and $\bar y_0$ are the means of $y$ in the two groups, $p$ and $q=1-p$ the proportions in the groups, $s_y$ the standard deviation of all $y$ values (divisor $n$), and $z$ the ordinate of the standard normal density at the point that cuts off an upper area $p$. Since $pq/z\ge\sqrt{pq}$ always, $r_b\ge r_{pb}$ in absolute value, and $r_b$ can exceed 1 in small samples.
+
+::: {#exm-cor-biserial}
+Grain yield (g/hill) of 12 hills, of which 5 showed blast symptoms (coded 1), is given below. Compute the point biserial and biserial correlations.
+
+```{r}
+#| echo: false
+yb <- c(18.2, 21.5, 16.8, 24.0, 22.7, 15.1, 23.4, 25.2, 17.5, 20.9, 26.1, 14.3)
+db <- c(1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1)
+kable(data.frame(Hill = 1:12, Yield = yb, Blast = db), align = "c",
+      caption = "Grain yield and blast incidence")
+y1 <- mean(yb[db == 1]); y0 <- mean(yb[db == 0])
+pp <- mean(db == 1); qq <- 1 - pp
+sy <- sqrt(mean((yb - mean(yb))^2))
+zz <- dnorm(qnorm(1 - pp))
+rpb <- (y1 - y0) / sy * sqrt(pp * qq)
+rb <- (y1 - y0) / sy * pp * qq / zz
+```
+
+**Solution**
+
+$\bar y_1=`r f3(y1)`$ (infected), $\bar y_0=`r f3(y0)`$ (healthy), $p=5/12=`r f3(pp)`$, $q=`r f3(qq)`$, $s_y=`r f3(sy)`$. The normal ordinate at the point cutting off an upper area of `r f3(pp)` is $z=`r f3(zz,4)`$. Hence
+
+$$r_{pb}=\frac{`r f3(y1)`-`r f3(y0)`}{`r f3(sy)`}\sqrt{`r f3(pp)`\times`r f3(qq)`}=`r f3(rpb)`,\qquad r_b=\frac{`r f3(y1)`-`r f3(y0)`}{`r f3(sy)`}\cdot\frac{`r f3(pp)`\times`r f3(qq)`}{`r f3(zz,4)`}=`r f3(rb)`.$$
+
+The point biserial value equals `cor(yield, blast)` in R, which is `r f3(cor(yb, db))`. Blast incidence is strongly associated with lower yield.
+:::
+
+## Rank correlation
+
+When the data are ranks (for example scores given by judges to varieties for taste), or when the relation is monotonic but not linear, or when outliers are present, **Spearman's rank correlation** is used [@Spearman1904]. Rank the $x$ values and the $y$ values separately, and let $d_i$ be the difference between the ranks of the $i$th pair:
+
+$$r_s=1-\frac{6\sum d_i^2}{n(n^2-1)}$$ {#eq-cor-spearman}
+
+This is Pearson's $r$ computed on the ranks. When there are ties, each tied value receives the average of the ranks it would occupy, and for every group of $m$ tied values the correction $m(m^2-1)/12$ is added to $\sum d_i^2$:
+
+$$r_s=1-\frac{6\left[\sum d_i^2+\sum\frac{m(m^2-1)}{12}\right]}{n(n^2-1)}$$ {#eq-cor-spearmanties}
+
+::: {#exm-cor-rank}
+Two judges ranked eight mango varieties for taste. Find the rank correlation.
+
+: Ranks given by two judges {#tbl-cor-judges .bordered}
+
+| Variety | A | B | C | D | E | F | G | H |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| Judge 1 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+| Judge 2 | 2 | 1 | 4 | 3 | 6 | 5 | 8 | 7 |
+| $d$ | -1 | 1 | -1 | 1 | -1 | 1 | -1 | 1 |
+
+**Solution**
+
+$\sum d_i^2=8$, $n=8$. By @eq-cor-spearman, $r_s=1-\dfrac{6\times8}{8\times63}=1-0.095=0.905$. The judges agree closely.
+:::
+
+## Tests of significance for correlation
+
+### Testing $H_0:\rho=0$
+
+For a sample of $n$ pairs from a bivariate normal population,
+
+$$t=\frac{r\sqrt{n-2}}{\sqrt{1-r^2}}\sim t_{n-2}\quad\text{under }H_0:\rho=0.$$ {#eq-cor-ttest}
+
+This test is identical to the $t$ test of the slope in simple linear regression (@sec-simple). The same statistic is used, approximately, for Spearman's $r_s$ when $n\ge10$.
+
+### Testing $H_0:\rho=\rho_0$ ($\rho_0\ne0$) and confidence intervals
+
+When $\rho\neq0$ the distribution of $r$ is skewed. Fisher's $z$ transformation [@Fisher1915]
+
+$$z=\tfrac12\ln\frac{1+r}{1-r}=\tanh^{-1}r$$ {#eq-cor-fisherz}
+
+is approximately normal with mean $\tfrac12\ln\frac{1+\rho}{1-\rho}$ and variance $1/(n-3)$. Hence
+
+$$Z=(z-z_{\rho_0})\sqrt{n-3}\sim N(0,1)\quad\text{under }H_0:\rho=\rho_0.$$ {#eq-cor-ztest}
+
+A $100(1-\alpha)\%$ confidence interval for $\rho$ is obtained by computing $z\pm z_{\alpha/2}/\sqrt{n-3}$ and transforming both limits back with $r=\tanh z$.
+
+### Testing equality of two correlations
+
+For independent samples of sizes $n_1$ and $n_2$,
+
+$$Z=\frac{z_1-z_2}{\sqrt{\frac1{n_1-3}+\frac1{n_2-3}}}\sim N(0,1)\quad\text{under }H_0:\rho_1=\rho_2.$$ {#eq-cor-twocorr}
+
+::: {#exm-cor-tests}
+In 28 farms the correlation between rainfall and yield was $r=0.62$. (a) Test $H_0:\rho=0$. (b) Test $H_0:\rho=0.4$. (c) Find a 95% confidence interval for $\rho$.
+
+```{r}
+#| echo: false
+r0 <- 0.62; n0 <- 28
+t0 <- r0 * sqrt(n0 - 2) / sqrt(1 - r0^2)
+z0 <- atanh(r0); zr <- atanh(0.4)
+Z0 <- (z0 - zr) * sqrt(n0 - 3)
+lo <- tanh(z0 - 1.96 / sqrt(n0 - 3)); hi <- tanh(z0 + 1.96 / sqrt(n0 - 3))
+```
+
+**Solution**
+
+(a) $t=\dfrac{0.62\sqrt{26}}{\sqrt{1-0.3844}}=`r f3(t0)`$, which exceeds $t_{0.025,26}=`r f3(qt(.975,26))`$; reject $H_0$.
+
+(b) $z=\tanh^{-1}(0.62)=`r f3(z0,4)`$, $z_{\rho_0}=\tanh^{-1}(0.4)=`r f3(zr,4)`$, $Z=(`r f3(z0,4)`-`r f3(zr,4)`)\sqrt{25}=`r f3(Z0)`<1.96$; $H_0:\rho=0.4$ is not rejected.
+
+(c) $`r f3(z0,4)`\pm1.96/5$ gives $(`r f3(z0-0.392,4)`,\ `r f3(z0+0.392,4)`)$ on the $z$ scale, and $(`r f3(lo)`,\ `r f3(hi)`)$ for $\rho$.
+:::
+
+## Partial correlation
+
+The correlation between yield and tiller number may arise partly because both depend on plant height. The **partial correlation** measures the association between two variables after removing the linear effect of one or more other variables. For three variables,
+
+$$r_{12\cdot3}=\frac{r_{12}-r_{13}r_{23}}{\sqrt{(1-r_{13}^2)(1-r_{23}^2)}}$$ {#eq-cor-partial}
+
+$r_{12\cdot3}$ is the correlation between the residuals of $x_1$ regressed on $x_3$ and of $x_2$ regressed on $x_3$. It is called a **first order** partial correlation (one variable eliminated). Higher order partial correlations follow recursively, for example
+
+$$r_{12\cdot34}=\frac{r_{12\cdot4}-r_{13\cdot4}r_{23\cdot4}}{\sqrt{(1-r_{13\cdot4}^2)(1-r_{23\cdot4}^2)}},$$
+
+or in general from the inverse of the correlation matrix $\mathbf R^{-1}=(r^{ij})$: $r_{ij\cdot\text{rest}}=-r^{ij}/\sqrt{r^{ii}r^{jj}}$.
+
+**Test:** for a partial correlation of order $q$ (number of variables eliminated),
+
+$$t=\frac{r_{12\cdot\ldots}\sqrt{n-2-q}}{\sqrt{1-r_{12\cdot\ldots}^2}}\sim t_{n-2-q}.$$ {#eq-cor-partialtest}
+
+## Multiple correlation
+
+The **multiple correlation coefficient** $R_{1\cdot23}$ is the correlation between $x_1$ and its best linear prediction from $x_2$ and $x_3$; it measures the joint association of $x_1$ with $x_2$ and $x_3$:
+
+$$R_{1\cdot23}^2=\frac{r_{12}^2+r_{13}^2-2r_{12}r_{13}r_{23}}{1-r_{23}^2}$$ {#eq-cor-multiple}
+
+Equivalently $1-R^2_{1\cdot23}=(1-r_{12}^2)(1-r_{13\cdot2}^2)$, and in general $1-R^2_{1\cdot23\ldots k}=1/r^{11}$ where $r^{11}$ is the first diagonal element of $\mathbf R^{-1}$. $0\le R\le1$, and $R$ is never smaller than any simple correlation of $x_1$ with the other variables. $R^2$ is the coefficient of determination of the multiple regression of $x_1$ on the others (@sec-inference).
+
+**Test:** with $k$ predicting variables,
+
+$$F=\frac{R^2/k}{(1-R^2)/(n-k-1)}\sim F_{k,\,n-k-1}\quad\text{under }H_0:\rho_{1\cdot23\ldots}=0.$$ {#eq-cor-multtest}
+
+::: {#exm-cor-partial}
+For 25 rice hills (data `csv/ricecomp.csv`) take $x_1$ = grain yield, $x_2$ = productive tillers per hill and $x_3$ = grains per panicle. Compute $r_{12\cdot3}$, $R_{1\cdot23}$ and test them.
+
+```{r}
+#| echo: false
+rc <- read.csv("csv/ricecomp.csv")
+r12 <- cor(rc$yield, rc$prodtill); r13 <- cor(rc$yield, rc$grains)
+r23 <- cor(rc$prodtill, rc$grains)
+rp <- (r12 - r13 * r23) / sqrt((1 - r13^2) * (1 - r23^2))
+tp <- rp * sqrt(25 - 3) / sqrt(1 - rp^2)
+R2 <- (r12^2 + r13^2 - 2 * r12 * r13 * r23) / (1 - r23^2)
+Fm <- (R2 / 2) / ((1 - R2) / 22)
+```
+
+**Solution**
+
+The simple correlations are $r_{12}=`r f3(r12)`$, $r_{13}=`r f3(r13)`$ and $r_{23}=`r f3(r23)`$. By @eq-cor-partial,
+
+$$r_{12\cdot3}=\frac{`r f3(r12)`-(`r f3(r13)`)(`r f3(r23)`)}{\sqrt{(1-`r f3(r13)`^2)(1-`r f3(r23)`^2)}}=`r f3(rp)`,$$
+
+and $t=`r f3(rp)`\sqrt{22}/\sqrt{1-`r f3(rp)`^2}=`r f3(tp)`$ with 22 df, highly significant. By @eq-cor-multiple, $R^2_{1\cdot23}=`r f3(R2)`$, $R_{1\cdot23}=`r f3(sqrt(R2))`$, and $F=\dfrac{`r f3(R2)`/2}{(1-`r f3(R2)`)/22}=`r f3(Fm,2)`$ with (2, 22) df, also highly significant.
+:::
+
+## R practical
+
+```{r}
+#| echo: true
+rc <- read.csv("csv/ricecomp.csv")
+
+# Pearson correlation and its test
+cor.test(rc$yield, rc$prodtill)
+
+# Spearman rank correlation (exact = FALSE allows ties)
+cor.test(rc$yield, rc$prodtill, method = "spearman", exact = FALSE)
+
+# Correlation matrix
+round(cor(rc), 3)
+
+# Partial correlations of all pairs from the inverse correlation matrix
+Ri <- solve(cor(rc))
+pc <- -Ri / sqrt(diag(Ri) %o% diag(Ri)); diag(pc) <- 1
+round(pc, 3)
+
+# Multiple correlation of yield with all other variables
+1 - 1 / Ri[1, 1]                      # R^2
+summary(lm(yield ~ ., data = rc))$r.squared   # same value
+```
+
+::: {.callout-caution title="Historical Insights"}
+**Galton's correlation and Fisher's z**
+
+Galton introduced the idea of "co-relation" in 1888 while comparing the lengths of forearms and heights of men. Karl Pearson gave the product moment formula in 1896 [@Pearson1896]. The exact sampling distribution of $r$ eluded statisticians until 1915, when the young R. A. Fisher derived it geometrically by representing the sample as a point in $n$-dimensional space [@Fisher1915]. His $z$ transformation, which makes the distribution of $r$ nearly normal with a variance that does not depend on $\rho$, is still the standard way to test and compare correlations.
+:::
+
+::: {.callout-tip title="Quotes to Inspire"}
+**"Correlation is not causation, but it sure is a hint."**\
+**- Edward Tufte**
+:::
+
+## Chapter Summary
+
+### Fill in the blanks {.unnumbered}
+
+Answers are given at the end of the chapter.
+
+1. Pearson's correlation coefficient always lies between __________ and __________.
+
+2. The correlation coefficient is independent of change of __________ and __________.
+
+3. The square of $r$ equals the product of the two __________ coefficients.
+
+4. Correlation between a continuous variable and a genuine dichotomy is measured by the __________ correlation.
+
+5. Spearman's rank correlation is Pearson's $r$ computed on the __________.
+
+6. Under $H_0:\rho=0$, $r\sqrt{n-2}/\sqrt{1-r^2}$ follows a $t$ distribution with __________ degrees of freedom.
+
+7. Fisher's $z$ transformation of $r$ has approximate variance __________.
+
+8. The correlation between two variables after eliminating the linear effect of a third is the __________ correlation.
+
+9. A partial correlation of order 2 is tested with $t$ on __________ degrees of freedom.
+
+10. The square of the multiple correlation coefficient equals the __________ of the corresponding multiple regression.
+
+### Short-answer questions {.unnumbered}
+
+1. State the properties of Pearson's correlation coefficient.
+
+2. Why can $r=0$ even when two variables are strongly related?
+
+3. How is correlation computed from a bivariate frequency table?
+
+4. Distinguish between biserial and point biserial correlation.
+
+5. When would you prefer rank correlation to Pearson's correlation?
+
+6. How are tied ranks handled in Spearman's formula?
+
+7. Why is Fisher's $z$ transformation needed to test $H_0:\rho=\rho_0$ with $\rho_0\neq0$?
+
+8. Explain the meaning of a partial correlation with an agricultural example.
+
+9. Define the multiple correlation coefficient and state its properties.
+
+10. How are partial correlations obtained from the inverse of the correlation matrix?
+
+### Numerical and conceptual questions {.unnumbered}
+
+Answers are given at the end of the chapter.
+
+1. Given $n=10$, $\sum x=50$, $\sum y=80$, $\sum x^2=290$, $\sum y^2=700$, $\sum xy=430$, find $r$.
+
+2. If $b_{yx}=0.9$ and $b_{xy}=0.4$, find $r$.
+
+3. Ten varieties were ranked by two judges and $\sum d^2=30$. Find $r_s$.
+
+4. For $n=18$ and $r=0.5$, test $H_0:\rho=0$ at 5% level.
+
+5. Given $r_{12}=0.7$, $r_{13}=0.5$, $r_{23}=0.4$, find $r_{12\cdot3}$.
+
+6. Using the data of Question 5, find $R_{1\cdot23}$.
+
+7. In Question 6 with $n=30$, test the significance of $R_{1\cdot23}$.
+
+8. Two samples of sizes 28 and 39 gave $r_1=0.6$ and $r_2=0.4$. Test $H_0:\rho_1=\rho_2$.
+
+9. Can $R_{1\cdot23}$ be smaller than $|r_{12}|$? Explain.
+
+10. In a sample with 4 tied values sharing one rank, what correction is added to $\sum d^2$?
+
+### Important formulae {.unnumbered}
+
+Pearson's correlation:
+
+$$
+r=\frac{S_{xy}}{\sqrt{S_{xx}S_{yy}}}
+$$
+
+Spearman's rank correlation:
+
+$$
+r_s=1-\frac{6\sum d_i^2}{n(n^2-1)}
+$$
+
+Point biserial and biserial correlation:
+
+$$
+r_{pb}=\frac{\bar y_1-\bar y_0}{s_y}\sqrt{pq},\qquad r_b=\frac{\bar y_1-\bar y_0}{s_y}\cdot\frac{pq}{z}
+$$
+
+Test of $\rho=0$:
+
+$$
+t=\frac{r\sqrt{n-2}}{\sqrt{1-r^2}}\sim t_{n-2}
+$$
+
+Fisher's $z$:
+
+$$
+z=\tfrac12\ln\frac{1+r}{1-r},\qquad V(z)\approx\frac1{n-3}
+$$
+
+Partial and multiple correlation:
+
+$$
+r_{12\cdot3}=\frac{r_{12}-r_{13}r_{23}}{\sqrt{(1-r_{13}^2)(1-r_{23}^2)}},\qquad R^2_{1\cdot23}=\frac{r_{12}^2+r_{13}^2-2r_{12}r_{13}r_{23}}{1-r_{23}^2}
+$$
+
+Test of multiple correlation:
+
+$$
+F=\frac{R^2/k}{(1-R^2)/(n-k-1)}
+$$
+
+### Quick revision {.unnumbered}
+
+-   $r$ → strength of linear association; unit free; $-1\le r\le1$.
+-   Grouped data → use coded mid-points and frequency-weighted sums.
+-   Dichotomous variable → point biserial (genuine) or biserial (artificial).
+-   Ranks, monotone relations, outliers → Spearman's $r_s$.
+-   $\rho=0$ → $t$ test with $n-2$ df; $\rho=\rho_0$ or two correlations → Fisher's $z$.
+-   Partial correlation → association after removing other variables; test on $n-2-q$ df.
+-   Multiple correlation → $R^2$ of a regression; test with $F_{k,n-k-1}$.
+
+### Answers to fill in the blanks {.unnumbered}
+
+::: {.answer-key}
+`1.` $-1$, $+1$ `2.` Origin, scale `3.` Regression `4.` Point biserial `5.` Ranks `6.` $n-2$ `7.` $1/(n-3)$ `8.` Partial `9.` $n-4$ `10.` Coefficient of determination
+:::
+
+### Solutions to numerical and conceptual questions {.unnumbered}
+
+1.  By @eq-cor-rcomp, $r=\dfrac{10(430)-50(80)}{\sqrt{[2900-2500][7000-6400]}}=\dfrac{300}{\sqrt{400\times600}}=0.612$.
+
+2.  $r=\sqrt{0.9\times0.4}=0.6$ (positive, as both coefficients are positive).
+
+3.  By @eq-cor-spearman, $r_s=1-\dfrac{6(30)}{10(99)}=0.818$.
+
+4.  By @eq-cor-ttest, $t=0.5\sqrt{16}/\sqrt{0.75}=2.309>t_{0.025,16}=2.120$; reject $H_0$.
+
+5.  By @eq-cor-partial, $r_{12\cdot3}=\dfrac{0.7-0.2}{\sqrt{0.75\times0.84}}=0.630$.
+
+6.  By @eq-cor-multiple, $R^2=\dfrac{0.49+0.25-0.28}{0.84}=0.548$, $R=0.740$.
+
+7.  By @eq-cor-multtest, $F=\dfrac{0.548/2}{0.452/27}=16.37>F_{0.05}(2,27)=3.35$; significant.
+
+8.  $z_1=0.693$, $z_2=0.424$; by @eq-cor-twocorr, $Z=\dfrac{0.269}{\sqrt{1/25+1/36}}=1.03<1.96$; not significant.
+
+9.  No. $R_{1\cdot23}\ge|r_{12}|$ and $\ge|r_{13}|$, because adding a variable cannot reduce the explained variation.
+
+10. $m(m^2-1)/12=4(15)/12=5$ (@eq-cor-spearmanties).

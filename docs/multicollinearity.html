@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.6.42">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>11&nbsp; Multicollinearity – REGRESSION ANALYSIS</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./wlsBoxcox.html" rel="next">
+<link href="./autocorrelation.html" rel="prev">
+<link href="./images/cover.png" rel="icon" type="image/png">
+<script src="site_libs/quarto-html/quarto.js"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-2f5df379a58b258e96c21c0638c20c03.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-b53751a350365c71b6c909e95f209ed1.css" rel="prefetch" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-8f359c8961032c77232987adfa63b820.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-ebf8a89725ddd43957fe38c8055a2064.min.css" rel="prefetch" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>
+/* Natural column widths for short data tables; retain local mobile scrolling. */
+main table.compact-data-table {
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+  margin-inline: auto;
+  table-layout: auto;
+}
+main table.compact-data-table th,
+main table.compact-data-table td {
+  padding: 0.4em 1em;
+  vertical-align: middle;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+</style>
+<script>
+// kable HTML cells retain $...$ delimiters; Pandoc's normal prose uses \(...\).
+// Support both without changing the table data, markup, or print rendering.
+window.MathJax = {
+  tex: {
+    inlineMath: { "[+]": [["$", "$"]] },
+    processEscapes: true
+  }
+};
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<meta property="og:title" content="11&nbsp; Multicollinearity – REGRESSION ANALYSIS">
+<meta property="og:description" content="">
+<meta property="og:image" content="https://kaumelon.github.io/Regression/images/cover.png">
+<meta property="og:site_name" content="REGRESSION ANALYSIS">
+<meta property="og:image:alt" content="Regression Analysis">
+<meta property="og:image:height" content="1200">
+<meta property="og:image:width" content="900">
+<meta name="twitter:title" content="11&nbsp; Multicollinearity – REGRESSION ANALYSIS">
+<meta name="twitter:description" content="">
+<meta name="twitter:image" content="https://kaumelon.github.io/Regression/images/cover.png">
+<meta name="twitter:image:alt" content="Regression Analysis">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image-height" content="1200">
+<meta name="twitter:image-width" content="900">
+</head>
+
+<body class="nav-sidebar floating">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./residuals.html">Diagnostics and Remedies</a></li><li class="breadcrumb-item"><a href="./multicollinearity.html"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Multicollinearity</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      <img src="./images/cover.png" alt="" class="sidebar-logo py-0 d-lg-inline d-none">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">REGRESSION ANALYSIS</a> 
+        <div class="sidebar-tools-main tools-wide">
+    <a href="https://github.com/KAUMELON/Regression" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./preface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Foundations</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction to Regression Analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./correlation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Correlation Analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./simpleReg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Simple Linear Regression</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">The General Linear Model</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./multipleReg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Multiple Linear Regression in Matrix Form</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./mleGaussMarkov.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Maximum Likelihood Estimation and the Gauss–Markov Theorem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./standardized.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Standardized Regression Coefficients</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Hypothesis Testing, Confidence Regions and Goodness of Fit</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Diagnostics and Remedies</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./residuals.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Residual Analysis and Model Adequacy Checking</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./influence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Diagnostics for Leverage and Influence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./autocorrelation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Autocorrelated Errors</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./multicollinearity.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Multicollinearity</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./wlsBoxcox.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Heteroscedasticity, Weighted Least Squares and Transformations</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Extending the Model</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./polynomial.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Polynomial Regression, Orthogonal Polynomials and Optimum Doses</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./dummy.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Indicator (Dummy) Variables</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./selection.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Selection of Variables and Model Building</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./robust.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Least Median of Squares and Robust Regression</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./nonlinear.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Nonlinear Regression</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix_matrix.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Matrix Results Used in Regression</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix_practicals.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">R Practicals</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix_syllabus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Syllabus Coverage</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#sources-of-multicollinearity" id="toc-sources-of-multicollinearity" class="nav-link active" data-scroll-target="#sources-of-multicollinearity"><span class="header-section-number">11.1</span> Sources of multicollinearity</a></li>
+  <li><a href="#effects-of-multicollinearity" id="toc-effects-of-multicollinearity" class="nav-link" data-scroll-target="#effects-of-multicollinearity"><span class="header-section-number">11.2</span> Effects of multicollinearity</a></li>
+  <li><a href="#detecting-multicollinearity" id="toc-detecting-multicollinearity" class="nav-link" data-scroll-target="#detecting-multicollinearity"><span class="header-section-number">11.3</span> Detecting multicollinearity</a></li>
+  <li><a href="#remedies-for-multicollinearity" id="toc-remedies-for-multicollinearity" class="nav-link" data-scroll-target="#remedies-for-multicollinearity"><span class="header-section-number">11.4</span> Remedies for multicollinearity</a>
+  <ul class="collapse">
+  <li><a href="#ridge-regression" id="toc-ridge-regression" class="nav-link" data-scroll-target="#ridge-regression"><span class="header-section-number">11.4.1</span> Ridge regression</a></li>
+  <li><a href="#principal-component-regression" id="toc-principal-component-regression" class="nav-link" data-scroll-target="#principal-component-regression"><span class="header-section-number">11.4.2</span> Principal component regression</a></li>
+  </ul></li>
+  <li><a href="#r-practical" id="toc-r-practical" class="nav-link" data-scroll-target="#r-practical"><span class="header-section-number">11.5</span> R practical</a></li>
+  <li><a href="#chapter-summary" id="toc-chapter-summary" class="nav-link" data-scroll-target="#chapter-summary"><span class="header-section-number">11.6</span> Chapter Summary</a>
+  <ul class="collapse">
+  <li><a href="#fill-in-the-blanks" id="toc-fill-in-the-blanks" class="nav-link" data-scroll-target="#fill-in-the-blanks">Fill in the blanks</a></li>
+  <li><a href="#short-answer-questions" id="toc-short-answer-questions" class="nav-link" data-scroll-target="#short-answer-questions">Short-answer questions</a></li>
+  <li><a href="#numerical-and-conceptual-questions" id="toc-numerical-and-conceptual-questions" class="nav-link" data-scroll-target="#numerical-and-conceptual-questions">Numerical and conceptual questions</a></li>
+  <li><a href="#important-formulae" id="toc-important-formulae" class="nav-link" data-scroll-target="#important-formulae">Important formulae</a></li>
+  <li><a href="#quick-revision" id="toc-quick-revision" class="nav-link" data-scroll-target="#quick-revision">Quick revision</a></li>
+  <li><a href="#answers-to-fill-in-the-blanks" id="toc-answers-to-fill-in-the-blanks" class="nav-link" data-scroll-target="#answers-to-fill-in-the-blanks">Answers to fill in the blanks</a></li>
+  <li><a href="#solutions-to-numerical-and-conceptual-questions" id="toc-solutions-to-numerical-and-conceptual-questions" class="nav-link" data-scroll-target="#solutions-to-numerical-and-conceptual-questions">Solutions to numerical and conceptual questions</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./residuals.html">Diagnostics and Remedies</a></li><li class="breadcrumb-item"><a href="./multicollinearity.html"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Multicollinearity</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-multicollinearity" class="quarto-section-identifier"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Multicollinearity</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>The least squares estimator requires <span class="math inline">\(\mathbf X'\mathbf X\)</span> to be non-singular. When there are <strong>exact</strong> linear relations among the columns of <span class="math inline">\(\mathbf X\)</span> (for example, a regressor that is the sum of two others), <span class="math inline">\(\mathbf X'\mathbf X\)</span> is singular and <span class="math inline">\(\boldsymbol\beta\)</span> cannot be estimated uniquely. This is <strong>perfect multicollinearity</strong>. Far more common in practice is <strong>near multicollinearity</strong>: the regressors are so strongly interrelated that <span class="math inline">\(\mathbf X'\mathbf X\)</span> is nearly singular. The estimates can then be computed, but they are imprecise and unstable <span class="citation" data-cites="Montgomery2021 Belsley1980 Chatterjee2012">(<a href="references.html#ref-Montgomery2021" role="doc-biblioref">Montgomery, Peck, and Vining 2021</a>; <a href="references.html#ref-Belsley1980" role="doc-biblioref">Belsley, Kuh, and Welsch 1980</a>; <a href="references.html#ref-Chatterjee2012" role="doc-biblioref">Chatterjee and Hadi 2012</a>)</span>. In agricultural research, yield component analysis is a classic setting: tiller number and productive tiller number, plant height and panicle length, or rainfall and number of rainy days move together.</p>
+<section id="sources-of-multicollinearity" class="level2" data-number="11.1">
+<h2 data-number="11.1" class="anchored" data-anchor-id="sources-of-multicollinearity"><span class="header-section-number">11.1</span> Sources of multicollinearity</h2>
+<ul>
+<li><strong>The data collection method</strong>: sampling only a limited region of the regressor space, for example farms where high N is always accompanied by high P.</li>
+<li><strong>Constraints in the population</strong>: in a crop, the number of productive tillers cannot exceed the number of tillers, and the two are strongly related biologically.</li>
+<li><strong>Model specification</strong>: polynomial terms (<span class="math inline">\(x\)</span> and <span class="math inline">\(x^2\)</span> when <span class="math inline">\(x\)</span> has a small range), interaction terms.</li>
+<li><strong>Over-defined models</strong>: more regressors than the data can support (<span class="math inline">\(p\)</span> close to <span class="math inline">\(n\)</span>).</li>
+<li><strong>Time series</strong> in which several regressors share a common trend.</li>
+</ul>
+</section>
+<section id="effects-of-multicollinearity" class="level2" data-number="11.2">
+<h2 data-number="11.2" class="anchored" data-anchor-id="effects-of-multicollinearity"><span class="header-section-number">11.2</span> Effects of multicollinearity</h2>
+<p>Write <span class="math inline">\(\mathbf X'\mathbf X\)</span> in correlation form (<a href="standardized.html" class="quarto-xref"><span>Chapter 6</span></a>). The <span class="math inline">\(j\)</span>th diagonal element of <span class="math inline">\((\mathbf W'\mathbf W)^{-1}\)</span> is</p>
+<p><span class="math display">\[C_{jj}=\frac1{1-R_j^2},\]</span></p>
+<p>where <span class="math inline">\(R_j^2\)</span> is the coefficient of determination of the regression of <span class="math inline">\(x_j\)</span> on all the other regressors. Hence, in the original units,</p>
+<p><span id="eq-mc-var"><span class="math display">\[V(\hat\beta_j)=\frac{\sigma^2}{S_{jj}}\cdot\frac1{1-R_j^2}. \tag{11.1}\]</span></span></p>
+<p>As <span class="math inline">\(x_j\)</span> becomes more nearly a linear combination of the other regressors, <span class="math inline">\(R_j^2\to1\)</span> and <span class="math inline">\(V(\hat\beta_j)\to\infty\)</span>. The consequences are:</p>
+<ol type="1">
+<li><strong>Large variances and covariances</strong> of the estimates; wide confidence intervals.</li>
+<li><strong>Unstable estimates</strong>: small changes in the data (deleting a few observations, adding a regressor) produce large changes in the coefficients.</li>
+<li><strong>Wrong signs</strong>: coefficients may have signs contrary to theory or experience.</li>
+<li><strong>Insignificant <span class="math inline">\(t\)</span> values despite a significant overall <span class="math inline">\(F\)</span> and high <span class="math inline">\(R^2\)</span></strong>: jointly the regressors explain <span class="math inline">\(y\)</span> well, but the data cannot separate their individual effects.</li>
+<li>The expected squared distance from <span class="math inline">\(\hat{\boldsymbol\beta}\)</span> to <span class="math inline">\(\boldsymbol\beta\)</span> is large: <span class="math inline">\(E\left(\|\hat{\boldsymbol\beta}-\boldsymbol\beta\|^2\right)=\sigma^2\operatorname{tr}(\mathbf X'\mathbf X)^{-1}=\sigma^2\sum_j1/\lambda_j\)</span>, which explodes when any eigenvalue <span class="math inline">\(\lambda_j\)</span> is near zero.</li>
+</ol>
+<div class="callout callout-style-default callout-important callout-titled" title="Note">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Multicollinearity does <strong>not</strong> bias the estimates and need not harm <strong>prediction</strong>, provided new observations follow the same pattern of interrelation among the regressors as the sample. It is a problem of <em>interpretation</em> and <em>precision</em> of individual coefficients, and of prediction outside the pattern of the data.</p>
+</div>
+</div>
+</section>
+<section id="detecting-multicollinearity" class="level2" data-number="11.3">
+<h2 data-number="11.3" class="anchored" data-anchor-id="detecting-multicollinearity"><span class="header-section-number">11.3</span> Detecting multicollinearity</h2>
+<p><u><strong>1. Examination of the correlation matrix</strong></u></p>
+<p>Large pairwise correlations (<span class="math inline">\(|r_{ij}|&gt;0.8\)</span>) between regressors indicate collinearity. However, near-dependence among three or more regressors can exist even when no pairwise correlation is large, so this check is not sufficient.</p>
+<p><u><strong>2. Variance inflation factors</strong></u></p>
+<p><span id="eq-mc-vif"><span class="math display">\[VIF_j=C_{jj}=\frac1{1-R_j^2}. \tag{11.2}\]</span></span></p>
+<p><span class="math inline">\(VIF_j\)</span> is the factor by which the variance of <span class="math inline">\(\hat\beta_j\)</span> is inflated relative to the case of orthogonal regressors. A VIF exceeding 10 (some authors use 5) indicates that the coefficient is poorly estimated. <strong>Tolerance</strong> <span class="math inline">\(=1-R_j^2=1/VIF_j\)</span>.</p>
+<p><u><strong>3. Eigensystem analysis of <span class="math inline">\(\mathbf X'\mathbf X\)</span></strong></u></p>
+<p>Let <span class="math inline">\(\lambda_1\ge\lambda_2\ge\cdots\ge\lambda_k\)</span> be the eigenvalues of <span class="math inline">\(\mathbf X'\mathbf X\)</span> in correlation form. One or more small eigenvalues indicate near-linear dependencies. The <strong>condition number</strong> and <strong>condition indices</strong> are</p>
+<p><span id="eq-mc-kappa"><span class="math display">\[\kappa=\frac{\lambda_{\max}}{\lambda_{\min}},\qquad \kappa_j=\frac{\lambda_{\max}}{\lambda_j}. \tag{11.3}\]</span></span></p>
+<p><span class="math inline">\(\kappa&lt;100\)</span>: no serious problem; <span class="math inline">\(100\le\kappa\le1000\)</span>: moderate to strong multicollinearity; <span class="math inline">\(\kappa&gt;1000\)</span>: severe multicollinearity. (Belsley, Kuh and Welsch use the square roots, with critical values of about 10 and 30.) The number of large condition indices equals the number of near-dependencies, and the corresponding eigenvectors show which regressors are involved: if <span class="math inline">\(\lambda_j\approx0\)</span> with eigenvector <span class="math inline">\(\mathbf t_j\)</span>, then <span class="math inline">\(\mathbf W\mathbf t_j\approx\mathbf 0\)</span>.</p>
+<p><u><strong>4. Other indicators</strong></u></p>
+<ul>
+<li>The determinant <span class="math inline">\(|\mathbf W'\mathbf W|=\prod\lambda_j\)</span> lies between 0 (exact dependence) and 1 (orthogonal regressors).</li>
+<li>A significant overall <span class="math inline">\(F\)</span> with no significant <span class="math inline">\(t\)</span> values.</li>
+<li>Coefficients with unexpected signs or magnitudes.</li>
+<li><strong>Klein’s rule</strong>: multicollinearity is troublesome if any <span class="math inline">\(R_j^2\)</span> exceeds the <span class="math inline">\(R^2\)</span> of the regression of <span class="math inline">\(y\)</span> on all regressors.</li>
+<li><strong>Variance decomposition proportions</strong> <span class="citation" data-cites="Belsley1980">(<a href="references.html#ref-Belsley1980" role="doc-biblioref">Belsley, Kuh, and Welsch 1980</a>)</span>: the proportion of each <span class="math inline">\(V(\hat\beta_j)\)</span> associated with each eigenvalue; two or more coefficients with high proportions (&gt;0.5) on the same small eigenvalue are involved in the same dependency.</li>
+</ul>
+<div id="exm-mc-rice" class="theorem example">
+<p><span class="theorem-title"><strong>Example 11.1</strong></span> Rice grain yield (g/hill) was regressed on plant height (cm), tillers per hill, productive tillers per hill, panicle length (cm) and grains per panicle for 25 hills (<code>csv/ricecomp.csv</code>). Examine the regression for multicollinearity.</p>
+<p><strong>Solution</strong></p>
+<p>The full fit gives <span class="math inline">\(R^2=0.865\)</span> and overall <span class="math inline">\(F=24.38\)</span> (highly significant), but the coefficients of tillers and productive tillers are -0.061 (<span class="math inline">\(t=-0.12\)</span>) and 0.875 (<span class="math inline">\(t=1.48\)</span>): neither is significant and tillers even has a negative sign, although both are known to raise yield. Their standard errors are very large. The correlation between tillers and productive tillers is 0.991.</p>
+<div class="cell" data-layout-align="center">
+<div id="tbl-mc-vif" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-layout-align="center">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mc-vif-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;11.1: Variance inflation factors and eigenvalues of the correlation matrix of regressors
+</figcaption>
+<div aria-describedby="tbl-mc-vif-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;">Regressor</th>
+<th style="text-align: center;">VIF</th>
+<th style="text-align: center;"><span class="math inline">\(R_j^2\)</span></th>
+<th style="text-align: center;">Eigenvalue</th>
+<th style="text-align: center;">Condition index</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">height</td>
+<td style="text-align: left;">height</td>
+<td style="text-align: center;">1.09</td>
+<td style="text-align: center;">0.0798</td>
+<td style="text-align: center;">2.0620</td>
+<td style="text-align: center;">1.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">tillers</td>
+<td style="text-align: left;">tillers</td>
+<td style="text-align: center;">62.75</td>
+<td style="text-align: center;">0.9841</td>
+<td style="text-align: center;">1.2314</td>
+<td style="text-align: center;">1.7</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">prodtill</td>
+<td style="text-align: left;">prodtill</td>
+<td style="text-align: center;">63.34</td>
+<td style="text-align: center;">0.9842</td>
+<td style="text-align: center;">0.9942</td>
+<td style="text-align: center;">2.1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">panicle</td>
+<td style="text-align: left;">panicle</td>
+<td style="text-align: center;">1.15</td>
+<td style="text-align: center;">0.1289</td>
+<td style="text-align: center;">0.7044</td>
+<td style="text-align: center;">2.9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">grains</td>
+<td style="text-align: left;">grains</td>
+<td style="text-align: center;">1.05</td>
+<td style="text-align: center;">0.0507</td>
+<td style="text-align: center;">0.0080</td>
+<td style="text-align: center;">259.1</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>The VIFs of tillers and productive tillers are about 63 (<a href="#tbl-mc-vif" class="quarto-xref">Table&nbsp;<span>11.1</span></a>), far above 10. The smallest eigenvalue is 0.0080, giving a condition number <span class="math inline">\(\kappa=2.062/0.0080=259.1\)</span>, which lies in the range 100 to 1000 and indicates one strong near-dependency. Its eigenvector, <span class="math inline">\((0.008,\ 0.705,\ -0.709,\ -0.017,\ -0.019)\)</span>, loads almost entirely on tillers and productive tillers.</p>
+<p>Dropping tillers (which carries the same information as productive tillers) gives VIFs all below 2, <span class="math inline">\(R^2=0.865\)</span> (almost unchanged), and a productive-tiller coefficient of 0.804 with <span class="math inline">\(t=10.79\)</span>.</p>
+</div>
+</section>
+<section id="remedies-for-multicollinearity" class="level2" data-number="11.4">
+<h2 data-number="11.4" class="anchored" data-anchor-id="remedies-for-multicollinearity"><span class="header-section-number">11.4</span> Remedies for multicollinearity</h2>
+<ol type="1">
+<li><strong>Collect additional data</strong> in the region of the regressor space that is poorly covered, if possible (for example, include farms with high N but low P). Often impossible in observational studies.</li>
+<li><strong>Respecify the model</strong>: drop one of a set of collinear regressors, or combine them into a single index (for example, total nutrients, or a ratio). Use subject-matter knowledge to decide which variable carries the information.</li>
+<li><strong>Use prior information</strong>: impose restrictions by restricted least squares (<a href="inference.html#sec-inf-restricted" class="quarto-xref"><span>Section 7.9</span></a>).</li>
+<li><strong>Centering</strong> regressors before forming polynomial or interaction terms removes the “non-essential” collinearity between <span class="math inline">\(x\)</span> and <span class="math inline">\(x^2\)</span> (<a href="polynomial.html" class="quarto-xref"><span>Chapter 13</span></a>).</li>
+<li><strong>Biased estimation</strong>: ridge regression and principal component regression trade a small bias for a large reduction in variance.</li>
+</ol>
+<section id="ridge-regression" class="level3" data-number="11.4.1">
+<h3 data-number="11.4.1" class="anchored" data-anchor-id="ridge-regression"><span class="header-section-number">11.4.1</span> Ridge regression</h3>
+<p>Hoerl and Kennard <span class="citation" data-cites="Hoerl1970">(<a href="references.html#ref-Hoerl1970" role="doc-biblioref">Hoerl and Kennard 1970</a>)</span> proposed adding a small constant <span class="math inline">\(k\ge0\)</span> to the diagonal of <span class="math inline">\(\mathbf X'\mathbf X\)</span> (in correlation form):</p>
+<p><span id="eq-mc-ridge"><span class="math display">\[\hat{\boldsymbol\beta}_R(k)=(\mathbf W'\mathbf W+k\mathbf I)^{-1}\mathbf W'\mathbf y^0. \tag{11.4}\]</span></span></p>
+<p><span class="math inline">\(\hat{\boldsymbol\beta}_R(k)\)</span> is biased for <span class="math inline">\(k&gt;0\)</span>, but its variance <span class="math inline">\(\sigma^2(\mathbf W'\mathbf W+k\mathbf I)^{-1}\mathbf W'\mathbf W(\mathbf W'\mathbf W+k\mathbf I)^{-1}\)</span> falls rapidly as <span class="math inline">\(k\)</span> increases. There always exists a <span class="math inline">\(k&gt;0\)</span> for which the mean squared error of the ridge estimator is less than that of OLS. In practice <span class="math inline">\(k\)</span> is chosen from the <strong>ridge trace</strong> (a plot of the coefficients against <span class="math inline">\(k\)</span>, choosing the smallest <span class="math inline">\(k\)</span> at which they stabilize), by generalized cross-validation, or by the Hoerl–Kennard–Baldwin formula <span class="math inline">\(k=p\hat\sigma^2/\hat{\boldsymbol\beta}'\hat{\boldsymbol\beta}\)</span>.</p>
+</section>
+<section id="principal-component-regression" class="level3" data-number="11.4.2">
+<h3 data-number="11.4.2" class="anchored" data-anchor-id="principal-component-regression"><span class="header-section-number">11.4.2</span> Principal component regression</h3>
+<p>Transform the standardized regressors to their principal components <span class="math inline">\(\mathbf Z=\mathbf W\mathbf T\)</span>, where <span class="math inline">\(\mathbf T\)</span> is the matrix of eigenvectors of <span class="math inline">\(\mathbf W'\mathbf W\)</span>. The components are orthogonal with variances <span class="math inline">\(\lambda_j\)</span>. Regress <span class="math inline">\(y\)</span> on the components, <strong>delete</strong> those with small eigenvalues (which carry the near-dependencies), and transform the remaining coefficients back: <span class="math inline">\(\hat{\boldsymbol\beta}_{PC}=\mathbf T_r\hat{\boldsymbol\alpha}_r\)</span>. Deleting a component imposes the restriction that the corresponding linear combination of coefficients is zero.</p>
+</section>
+</section>
+<section id="r-practical" class="level2" data-number="11.5">
+<h2 data-number="11.5" class="anchored" data-anchor-id="r-practical"><span class="header-section-number">11.5</span> R practical</h2>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>rc  <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"csv/ricecomp.csv"</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">lm</span>(yield <span class="sc">~</span> ., <span class="at">data =</span> rc)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(fit)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; 
+#&gt; Call:
+#&gt; lm(formula = yield ~ ., data = rc)
+#&gt; 
+#&gt; Residuals:
+#&gt;      Min       1Q   Median       3Q      Max 
+#&gt; -1.50557 -0.65444  0.03807  0.52455  1.42837 
+#&gt; 
+#&gt; Coefficients:
+#&gt;              Estimate Std. Error t value Pr(&gt;|t|)
+#&gt; (Intercept)  6.702726   4.794134   1.398    0.178
+#&gt; height       0.022375   0.020573   1.088    0.290
+#&gt; tillers     -0.060854   0.502588  -0.121    0.905
+#&gt; prodtill     0.875427   0.593474   1.475    0.157
+#&gt; panicle     -0.105011   0.185161  -0.567    0.577
+#&gt; grains       0.008688   0.012006   0.724    0.478
+#&gt; 
+#&gt; Residual standard error: 0.8698 on 19 degrees of freedom
+#&gt; Multiple R-squared:  0.8652, Adjusted R-squared:  0.8297 
+#&gt; F-statistic: 24.38 on 5 and 19 DF,  p-value: 1.18e-07</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">cor</span>(rc[, <span class="sc">-</span><span class="dv">1</span>]), <span class="dv">3</span>)               <span class="co"># correlation matrix of regressors</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt;          height tillers prodtill panicle grains
+#&gt; height    1.000   0.030    0.032   0.243  0.087
+#&gt; tillers   0.030   1.000    0.991  -0.182  0.027
+#&gt; prodtill  0.032   0.991    1.000  -0.203  0.002
+#&gt; panicle   0.243  -0.182   -0.203   1.000 -0.009
+#&gt; grains    0.087   0.027    0.002  -0.009  1.000</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>car<span class="sc">::</span><span class="fu">vif</span>(fit)                         <span class="co"># variance inflation factors</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt;    height   tillers  prodtill   panicle    grains 
+#&gt;  1.086671 62.752210 63.336218  1.148024  1.053433</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>e <span class="ot">&lt;-</span> <span class="fu">eigen</span>(<span class="fu">cor</span>(rc[, <span class="sc">-</span><span class="dv">1</span>]))             <span class="co"># eigensystem of W'W</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>e<span class="sc">$</span>values</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; [1] 2.062020094 1.231438219 0.994228977 0.704354347 0.007958362</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">max</span>(e<span class="sc">$</span>values) <span class="sc">/</span> <span class="fu">min</span>(e<span class="sc">$</span>values)         <span class="co"># condition number</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; [1] 259.1011</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(e<span class="sc">$</span>vectors[, <span class="dv">5</span>], <span class="dv">3</span>)              <span class="co"># direction of the near-dependency</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; [1]  0.008  0.705 -0.709 -0.017 -0.019</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">det</span>(<span class="fu">cor</span>(rc[, <span class="sc">-</span><span class="dv">1</span>]))                    <span class="co"># determinant of W'W</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; [1] 0.01415164</code></pre>
+</div>
+</div>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(MASS)</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>rr <span class="ot">&lt;-</span> <span class="fu">lm.ridge</span>(yield <span class="sc">~</span> ., <span class="at">data =</span> rc, <span class="at">lambda =</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">10</span>, <span class="at">by =</span> <span class="fl">0.1</span>))</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="fu">matplot</span>(rr<span class="sc">$</span>lambda, <span class="fu">t</span>(rr<span class="sc">$</span>coef), <span class="at">type =</span> <span class="st">"l"</span>, <span class="at">lty =</span> <span class="dv">1</span>, <span class="at">lwd =</span> <span class="dv">2</span>,</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>        <span class="at">xlab =</span> <span class="st">"k (lambda)"</span>, <span class="at">ylab =</span> <span class="st">"Standardized coefficient"</span>)</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="fu">legend</span>(<span class="st">"topright"</span>, <span class="fu">names</span>(rc)[<span class="sc">-</span><span class="dv">1</span>], <span class="at">col =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>, <span class="at">lty =</span> <span class="dv">1</span>, <span class="at">bty =</span> <span class="st">"n"</span>)</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="fu">select</span>(rr)                            <span class="co"># HKB, L-W and GCV choices of k</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; modified HKB estimator is 0.5321467 
+#&gt; modified L-W estimator is 0.6152379 
+#&gt; smallest value of GCV  at 2.9</code></pre>
+</div>
+<div class="cell-output-display">
+<div id="fig-mc-ridge" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-mc-ridge-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="multicollinearity_files/figure-html/fig-mc-ridge-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mc-ridge-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;11.1: Ridge trace for the rice yield component data
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Principal component regression: drop the smallest component</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>W  <span class="ot">&lt;-</span> <span class="fu">scale</span>(rc[, <span class="sc">-</span><span class="dv">1</span>]); pc <span class="ot">&lt;-</span> <span class="fu">prcomp</span>(W)</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>Z  <span class="ot">&lt;-</span> pc<span class="sc">$</span>x[, <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>]                     <span class="co"># keep 4 of 5 components</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>fpc <span class="ot">&lt;-</span> <span class="fu">lm</span>(<span class="fu">scale</span>(rc<span class="sc">$</span>yield) <span class="sc">~</span> Z <span class="sc">-</span> <span class="dv">1</span>)</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>bpc <span class="ot">&lt;-</span> pc<span class="sc">$</span>rotation[, <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>] <span class="sc">%*%</span> <span class="fu">coef</span>(fpc) <span class="co"># standardized coefficients</span></span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">drop</span>(bpc), <span class="dv">3</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt;   height  tillers prodtill  panicle   grains 
+#&gt;    0.102    0.453    0.452   -0.064    0.048</code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-caution callout-titled" title="Historical Insights">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Historical Insights
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Frisch’s confluence analysis and Hoerl’s ridge</strong></p>
+<p>The term <em>multicollinearity</em> was coined by the Norwegian economist Ragnar Frisch in 1934, in his work on “confluence analysis”, which studied how interrelations among economic variables make it impossible to identify separate effects. Frisch shared the first Nobel Prize in Economics in 1969. Arthur Hoerl, a chemical engineer at DuPont, introduced ridge analysis for response surfaces in 1962 and, with Robert Kennard, ridge regression in 1970 <span class="citation" data-cites="Hoerl1970">(<a href="references.html#ref-Hoerl1970" role="doc-biblioref">Hoerl and Kennard 1970</a>)</span>. The idea of accepting bias to reduce variance, controversial at the time, is now central to modern statistical learning (the lasso and elastic net are its descendants).</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled" title="Quotes to Inspire">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Quotes to Inspire
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>“It is the mark of an educated mind to rest satisfied with the degree of precision which the nature of the subject admits.”</strong><br>
+<strong>- Aristotle</strong></p>
+</div>
+</div>
+</section>
+<section id="chapter-summary" class="level2" data-number="11.6">
+<h2 data-number="11.6" class="anchored" data-anchor-id="chapter-summary"><span class="header-section-number">11.6</span> Chapter Summary</h2>
+<section id="fill-in-the-blanks" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="fill-in-the-blanks">Fill in the blanks</h3>
+<p>Answers are given at the end of the chapter.</p>
+<ol type="1">
+<li><p>An exact linear relation among the columns of <span class="math inline">\(\mathbf X\)</span> makes <span class="math inline">\(\mathbf X'\mathbf X\)</span> __________.</p></li>
+<li><p><span class="math inline">\(VIF_j=\)</span> __________, where <span class="math inline">\(R_j^2\)</span> is from regressing <span class="math inline">\(x_j\)</span> on the other regressors.</p></li>
+<li><p>A VIF greater than __________ is usually taken to indicate serious multicollinearity.</p></li>
+<li><p>The reciprocal of VIF is called __________.</p></li>
+<li><p>The condition number is <span class="math inline">\(\kappa=\)</span> __________.</p></li>
+<li><p>A condition number above __________ indicates severe multicollinearity.</p></li>
+<li><p>Multicollinearity does not cause __________ in the OLS estimates.</p></li>
+<li><p>The ridge estimator is <span class="math inline">\(\hat{\boldsymbol\beta}_R=\)</span> __________.</p></li>
+<li><p>The plot of ridge coefficients against <span class="math inline">\(k\)</span> is called the __________.</p></li>
+<li><p>In principal component regression, components with small __________ are deleted.</p></li>
+</ol>
+</section>
+<section id="short-answer-questions" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="short-answer-questions">Short-answer questions</h3>
+<ol type="1">
+<li><p>Distinguish between perfect and near multicollinearity.</p></li>
+<li><p>List the sources of multicollinearity in agricultural data.</p></li>
+<li><p>Derive the relation between <span class="math inline">\(V(\hat\beta_j)\)</span> and <span class="math inline">\(R_j^2\)</span>.</p></li>
+<li><p>Explain the effects of multicollinearity on regression results.</p></li>
+<li><p>Why is examination of pairwise correlations not sufficient to detect multicollinearity?</p></li>
+<li><p>Explain VIF, eigenvalues and the condition number as diagnostics.</p></li>
+<li><p>State Klein’s rule.</p></li>
+<li><p>Describe the remedies for multicollinearity.</p></li>
+<li><p>Explain ridge regression. Why is a biased estimator acceptable?</p></li>
+<li><p>Explain principal component regression.</p></li>
+</ol>
+</section>
+<section id="numerical-and-conceptual-questions" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="numerical-and-conceptual-questions">Numerical and conceptual questions</h3>
+<p>Answers are given at the end of the chapter.</p>
+<ol type="1">
+<li><p>Regressing <span class="math inline">\(x_2\)</span> on the other regressors gives <span class="math inline">\(R_2^2=0.92\)</span>. Find <span class="math inline">\(VIF_2\)</span> and the tolerance.</p></li>
+<li><p>For two regressors with correlation <span class="math inline">\(r_{12}=0.95\)</span>, find the VIF of each.</p></li>
+<li><p>The eigenvalues of <span class="math inline">\(\mathbf W'\mathbf W\)</span> are 2.8, 1.1, 0.098 and 0.002. Find the condition number and condition indices and interpret.</p></li>
+<li><p>For Question 3, find <span class="math inline">\(|\mathbf W'\mathbf W|\)</span>.</p></li>
+<li><p>A model has <span class="math inline">\(R^2=0.85\)</span>; the auxiliary <span class="math inline">\(R^2\)</span> values are 0.62, 0.90 and 0.45. Apply Klein’s rule.</p></li>
+<li><p>If <span class="math inline">\(V(\hat\beta_j)=0.04\)</span> with orthogonal regressors, what is it when <span class="math inline">\(VIF_j=25\)</span>?</p></li>
+<li><p>A regression has overall <span class="math inline">\(F\)</span> significant at 1% but no <span class="math inline">\(t\)</span> value significant at 5%. What is the likely cause?</p></li>
+<li><p>Why does centering reduce the correlation between <span class="math inline">\(x\)</span> and <span class="math inline">\(x^2\)</span>?</p></li>
+</ol>
+</section>
+<section id="important-formulae" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="important-formulae">Important formulae</h3>
+<p>Variance of a coefficient:</p>
+<p><span class="math display">\[
+V(\hat\beta_j)=\frac{\sigma^2}{S_{jj}(1-R_j^2)}
+\]</span></p>
+<p>Variance inflation factor:</p>
+<p><span class="math display">\[
+VIF_j=\frac1{1-R_j^2}
+\]</span></p>
+<p>Condition number and indices:</p>
+<p><span class="math display">\[
+\kappa=\frac{\lambda_{\max}}{\lambda_{\min}},\qquad\kappa_j=\frac{\lambda_{\max}}{\lambda_j}
+\]</span></p>
+<p>Ridge estimator:</p>
+<p><span class="math display">\[
+\hat{\boldsymbol\beta}_R(k)=(\mathbf W'\mathbf W+k\mathbf I)^{-1}\mathbf W'\mathbf y^0
+\]</span></p>
+</section>
+<section id="quick-revision" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="quick-revision">Quick revision</h3>
+<ul>
+<li>Multicollinearity → near-dependence among regressors → <span class="math inline">\(\mathbf X'\mathbf X\)</span> nearly singular.</li>
+<li>Effects → large SEs, unstable and wrong-signed coefficients, high <span class="math inline">\(R^2\)</span> with insignificant <span class="math inline">\(t\)</span>.</li>
+<li>Detect → correlations, VIF &gt; 10, small eigenvalues, <span class="math inline">\(\kappa&gt;1000\)</span>.</li>
+<li>Remedy → more data, respecify, restrictions, centering, ridge, principal components.</li>
+<li>No bias; prediction within the data pattern is unaffected.</li>
+</ul>
+</section>
+<section id="answers-to-fill-in-the-blanks" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="answers-to-fill-in-the-blanks">Answers to fill in the blanks</h3>
+<div class="answer-key">
+<p><code>1.</code> Singular <code>2.</code> <span class="math inline">\(1/(1-R_j^2)\)</span> <code>3.</code> 10 <code>4.</code> Tolerance <code>5.</code> <span class="math inline">\(\lambda_{\max}/\lambda_{\min}\)</span> <code>6.</code> 1000 <code>7.</code> Bias <code>8.</code> <span class="math inline">\((\mathbf W'\mathbf W+k\mathbf I)^{-1}\mathbf W'\mathbf y^0\)</span> <code>9.</code> Ridge trace <code>10.</code> Eigenvalues</p>
+</div>
+</section>
+<section id="solutions-to-numerical-and-conceptual-questions" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="solutions-to-numerical-and-conceptual-questions">Solutions to numerical and conceptual questions</h3>
+<ol type="1">
+<li><p><span class="math inline">\(VIF_2=1/0.08=12.5\)</span>; tolerance <span class="math inline">\(=0.08\)</span> (<a href="#eq-mc-vif" class="quarto-xref">Equation&nbsp;<span>11.2</span></a>).</p></li>
+<li><p><span class="math inline">\(VIF=1/(1-0.9025)=10.26\)</span> for both.</p></li>
+<li><p><span class="math inline">\(\kappa=2.8/0.002=1400&gt;1000\)</span>: severe; condition indices 1, 2.55, 28.6, 1400; one severe dependency (and possibly a weak one).</p></li>
+<li><p><span class="math inline">\(|\mathbf W'\mathbf W|=2.8\times1.1\times0.098\times0.002=0.000604\)</span>, close to 0.</p></li>
+<li><p><span class="math inline">\(0.90&gt;0.85\)</span>, so by Klein’s rule multicollinearity involving the second regressor is troublesome.</p></li>
+<li><p><span class="math inline">\(0.04\times25=1.0\)</span> (standard error 5 times larger).</p></li>
+<li><p>Multicollinearity: jointly the regressors explain <span class="math inline">\(y\)</span>, but their separate effects cannot be distinguished.</p></li>
+<li><p>When <span class="math inline">\(x\)</span> takes only positive values over a narrow range, <span class="math inline">\(x\)</span> and <span class="math inline">\(x^2\)</span> increase together almost linearly; after centering, <span class="math inline">\((x-\bar x)\)</span> and <span class="math inline">\((x-\bar x)^2\)</span> are nearly uncorrelated for a symmetric design.</p></li>
+</ol>
+
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list" style="display: none">
+<div id="ref-Belsley1980" class="csl-entry" role="listitem">
+Belsley, David A., Edwin Kuh, and Roy E. Welsch. 1980. <em>Regression Diagnostics: Identifying Influential Data and Sources of Collinearity</em>. New York: John Wiley &amp; Sons.
+</div>
+<div id="ref-Chatterjee2012" class="csl-entry" role="listitem">
+Chatterjee, Samprit, and Ali S. Hadi. 2012. <em>Regression Analysis by Example</em>. 5th ed. Hoboken, NJ: John Wiley &amp; Sons.
+</div>
+<div id="ref-Hoerl1970" class="csl-entry" role="listitem">
+Hoerl, Arthur E., and Robert W. Kennard. 1970. <span>“Ridge Regression: Biased Estimation for Nonorthogonal Problems.”</span> <em>Technometrics</em> 12 (1): 55–67. <a href="https://doi.org/10.1080/00401706.1970.10488634">https://doi.org/10.1080/00401706.1970.10488634</a>.
+</div>
+<div id="ref-Montgomery2021" class="csl-entry" role="listitem">
+Montgomery, Douglas C., Elizabeth A. Peck, and G. Geoffrey Vining. 2021. <em>Introduction to Linear Regression Analysis</em>. 6th ed. Hoboken, NJ: John Wiley &amp; Sons.
+</div>
+</div>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const disableStylesheet = (stylesheets) => {
+    for (let i=0; i < stylesheets.length; i++) {
+      const stylesheet = stylesheets[i];
+      stylesheet.rel = 'prefetch';
+    }
+  }
+  const enableStylesheet = (stylesheets) => {
+    for (let i=0; i < stylesheets.length; i++) {
+      const stylesheet = stylesheets[i];
+      stylesheet.rel = 'stylesheet';
+    }
+  }
+  const manageTransitions = (selector, allowTransitions) => {
+    const els = window.document.querySelectorAll(selector);
+    for (let i=0; i < els.length; i++) {
+      const el = els[i];
+      if (allowTransitions) {
+        el.classList.remove('notransition');
+      } else {
+        el.classList.add('notransition');
+      }
+    }
+  }
+  const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+    const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+    const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+    let newTheme = '';
+    if(darkModeDefault) {
+      newTheme = isAlternate ? baseTheme : alternateTheme;
+    } else {
+      newTheme = isAlternate ? alternateTheme : baseTheme;
+    }
+    const changeGiscusTheme = () => {
+      // From: https://github.com/giscus/giscus/issues/336
+      const sendMessage = (message) => {
+        const iframe = document.querySelector('iframe.giscus-frame');
+        if (!iframe) return;
+        iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+      }
+      sendMessage({
+        setConfig: {
+          theme: newTheme
+        }
+      });
+    }
+    const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+    if (isGiscussLoaded) {
+      changeGiscusTheme();
+    }
+  }
+  const toggleColorMode = (alternate) => {
+    // Switch the stylesheets
+    const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+    manageTransitions('#quarto-margin-sidebar .nav-link', false);
+    if (alternate) {
+      enableStylesheet(alternateStylesheets);
+      for (const sheetNode of alternateStylesheets) {
+        if (sheetNode.id === "quarto-bootstrap") {
+          toggleBodyColorMode(sheetNode);
+        }
+      }
+    } else {
+      disableStylesheet(alternateStylesheets);
+      toggleBodyColorPrimary();
+    }
+    manageTransitions('#quarto-margin-sidebar .nav-link', true);
+    // Switch the toggles
+    const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+    for (let i=0; i < toggles.length; i++) {
+      const toggle = toggles[i];
+      if (toggle) {
+        if (alternate) {
+          toggle.classList.add("alternate");     
+        } else {
+          toggle.classList.remove("alternate");
+        }
+      }
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455)
+    if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+      manageTransitions("body", false);
+      window.scrollTo(0, 1);
+      setTimeout(() => {
+        window.scrollTo(0, 0);
+        manageTransitions("body", true);
+      }, 40);  
+    }
+  }
+  const isFileUrl = () => { 
+    return window.location.protocol === 'file:';
+  }
+  const hasAlternateSentinel = () => {  
+    let styleSentinel = getColorSchemeSentinel();
+    if (styleSentinel !== null) {
+      return styleSentinel === "alternate";
+    } else {
+      return false;
+    }
+  }
+  const setStyleSentinel = (alternate) => {
+    const value = alternate ? "alternate" : "default";
+    if (!isFileUrl()) {
+      window.localStorage.setItem("quarto-color-scheme", value);
+    } else {
+      localAlternateSentinel = value;
+    }
+  }
+  const getColorSchemeSentinel = () => {
+    if (!isFileUrl()) {
+      const storageValue = window.localStorage.getItem("quarto-color-scheme");
+      return storageValue != null ? storageValue : localAlternateSentinel;
+    } else {
+      return localAlternateSentinel;
+    }
+  }
+  const darkModeDefault = false;
+  let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+  // Dark / light mode switch
+  window.quartoToggleColorScheme = () => {
+    // Read the current dark / light value 
+    let toAlternate = !hasAlternateSentinel();
+    toggleColorMode(toAlternate);
+    setStyleSentinel(toAlternate);
+    toggleGiscusIfUsed(toAlternate, darkModeDefault);
+  };
+  // Ensure there is a toggle, if there isn't float one in the top right
+  if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+    const a = window.document.createElement('a');
+    a.classList.add('top-right');
+    a.classList.add('quarto-color-scheme-toggle');
+    a.href = "";
+    a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+    const i = window.document.createElement("i");
+    i.classList.add('bi');
+    a.appendChild(i);
+    window.document.body.appendChild(a);
+  }
+  // Switch to dark mode if need be
+  if (hasAlternateSentinel()) {
+    toggleColorMode(true);
+  } else {
+    toggleColorMode(false);
+  }
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp("https:\/\/kaumelon\.github\.io\/Regression\/");
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./autocorrelation.html" class="pagination-link" aria-label="Autocorrelated Errors">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Autocorrelated Errors</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./wlsBoxcox.html" class="pagination-link" aria-label="Heteroscedasticity, Weighted Least Squares and Transformations">
+        <span class="nav-page-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Heteroscedasticity, Weighted Least Squares and Transformations</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Published by PAPAYA publishing division of <a href="https://www.statoberry.com/papaya"><img src="./images/statoberry.png" class="img-fluid" style="width: auto; height: 35px; padding-left: 10px; padding-right: 10px; margin-bottom:5px;"></a></p>
+</div>   
+    <div class="nav-footer-center">
+<p><a href="https://www.statoberry.com/papaya"><img src="./images/papayalogo.png" class="img-fluid" style="width: auto; height: 90px; padding-left: 10px; padding-right: 10px; margin-bottom:5px;"></a></p>
+</div>
+    <div class="nav-footer-right">
+<p>Licenced under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC-BY-NC-ND 4.0 Int License</a> <a href="http://creativecommons.org/licenses/by-nc-nd/4.0/"><img src="./images/cclogo.png" class="img-fluid" style="width: auto; height: 35px; padding-left: 10px; padding-right: 10px; margin-bottom:5px;"></a> Built with <a href="https://quarto.org/">Quarto</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.6.42">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>5&nbsp; Maximum Likelihood Estimation and the Gauss–Markov Theorem – REGRESSION ANALYSIS</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./standardized.html" rel="next">
+<link href="./multipleReg.html" rel="prev">
+<link href="./images/cover.png" rel="icon" type="image/png">
+<script src="site_libs/quarto-html/quarto.js"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-2f5df379a58b258e96c21c0638c20c03.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-b53751a350365c71b6c909e95f209ed1.css" rel="prefetch" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-8f359c8961032c77232987adfa63b820.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-ebf8a89725ddd43957fe38c8055a2064.min.css" rel="prefetch" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>
+/* Natural column widths for short data tables; retain local mobile scrolling. */
+main table.compact-data-table {
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+  margin-inline: auto;
+  table-layout: auto;
+}
+main table.compact-data-table th,
+main table.compact-data-table td {
+  padding: 0.4em 1em;
+  vertical-align: middle;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+</style>
+<script>
+// kable HTML cells retain $...$ delimiters; Pandoc's normal prose uses \(...\).
+// Support both without changing the table data, markup, or print rendering.
+window.MathJax = {
+  tex: {
+    inlineMath: { "[+]": [["$", "$"]] },
+    processEscapes: true
+  }
+};
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<meta property="og:title" content="5&nbsp; Maximum Likelihood Estimation and the Gauss–Markov Theorem – REGRESSION ANALYSIS">
+<meta property="og:description" content="">
+<meta property="og:image" content="https://kaumelon.github.io/Regression/images/cover.png">
+<meta property="og:site_name" content="REGRESSION ANALYSIS">
+<meta property="og:image:alt" content="Regression Analysis">
+<meta property="og:image:height" content="1200">
+<meta property="og:image:width" content="900">
+<meta name="twitter:title" content="5&nbsp; Maximum Likelihood Estimation and the Gauss–Markov Theorem – REGRESSION ANALYSIS">
+<meta name="twitter:description" content="">
+<meta name="twitter:image" content="https://kaumelon.github.io/Regression/images/cover.png">
+<meta name="twitter:image:alt" content="Regression Analysis">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image-height" content="1200">
+<meta name="twitter:image-width" content="900">
+</head>
+
+<body class="nav-sidebar floating">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./multipleReg.html">The General Linear Model</a></li><li class="breadcrumb-item"><a href="./mleGaussMarkov.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Maximum Likelihood Estimation and the Gauss–Markov Theorem</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      <img src="./images/cover.png" alt="" class="sidebar-logo py-0 d-lg-inline d-none">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">REGRESSION ANALYSIS</a> 
+        <div class="sidebar-tools-main tools-wide">
+    <a href="https://github.com/KAUMELON/Regression" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./preface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Foundations</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction to Regression Analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./correlation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Correlation Analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./simpleReg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Simple Linear Regression</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">The General Linear Model</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./multipleReg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Multiple Linear Regression in Matrix Form</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./mleGaussMarkov.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Maximum Likelihood Estimation and the Gauss–Markov Theorem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./standardized.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Standardized Regression Coefficients</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Hypothesis Testing, Confidence Regions and Goodness of Fit</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Diagnostics and Remedies</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./residuals.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Residual Analysis and Model Adequacy Checking</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./influence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Diagnostics for Leverage and Influence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./autocorrelation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Autocorrelated Errors</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./multicollinearity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Multicollinearity</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./wlsBoxcox.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Heteroscedasticity, Weighted Least Squares and Transformations</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Extending the Model</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./polynomial.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Polynomial Regression, Orthogonal Polynomials and Optimum Doses</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./dummy.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Indicator (Dummy) Variables</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./selection.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Selection of Variables and Model Building</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./robust.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Least Median of Squares and Robust Regression</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./nonlinear.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Nonlinear Regression</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix_matrix.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Matrix Results Used in Regression</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix_practicals.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">R Practicals</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix_syllabus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Syllabus Coverage</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#sec-mle-ml" id="toc-sec-mle-ml" class="nav-link active" data-scroll-target="#sec-mle-ml"><span class="header-section-number">5.1</span> Maximum likelihood estimation</a></li>
+  <li><a href="#sec-mle-compare" id="toc-sec-mle-compare" class="nav-link" data-scroll-target="#sec-mle-compare"><span class="header-section-number">5.2</span> Comparing the OLSE and the MLE</a></li>
+  <li><a href="#sec-mle-gmsetup" id="toc-sec-mle-gmsetup" class="nav-link" data-scroll-target="#sec-mle-gmsetup"><span class="header-section-number">5.3</span> The Gauss–Markov set-up</a></li>
+  <li><a href="#sec-mle-gm" id="toc-sec-mle-gm" class="nav-link" data-scroll-target="#sec-mle-gm"><span class="header-section-number">5.4</span> The Gauss–Markov theorem</a>
+  <ul class="collapse">
+  <li><a href="#an-alternative-proof-for-the-full-rank-case" id="toc-an-alternative-proof-for-the-full-rank-case" class="nav-link" data-scroll-target="#an-alternative-proof-for-the-full-rank-case"><span class="header-section-number">5.4.1</span> An alternative proof for the full rank case</a></li>
+  </ul></li>
+  <li><a href="#r-practical" id="toc-r-practical" class="nav-link" data-scroll-target="#r-practical"><span class="header-section-number">5.5</span> R practical</a></li>
+  <li><a href="#chapter-summary" id="toc-chapter-summary" class="nav-link" data-scroll-target="#chapter-summary"><span class="header-section-number">5.6</span> Chapter Summary</a>
+  <ul class="collapse">
+  <li><a href="#fill-in-the-blanks" id="toc-fill-in-the-blanks" class="nav-link" data-scroll-target="#fill-in-the-blanks">Fill in the blanks</a></li>
+  <li><a href="#short-answer-questions" id="toc-short-answer-questions" class="nav-link" data-scroll-target="#short-answer-questions">Short-answer questions</a></li>
+  <li><a href="#numerical-and-conceptual-questions" id="toc-numerical-and-conceptual-questions" class="nav-link" data-scroll-target="#numerical-and-conceptual-questions">Numerical and conceptual questions</a></li>
+  <li><a href="#important-formulae" id="toc-important-formulae" class="nav-link" data-scroll-target="#important-formulae">Important formulae</a></li>
+  <li><a href="#quick-revision" id="toc-quick-revision" class="nav-link" data-scroll-target="#quick-revision">Quick revision</a></li>
+  <li><a href="#answers-to-fill-in-the-blanks" id="toc-answers-to-fill-in-the-blanks" class="nav-link" data-scroll-target="#answers-to-fill-in-the-blanks">Answers to fill in the blanks</a></li>
+  <li><a href="#solutions-to-numerical-and-conceptual-questions" id="toc-solutions-to-numerical-and-conceptual-questions" class="nav-link" data-scroll-target="#solutions-to-numerical-and-conceptual-questions">Solutions to numerical and conceptual questions</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./multipleReg.html">The General Linear Model</a></li><li class="breadcrumb-item"><a href="./mleGaussMarkov.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Maximum Likelihood Estimation and the Gauss–Markov Theorem</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-mle" class="quarto-section-identifier"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Maximum Likelihood Estimation and the Gauss–Markov Theorem</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>The least squares estimator of <a href="multipleReg.html" class="quarto-xref"><span>Chapter 4</span></a> was obtained by a purely geometric criterion: minimize the sum of squared errors. Two questions remain. First, if we are prepared to assume that the errors are normally distributed, what estimator does the more general principle of <strong>maximum likelihood</strong> give? Second, without assuming normality, is there any sense in which least squares is the <em>best</em> estimator? The answers are, respectively, “the same estimator of <span class="math inline">\(\boldsymbol\beta\)</span>” and “yes, it is the best linear unbiased estimator”, the second being the celebrated <strong>Gauss–Markov theorem</strong> <span class="citation" data-cites="Rao1973 Montgomery2021">(<a href="references.html#ref-Rao1973" role="doc-biblioref">Rao 1973</a>; <a href="references.html#ref-Montgomery2021" role="doc-biblioref">Montgomery, Peck, and Vining 2021</a>)</span>.</p>
+<section id="sec-mle-ml" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="sec-mle-ml"><span class="header-section-number">5.1</span> Maximum likelihood estimation</h2>
+<p>Consider the model <span class="math inline">\(\mathbf y=\mathbf X\boldsymbol\beta+\boldsymbol\varepsilon\)</span> and assume that <span class="math inline">\(\boldsymbol\varepsilon\sim\text{iid }N(\mathbf 0,\sigma^2\mathbf I)\)</span>. The normal density function of the error <span class="math inline">\(\varepsilon_i\)</span> is</p>
+<p><span class="math display">\[f(\varepsilon_i)=\frac1{\sigma\sqrt{2\pi}}\exp\left(-\frac{1}{2\sigma^2}\varepsilon_i^2\right).\]</span></p>
+<p>The <strong>likelihood function</strong> is the joint density of <span class="math inline">\(\varepsilon_1,\varepsilon_2,\ldots,\varepsilon_n\)</span>, regarded as a function of the parameters:</p>
+<p><span id="eq-mle-lik"><span class="math display">\[\begin{aligned}
+L(\boldsymbol\beta,\sigma^2)&amp;=\prod_{i=1}^nf(\varepsilon_i)=\frac1{(2\pi\sigma^2)^{n/2}}\exp\left[-\frac1{2\sigma^2}\sum_{i=1}^n\varepsilon_i^2\right]\\
+&amp;=\frac1{(2\pi\sigma^2)^{n/2}}\exp\left[-\frac1{2\sigma^2}\boldsymbol\varepsilon'\boldsymbol\varepsilon\right]
+=\frac1{(2\pi\sigma^2)^{n/2}}\exp\left[-\frac1{2\sigma^2}(\mathbf y-\mathbf X\boldsymbol\beta)'(\mathbf y-\mathbf X\boldsymbol\beta)\right].
+\end{aligned} \tag{5.1}\]</span></span></p>
+<p>Since the logarithmic transformation is monotonic, we maximize <span class="math inline">\(\ln L\)</span> instead of <span class="math inline">\(L\)</span>:</p>
+<p><span id="eq-mle-loglik"><span class="math display">\[\ln L(\boldsymbol\beta,\sigma^2)=-\frac n2\ln(2\pi\sigma^2)-\frac1{2\sigma^2}(\mathbf y-\mathbf X\boldsymbol\beta)'(\mathbf y-\mathbf X\boldsymbol\beta). \tag{5.2}\]</span></span></p>
+<p>Expanding the quadratic form as in <a href="multipleReg.html#eq-mlr-sse" class="quarto-xref">Equation&nbsp;<span>4.2</span></a>,</p>
+<p><span class="math display">\[\ln L(\boldsymbol\beta,\sigma^2)=-\frac n2\ln(2\pi\sigma^2)-\frac1{2\sigma^2}\left(\mathbf y'\mathbf y-2\boldsymbol\beta'\mathbf X'\mathbf y+\boldsymbol\beta'\mathbf X'\mathbf X\boldsymbol\beta\right).\]</span></p>
+<p><u><strong>Derivative with respect to <span class="math inline">\(\boldsymbol\beta\)</span></strong></u></p>
+<p><span id="eq-mle-beta"><span class="math display">\[\frac{\partial\ln L(\boldsymbol\beta,\sigma^2)}{\partial\boldsymbol\beta}=-\frac1{2\sigma^2}\left(-2\mathbf X'\mathbf y+2\mathbf X'\mathbf X\boldsymbol\beta\right)=\mathbf 0
+\ \Rightarrow\ \mathbf X'\mathbf y-\mathbf X'\mathbf X\boldsymbol\beta=\mathbf 0
+\ \Rightarrow\ \tilde{\boldsymbol\beta}=(\mathbf X'\mathbf X)^{-1}\mathbf X'\mathbf y. \tag{5.3}\]</span></span></p>
+<p><u><strong>Derivative with respect to <span class="math inline">\(\sigma^2\)</span></strong></u></p>
+<p><span class="math display">\[\frac{\partial\ln L(\boldsymbol\beta,\sigma^2)}{\partial\sigma^2}=-\frac n{2\sigma^2}+\frac1{2(\sigma^2)^2}(\mathbf y-\mathbf X\boldsymbol\beta)'(\mathbf y-\mathbf X\boldsymbol\beta)=0\]</span></p>
+<p><span id="eq-mle-sigma"><span class="math display">\[\Rightarrow\ \frac1{2(\sigma^2)^2}(\mathbf y-\mathbf X\boldsymbol\beta)'(\mathbf y-\mathbf X\boldsymbol\beta)=\frac n{2\sigma^2}
+\ \Rightarrow\ \tilde\sigma^2=\frac1n(\mathbf y-\mathbf X\tilde{\boldsymbol\beta})'(\mathbf y-\mathbf X\tilde{\boldsymbol\beta})=\frac{SS_{Res}}n. \tag{5.4}\]</span></span></p>
+<p><u><strong>Second order conditions</strong></u></p>
+<p>At <span class="math inline">\((\tilde{\boldsymbol\beta},\tilde\sigma^2)\)</span>,</p>
+<p><span class="math display">\[\frac{\partial^2\ln L}{\partial\boldsymbol\beta\,\partial\boldsymbol\beta'}=-\frac{\mathbf X'\mathbf X}{\sigma^2}\ \text{(negative definite)},\qquad \frac{\partial^2\ln L}{\partial(\sigma^2)^2}\Big|_{\tilde\sigma^2}=-\frac n{2\tilde\sigma^4}&lt;0,\]</span></p>
+<p>and the cross derivative <span class="math inline">\(\partial^2\ln L/\partial\boldsymbol\beta\partial\sigma^2=-\mathbf X'(\mathbf y-\mathbf X\boldsymbol\beta)/\sigma^4\)</span> vanishes at <span class="math inline">\(\tilde{\boldsymbol\beta}\)</span> because <span class="math inline">\(\mathbf X'\mathbf e=\mathbf 0\)</span>. The Hessian is therefore negative definite and the solution is a maximum.</p>
+</section>
+<section id="sec-mle-compare" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="sec-mle-compare"><span class="header-section-number">5.2</span> Comparing the OLSE and the MLE</h2>
+<ol type="1">
+<li><p><strong>Coefficients.</strong> The OLSE of <span class="math inline">\(\boldsymbol\beta\)</span> and the MLE of <span class="math inline">\(\boldsymbol\beta\)</span> are the same: <span class="math inline">\(\hat{\boldsymbol\beta}=\tilde{\boldsymbol\beta}=(\mathbf X'\mathbf X)^{-1}\mathbf X'\mathbf y\)</span>. Hence the MLE of <span class="math inline">\(\boldsymbol\beta\)</span> is also unbiased.</p></li>
+<li><p><strong>Error variance.</strong> The OLSE of <span class="math inline">\(\sigma^2\)</span> is <span class="math inline">\(s^2=SS_{Res}/(n-p)\)</span>, which is unbiased. The MLE is</p>
+<p><span id="eq-mle-bias"><span class="math display">\[\tilde\sigma^2=\frac{SS_{Res}}n=\frac{n-p}n\,s^2,\qquad E(\tilde\sigma^2)=\frac{n-p}n\,\sigma^2&lt;\sigma^2. \tag{5.5}\]</span></span></p>
+<p>So <span class="math inline">\(\tilde\sigma^2\)</span> is <strong>biased</strong> (downwards), with bias <span class="math inline">\(-p\sigma^2/n\)</span>. The bias vanishes as <span class="math inline">\(n\to\infty\)</span>, so <span class="math inline">\(\tilde\sigma^2\)</span> is asymptotically unbiased and consistent. In small samples, and especially when <span class="math inline">\(p\)</span> is not small relative to <span class="math inline">\(n\)</span>, <span class="math inline">\(s^2\)</span> is preferred.</p></li>
+<li><p><strong>Assumptions.</strong> Least squares needs no distributional assumption to compute; maximum likelihood requires the distribution of the errors to be specified. When the errors are not normal (for example heavy tailed), maximum likelihood leads to a different estimator (see <a href="robust.html" class="quarto-xref"><span>Chapter 16</span></a>).</p></li>
+<li><p><strong>Efficiency under normality.</strong> Under normality, <span class="math inline">\(\hat{\boldsymbol\beta}\)</span> attains the Cramér–Rao lower bound <span class="math inline">\(\sigma^2(\mathbf X'\mathbf X)^{-1}\)</span> and is the minimum variance unbiased estimator among <em>all</em> unbiased estimators, linear or not.</p></li>
+</ol>
+<div id="exm-mle" class="theorem example">
+<p><span class="theorem-title"><strong>Example 5.1</strong></span> For the data of <a href="multipleReg.html#exm-mlr12" class="quarto-xref">Example&nbsp;<span>4.1</span></a>, compare the OLS and ML estimates of <span class="math inline">\(\sigma^2\)</span>.</p>
+<p><strong>Solution</strong></p>
+<p><span class="math inline">\(SS_{Res}=25.459\)</span>, <span class="math inline">\(n=12\)</span>, <span class="math inline">\(p=3\)</span>. The OLS estimate is <span class="math inline">\(s^2=25.459/9=2.829\)</span> and the ML estimate is <span class="math inline">\(\tilde\sigma^2=25.459/12=2.122\)</span>; indeed <span class="math inline">\(\tilde\sigma^2=\frac{9}{12}s^2\)</span>. The coefficient estimates are identical. In R, <code>logLik(fit)</code> reports the maximized log-likelihood, which uses <span class="math inline">\(\tilde\sigma^2\)</span>: here <span class="math inline">\(\ln L(\tilde{\boldsymbol\beta},\tilde\sigma^2)=-\frac n2[\ln(2\pi\tilde\sigma^2)+1]=-21.540\)</span>.</p>
+</div>
+</section>
+<section id="sec-mle-gmsetup" class="level2" data-number="5.3">
+<h2 data-number="5.3" class="anchored" data-anchor-id="sec-mle-gmsetup"><span class="header-section-number">5.3</span> The Gauss–Markov set-up</h2>
+<p>Consider the linear model</p>
+<p><span class="math display">\[\mathbf y=\mathbf X\boldsymbol\beta+\boldsymbol\varepsilon,\qquad E(\mathbf y)=\mathbf X\boldsymbol\beta,\qquad V(\mathbf y)=\sigma^2\mathbf I.\]</span></p>
+<p>The triplet <span class="math inline">\(\left(\mathbf y,\ \mathbf X\boldsymbol\beta,\ \sigma^2\mathbf I\right)\)</span>, that is <span class="math inline">\(\left(\mathbf y,E(\mathbf y),V(\mathbf y)\right)\)</span>, is known as the <strong>Gauss–Markov set-up</strong>. No distributional assumption is made beyond the first two moments, and <span class="math inline">\(\mathbf X\)</span> need not be of full rank.</p>
+<p><u><strong>Linear parametric functions and estimability</strong></u></p>
+<p>A <strong>linear parametric function</strong> is a linear combination <span class="math inline">\(\mathbf q'\boldsymbol\beta\)</span> of the parameters. It is called <strong>estimable</strong> if there exists a linear function <span class="math inline">\(\mathbf k'\mathbf y\)</span> with <span class="math inline">\(E(\mathbf k'\mathbf y)=\mathbf q'\boldsymbol\beta\)</span> for all <span class="math inline">\(\boldsymbol\beta\)</span>, that is, if <span class="math inline">\(\mathbf q'=\mathbf k'\mathbf X\)</span> for some <span class="math inline">\(\mathbf k\)</span> (<span class="math inline">\(\mathbf q'\)</span> lies in the row space of <span class="math inline">\(\mathbf X\)</span>). When <span class="math inline">\(\mathbf X\)</span> has full column rank, every <span class="math inline">\(\mathbf q'\boldsymbol\beta\)</span> is estimable. In designed experiments, where <span class="math inline">\(\mathbf X\)</span> is often not of full rank, only certain functions (such as treatment contrasts) are estimable.</p>
+<p><u><strong>Solutions of the normal equations</strong></u></p>
+<p>When <span class="math inline">\(\mathbf X'\mathbf X\)</span> is singular, the normal equations <span class="math inline">\(\mathbf X'\mathbf X\boldsymbol\beta=\mathbf X'\mathbf y\)</span> do not have a unique solution. A solution is</p>
+<p><span class="math display">\[\boldsymbol\beta^0=\mathbf G\mathbf X'\mathbf y,\]</span></p>
+<p>where <span class="math inline">\(\mathbf G\)</span> is a <strong>generalized inverse</strong> (g-inverse) of <span class="math inline">\(\mathbf X'\mathbf X\)</span>, satisfying <span class="math inline">\(\mathbf X'\mathbf X\,\mathbf G\,\mathbf X'\mathbf X=\mathbf X'\mathbf X\)</span>. When <span class="math inline">\(\mathbf X'\mathbf X\)</span> is non-singular, <span class="math inline">\(\mathbf G=(\mathbf X'\mathbf X)^{-1}\)</span> and <span class="math inline">\(\boldsymbol\beta^0=\hat{\boldsymbol\beta}\)</span>. We use the following properties of g-inverses (<a href="appendix_matrix.html" class="quarto-xref"><span>Appendix A</span></a>):</p>
+<p><span id="eq-mle-ginv"><span class="math display">\[\mathbf X\mathbf G\mathbf X'\mathbf X=\mathbf X,\qquad (\mathbf X\mathbf G\mathbf X'\mathbf X)'=\mathbf X'\mathbf X\mathbf G'\mathbf X'=\mathbf X', \tag{5.6}\]</span></span></p>
+<p>and <span class="math inline">\(\mathbf X\mathbf G\mathbf X'\)</span> is the same (symmetric, idempotent) matrix <span class="math inline">\(\mathbf H\)</span> for every choice of <span class="math inline">\(\mathbf G\)</span>. Although <span class="math inline">\(\boldsymbol\beta^0\)</span> depends on <span class="math inline">\(\mathbf G\)</span>, <span class="math inline">\(\mathbf q'\boldsymbol\beta^0\)</span> does not when <span class="math inline">\(\mathbf q'\boldsymbol\beta\)</span> is estimable.</p>
+</section>
+<section id="sec-mle-gm" class="level2" data-number="5.4">
+<h2 data-number="5.4" class="anchored" data-anchor-id="sec-mle-gm"><span class="header-section-number">5.4</span> The Gauss–Markov theorem</h2>
+<div class="callout callout-style-default callout-important callout-titled" title="Gauss–Markov theorem">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Gauss–Markov theorem
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Under the Gauss–Markov set-up, among the class of linear unbiased estimators of an estimable linear parametric function <span class="math inline">\(\mathbf q'\boldsymbol\beta\)</span>, the least squares estimator <span class="math inline">\(\mathbf q'\boldsymbol\beta^0\)</span> has the minimum variance. That is, least squares estimators are <strong>BLUE</strong> (Best Linear Unbiased Estimators).</p>
+</div>
+</div>
+<p><strong>Proof.</strong> Consider the Gauss–Markov set-up <span class="math inline">\(\mathbf y=\mathbf X\boldsymbol\beta+\boldsymbol\varepsilon\)</span>, <span class="math inline">\(E(\mathbf y)=\mathbf X\boldsymbol\beta\)</span>, <span class="math inline">\(V(\mathbf y)=\sigma^2\mathbf I\)</span>. Let <span class="math inline">\(\mathbf q'\boldsymbol\beta^0\)</span> be the least squares estimator of <span class="math inline">\(\mathbf q'\boldsymbol\beta\)</span>, where <span class="math inline">\(\boldsymbol\beta^0=\mathbf G\mathbf X'\mathbf y\)</span> is a solution of the normal equations.</p>
+<p><em>Step 1: any other linear unbiased estimator.</em> Let <span class="math inline">\(\mathbf k'\mathbf y\)</span> be any other linear unbiased estimator of <span class="math inline">\(\mathbf q'\boldsymbol\beta\)</span>. Then</p>
+<p><span id="eq-mle-qkx"><span class="math display">\[E(\mathbf k'\mathbf y)=\mathbf q'\boldsymbol\beta\ \Rightarrow\ \mathbf k'E(\mathbf y)=\mathbf q'\boldsymbol\beta\ \Rightarrow\ \mathbf k'\mathbf X\boldsymbol\beta=\mathbf q'\boldsymbol\beta\ \text{for all }\boldsymbol\beta\ \Rightarrow\ \mathbf q'=\mathbf k'\mathbf X. \tag{5.7}\]</span></span></p>
+<p><em>Step 2: <span class="math inline">\(\mathbf q'\boldsymbol\beta^0\)</span> is unbiased.</em> Using <a href="#eq-mle-qkx" class="quarto-xref">Equation&nbsp;<span>5.7</span></a> and the g-inverse property <span class="math inline">\(\mathbf X\mathbf G\mathbf X'\mathbf X=\mathbf X\)</span>,</p>
+<p><span class="math display">\[E(\mathbf q'\boldsymbol\beta^0)=\mathbf q'\mathbf G\mathbf X'E(\mathbf y)=\mathbf q'\mathbf G\mathbf X'\mathbf X\boldsymbol\beta=\mathbf k'\mathbf X\mathbf G\mathbf X'\mathbf X\boldsymbol\beta=\mathbf k'\mathbf X\boldsymbol\beta=\mathbf q'\boldsymbol\beta.\]</span></p>
+<p><em>Step 3: variance of <span class="math inline">\(\mathbf q'\boldsymbol\beta^0\)</span>.</em> First,</p>
+<p><span class="math display">\[V(\boldsymbol\beta^0)=V(\mathbf G\mathbf X'\mathbf y)=\mathbf G\mathbf X'V(\mathbf y)\mathbf X\mathbf G'=\sigma^2\mathbf G\mathbf X'\mathbf X\mathbf G'.\]</span></p>
+<p>Hence, using <span class="math inline">\(\mathbf q=\mathbf X'\mathbf k\)</span> and <span class="math inline">\(\mathbf X'\mathbf X\mathbf G'\mathbf X'=\mathbf X'\)</span>,</p>
+<p><span id="eq-mle-vq"><span class="math display">\[\begin{aligned}
+V(\mathbf q'\boldsymbol\beta^0)&amp;=\mathbf q'V(\boldsymbol\beta^0)\mathbf q=\sigma^2\mathbf q'\mathbf G\mathbf X'\mathbf X\mathbf G'\mathbf q
+=\sigma^2\mathbf q'\mathbf G\,\mathbf X'\mathbf X\mathbf G'\mathbf X'\mathbf k\\
+&amp;=\sigma^2\mathbf q'\mathbf G\mathbf X'\mathbf k=\sigma^2\mathbf q'\mathbf G\mathbf q.
+\end{aligned} \tag{5.8}\]</span></span></p>
+<p><em>Step 4: covariance between the two estimators.</em></p>
+<p><span id="eq-mle-cov"><span class="math display">\[Cov(\mathbf q'\boldsymbol\beta^0,\ \mathbf k'\mathbf y)=Cov(\mathbf q'\mathbf G\mathbf X'\mathbf y,\ \mathbf k'\mathbf y)=\mathbf q'\mathbf G\mathbf X'V(\mathbf y)\mathbf k=\sigma^2\mathbf q'\mathbf G\mathbf X'\mathbf k=\sigma^2\mathbf q'\mathbf G\mathbf q=V(\mathbf q'\boldsymbol\beta^0). \tag{5.9}\]</span></span></p>
+<p><em>Step 5: compare the variances.</em></p>
+<p><span class="math display">\[\begin{aligned}
+V(\mathbf q'\boldsymbol\beta^0-\mathbf k'\mathbf y)&amp;=V(\mathbf q'\boldsymbol\beta^0)+V(\mathbf k'\mathbf y)-2\,Cov(\mathbf q'\boldsymbol\beta^0,\mathbf k'\mathbf y)\\
+&amp;=V(\mathbf q'\boldsymbol\beta^0)+V(\mathbf k'\mathbf y)-2V(\mathbf q'\boldsymbol\beta^0)\\
+&amp;=V(\mathbf k'\mathbf y)-V(\mathbf q'\boldsymbol\beta^0).
+\end{aligned}\]</span></p>
+<p>Since a variance cannot be negative, <span class="math inline">\(V(\mathbf q'\boldsymbol\beta^0-\mathbf k'\mathbf y)\ge0\)</span>, so</p>
+<p><span class="math display">\[V(\mathbf k'\mathbf y)-V(\mathbf q'\boldsymbol\beta^0)\ge0\quad\Rightarrow\quad V(\mathbf k'\mathbf y)\ge V(\mathbf q'\boldsymbol\beta^0).\]</span></p>
+<p>That is, <span class="math inline">\(\mathbf q'\boldsymbol\beta^0\)</span> has minimum variance among the class of linear unbiased estimators of <span class="math inline">\(\mathbf q'\boldsymbol\beta\)</span>; the OLSE is BLUE. Equality holds only when <span class="math inline">\(V(\mathbf q'\boldsymbol\beta^0-\mathbf k'\mathbf y)=0\)</span>, i.e.&nbsp;<span class="math inline">\(\mathbf k'\mathbf y=\mathbf q'\boldsymbol\beta^0\)</span>, so the BLUE is unique. Hence proved. <span class="math inline">\(\blacksquare\)</span></p>
+<section id="an-alternative-proof-for-the-full-rank-case" class="level3" data-number="5.4.1">
+<h3 data-number="5.4.1" class="anchored" data-anchor-id="an-alternative-proof-for-the-full-rank-case"><span class="header-section-number">5.4.1</span> An alternative proof for the full rank case</h3>
+<p>When <span class="math inline">\(\mathbf X\)</span> has full column rank, any linear estimator of <span class="math inline">\(\boldsymbol\beta\)</span> can be written <span class="math inline">\(\mathbf C\mathbf y\)</span> with <span class="math inline">\(\mathbf C=(\mathbf X'\mathbf X)^{-1}\mathbf X'+\mathbf D\)</span>. Unbiasedness, <span class="math inline">\(E(\mathbf C\mathbf y)=\boldsymbol\beta+\mathbf D\mathbf X\boldsymbol\beta=\boldsymbol\beta\)</span> for all <span class="math inline">\(\boldsymbol\beta\)</span>, requires <span class="math inline">\(\mathbf D\mathbf X=\mathbf 0\)</span>. Then</p>
+<p><span class="math display">\[V(\mathbf C\mathbf y)=\sigma^2\mathbf C\mathbf C'=\sigma^2\left[(\mathbf X'\mathbf X)^{-1}+\mathbf D\mathbf D'\right]=V(\hat{\boldsymbol\beta})+\sigma^2\mathbf D\mathbf D',\]</span></p>
+<p>because the cross products vanish (<span class="math inline">\(\mathbf D\mathbf X=\mathbf 0\)</span>). Since <span class="math inline">\(\mathbf D\mathbf D'\)</span> is non-negative definite, every linear unbiased estimator has a covariance matrix at least as large as that of <span class="math inline">\(\hat{\boldsymbol\beta}\)</span>, and in particular <span class="math inline">\(V(\tilde\beta_j)\ge V(\hat\beta_j)\)</span> for every <span class="math inline">\(j\)</span>.</p>
+<div class="callout callout-style-default callout-important callout-titled" title="Note">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>The Gauss–Markov theorem requires only <span class="math inline">\(E(\boldsymbol\varepsilon)=\mathbf 0\)</span> and <span class="math inline">\(V(\boldsymbol\varepsilon)=\sigma^2\mathbf I\)</span>. Normality is <strong>not</strong> required.</li>
+<li>“Best” is relative to <em>linear unbiased</em> estimators. A biased estimator (such as ridge regression, <a href="multicollinearity.html" class="quarto-xref"><span>Chapter 11</span></a>) or a nonlinear estimator (such as a robust estimator, <a href="robust.html" class="quarto-xref"><span>Chapter 16</span></a>) can have smaller mean squared error.</li>
+<li>If <span class="math inline">\(V(\boldsymbol\varepsilon)=\sigma^2\mathbf V\)</span> with <span class="math inline">\(\mathbf V\neq\mathbf I\)</span>, OLS is still unbiased but no longer best; the BLUE is then the generalized (weighted) least squares estimator of <a href="wlsBoxcox.html" class="quarto-xref"><span>Chapter 12</span></a>.</li>
+<li>The theorem also implies that the best linear unbiased predictor of the mean response at <span class="math inline">\(\mathbf x_0\)</span> is <span class="math inline">\(\mathbf x_0'\hat{\boldsymbol\beta}\)</span>.</li>
+</ol>
+</div>
+</div>
+</section>
+</section>
+<section id="r-practical" class="level2" data-number="5.5">
+<h2 data-number="5.5" class="anchored" data-anchor-id="r-practical"><span class="header-section-number">5.5</span> R practical</h2>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>d12 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"csv/notes12.csv"</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">lm</span>(y <span class="sc">~</span> x1 <span class="sc">+</span> x2, <span class="at">data =</span> d12)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">nrow</span>(d12); p <span class="ot">&lt;-</span> <span class="fu">length</span>(<span class="fu">coef</span>(fit))</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>SSres <span class="ot">&lt;-</span> <span class="fu">deviance</span>(fit)               <span class="co"># residual sum of squares</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">OLS =</span> SSres <span class="sc">/</span> (n <span class="sc">-</span> p), <span class="at">ML =</span> SSres <span class="sc">/</span> n)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt;      OLS       ML 
+#&gt; 2.828777 2.121583</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">logLik</span>(fit)                          <span class="co"># maximized log-likelihood</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; 'log Lik.' -21.54024 (df=4)</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Maximum likelihood by direct numerical optimization</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>negll <span class="ot">&lt;-</span> <span class="cf">function</span>(th) {</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  b <span class="ot">&lt;-</span> th[<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>]; s2 <span class="ot">&lt;-</span> <span class="fu">exp</span>(th[<span class="dv">4</span>])</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  r <span class="ot">&lt;-</span> d12<span class="sc">$</span>y <span class="sc">-</span> <span class="fu">cbind</span>(<span class="dv">1</span>, d12<span class="sc">$</span>x1, d12<span class="sc">$</span>x2) <span class="sc">%*%</span> b</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="fl">0.5</span> <span class="sc">*</span> n <span class="sc">*</span> <span class="fu">log</span>(<span class="dv">2</span> <span class="sc">*</span> pi <span class="sc">*</span> s2) <span class="sc">+</span> <span class="fu">sum</span>(r<span class="sc">^</span><span class="dv">2</span>) <span class="sc">/</span> (<span class="dv">2</span> <span class="sc">*</span> s2)</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>opt <span class="ot">&lt;-</span> <span class="fu">optim</span>(<span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>), negll, <span class="at">method =</span> <span class="st">"BFGS"</span>)</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(opt<span class="sc">$</span>par[<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>], <span class="at">sigma2 =</span> <span class="fu">exp</span>(opt<span class="sc">$</span>par[<span class="dv">4</span>])), <span class="dv">4</span>)   <span class="co"># same as OLS beta; SSres/n</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt;                          sigma2 
+#&gt;  5.3754  3.0118 -1.2855  2.1216</code></pre>
+</div>
+</div>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A singular model: g-inverse solution and an estimable function</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(MASS)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>X <span class="ot">&lt;-</span> <span class="fu">cbind</span>(<span class="dv">1</span>, d12<span class="sc">$</span>x1, d12<span class="sc">$</span>x2, d12<span class="sc">$</span>x1 <span class="sc">+</span> d12<span class="sc">$</span>x2)   <span class="co"># 4th column is redundant</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>G <span class="ot">&lt;-</span> <span class="fu">ginv</span>(<span class="fu">t</span>(X) <span class="sc">%*%</span> X)                             <span class="co"># Moore-Penrose g-inverse</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>b0 <span class="ot">&lt;-</span> G <span class="sc">%*%</span> <span class="fu">t</span>(X) <span class="sc">%*%</span> d12<span class="sc">$</span>y</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>q <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">5</span>, <span class="dv">8</span>, <span class="dv">13</span>)                               <span class="co"># q' = k'X, estimable</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">estimate =</span> <span class="fu">sum</span>(q <span class="sc">*</span> b0), <span class="at">fitted_from_lm =</span> <span class="fu">sum</span>(<span class="fu">coef</span>(fit) <span class="sc">*</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">5</span>, <span class="dv">8</span>)))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt;       estimate fitted_from_lm 
+#&gt;       10.15063       10.15063</code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-caution callout-titled" title="Historical Insights">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Historical Insights
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Gauss, Markov and Aitken</strong></p>
+<p>Gauss proved in 1821, without assuming normality, that least squares gives the linear unbiased estimates with the smallest variance. Nearly a century later, the Russian mathematician Andrey Markov (better known for Markov chains) restated the result in his textbook on probability (1912), and the theorem came to bear both names. The modern matrix statement and its extension to correlated errors were given by Aitken in 1935 <span class="citation" data-cites="Aitken1935">(<a href="references.html#ref-Aitken1935" role="doc-biblioref">Aitken 1935</a>)</span>, and C. R. Rao’s unified theory of linear estimation using generalized inverses extended it to models of less than full rank <span class="citation" data-cites="Rao1973">(<a href="references.html#ref-Rao1973" role="doc-biblioref">Rao 1973</a>)</span>.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled" title="Quotes to Inspire">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Quotes to Inspire
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>“An approximate answer to the right problem is worth a good deal more than an exact answer to an approximate problem.”</strong><br>
+<strong>- John W. Tukey</strong></p>
+</div>
+</div>
+</section>
+<section id="chapter-summary" class="level2" data-number="5.6">
+<h2 data-number="5.6" class="anchored" data-anchor-id="chapter-summary"><span class="header-section-number">5.6</span> Chapter Summary</h2>
+<section id="fill-in-the-blanks" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="fill-in-the-blanks">Fill in the blanks</h3>
+<p>Answers are given at the end of the chapter.</p>
+<ol type="1">
+<li><p>The likelihood function is the __________ density of the errors regarded as a function of the parameters.</p></li>
+<li><p>Under normal errors, the MLE of <span class="math inline">\(\boldsymbol\beta\)</span> is __________ the OLSE of <span class="math inline">\(\boldsymbol\beta\)</span>.</p></li>
+<li><p>The MLE of <span class="math inline">\(\sigma^2\)</span> is <span class="math inline">\(\tilde\sigma^2=\)</span> __________.</p></li>
+<li><p><span class="math inline">\(E(\tilde\sigma^2)=\)</span> __________, so <span class="math inline">\(\tilde\sigma^2\)</span> is biased.</p></li>
+<li><p>The triplet <span class="math inline">\((\mathbf y,\mathbf X\boldsymbol\beta,\sigma^2\mathbf I)\)</span> is called the __________ set-up.</p></li>
+<li><p>A linear parametric function <span class="math inline">\(\mathbf q'\boldsymbol\beta\)</span> is estimable if <span class="math inline">\(\mathbf q'=\)</span> __________ for some <span class="math inline">\(\mathbf k\)</span>.</p></li>
+<li><p>A matrix <span class="math inline">\(\mathbf G\)</span> with <span class="math inline">\(\mathbf A\mathbf G\mathbf A=\mathbf A\)</span> is called a __________ of <span class="math inline">\(\mathbf A\)</span>.</p></li>
+<li><p>BLUE stands for __________.</p></li>
+<li><p>The Gauss–Markov theorem does not require the assumption of __________.</p></li>
+<li><p>If <span class="math inline">\(V(\boldsymbol\varepsilon)=\sigma^2\mathbf V\)</span>, the BLUE is the __________ least squares estimator.</p></li>
+</ol>
+</section>
+<section id="short-answer-questions" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="short-answer-questions">Short-answer questions</h3>
+<ol type="1">
+<li><p>Write the likelihood function of the normal linear regression model.</p></li>
+<li><p>Derive the MLE of <span class="math inline">\(\boldsymbol\beta\)</span> and <span class="math inline">\(\sigma^2\)</span>.</p></li>
+<li><p>Show that the MLE of <span class="math inline">\(\sigma^2\)</span> is biased and find its bias.</p></li>
+<li><p>Compare OLSE and MLE in linear regression.</p></li>
+<li><p>Define the Gauss–Markov set-up.</p></li>
+<li><p>What is meant by an estimable linear parametric function?</p></li>
+<li><p>State and prove the Gauss–Markov theorem.</p></li>
+<li><p>Why is normality not needed for the Gauss–Markov theorem?</p></li>
+<li><p>Can a biased estimator be better than the BLUE? Explain.</p></li>
+<li><p>Give the full rank proof of the Gauss–Markov theorem.</p></li>
+</ol>
+</section>
+<section id="numerical-and-conceptual-questions" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="numerical-and-conceptual-questions">Numerical and conceptual questions</h3>
+<p>Answers are given at the end of the chapter.</p>
+<ol type="1">
+<li><p>In a regression with <span class="math inline">\(n=20\)</span>, <span class="math inline">\(p=4\)</span>, <span class="math inline">\(SS_{Res}=48\)</span>, find <span class="math inline">\(s^2\)</span> and <span class="math inline">\(\tilde\sigma^2\)</span>.</p></li>
+<li><p>For Question 1, find the bias of <span class="math inline">\(\tilde\sigma^2\)</span> if <span class="math inline">\(\sigma^2=3\)</span>.</p></li>
+<li><p>For what sample size is the bias of <span class="math inline">\(\tilde\sigma^2\)</span> less than 5% of <span class="math inline">\(\sigma^2\)</span> when <span class="math inline">\(p=5\)</span>?</p></li>
+<li><p>Write <span class="math inline">\(\ln L\)</span> at its maximum in terms of <span class="math inline">\(SS_{Res}\)</span> and <span class="math inline">\(n\)</span>.</p></li>
+<li><p>Two linear unbiased estimators of <span class="math inline">\(\beta_1\)</span> have variances <span class="math inline">\(0.40\)</span> and <span class="math inline">\(0.25\)</span>, and the OLSE has variance <span class="math inline">\(0.25\)</span>. Which is BLUE and why?</p></li>
+<li><p>In the model <span class="math inline">\(y_{ij}=\mu+\tau_i+\varepsilon_{ij}\)</span> with two treatments, is <span class="math inline">\(\tau_1\)</span> estimable? Is <span class="math inline">\(\tau_1-\tau_2\)</span>?</p></li>
+<li><p>Show that <span class="math inline">\(\mathbf G=(\mathbf X'\mathbf X)^{-1}\)</span> satisfies the definition of a g-inverse when <span class="math inline">\(\mathbf X'\mathbf X\)</span> is non-singular.</p></li>
+<li><p>If <span class="math inline">\(\mathbf C\mathbf y\)</span> is unbiased for <span class="math inline">\(\boldsymbol\beta\)</span> with <span class="math inline">\(\mathbf C=(\mathbf X'\mathbf X)^{-1}\mathbf X'+\mathbf D\)</span>, show that <span class="math inline">\(\mathbf D\mathbf X=\mathbf 0\)</span>.</p></li>
+</ol>
+</section>
+<section id="important-formulae" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="important-formulae">Important formulae</h3>
+<p>Log-likelihood:</p>
+<p><span class="math display">\[
+\ln L=-\frac n2\ln(2\pi\sigma^2)-\frac1{2\sigma^2}(\mathbf y-\mathbf X\boldsymbol\beta)'(\mathbf y-\mathbf X\boldsymbol\beta)
+\]</span></p>
+<p>Maximum likelihood estimators:</p>
+<p><span class="math display">\[
+\tilde{\boldsymbol\beta}=(\mathbf X'\mathbf X)^{-1}\mathbf X'\mathbf y,\qquad\tilde\sigma^2=\frac{SS_{Res}}n=\frac{n-p}ns^2
+\]</span></p>
+<p>Least squares solution with a g-inverse:</p>
+<p><span class="math display">\[
+\boldsymbol\beta^0=\mathbf G\mathbf X'\mathbf y,\qquad V(\mathbf q'\boldsymbol\beta^0)=\sigma^2\mathbf q'\mathbf G\mathbf q
+\]</span></p>
+<p>Key step of the Gauss–Markov proof:</p>
+<p><span class="math display">\[
+V(\mathbf q'\boldsymbol\beta^0-\mathbf k'\mathbf y)=V(\mathbf k'\mathbf y)-V(\mathbf q'\boldsymbol\beta^0)\ge0
+\]</span></p>
+</section>
+<section id="quick-revision" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="quick-revision">Quick revision</h3>
+<ul>
+<li>Normal errors → MLE of <span class="math inline">\(\boldsymbol\beta\)</span> = OLSE; MLE of <span class="math inline">\(\sigma^2\)</span> = <span class="math inline">\(SS_{Res}/n\)</span> (biased).</li>
+<li><span class="math inline">\(s^2=SS_{Res}/(n-p)\)</span> → unbiased; preferred in small samples.</li>
+<li>Gauss–Markov set-up → <span class="math inline">\((\mathbf y,\mathbf X\boldsymbol\beta,\sigma^2\mathbf I)\)</span>, no normality.</li>
+<li>Estimable <span class="math inline">\(\mathbf q'\boldsymbol\beta\)</span> → <span class="math inline">\(\mathbf q'=\mathbf k'\mathbf X\)</span>.</li>
+<li>Gauss–Markov theorem → OLSE is BLUE.</li>
+<li>Correlated or unequal error variances → generalized least squares is BLUE.</li>
+</ul>
+</section>
+<section id="answers-to-fill-in-the-blanks" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="answers-to-fill-in-the-blanks">Answers to fill in the blanks</h3>
+<div class="answer-key">
+<p><code>1.</code> Joint <code>2.</code> Equal to <code>3.</code> <span class="math inline">\(SS_{Res}/n\)</span> <code>4.</code> <span class="math inline">\(\frac{n-p}{n}\sigma^2\)</span> <code>5.</code> Gauss–Markov <code>6.</code> <span class="math inline">\(\mathbf k'\mathbf X\)</span> <code>7.</code> Generalized inverse <code>8.</code> Best linear unbiased estimator <code>9.</code> Normality <code>10.</code> Generalized (weighted)</p>
+</div>
+</section>
+<section id="solutions-to-numerical-and-conceptual-questions" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="solutions-to-numerical-and-conceptual-questions">Solutions to numerical and conceptual questions</h3>
+<ol type="1">
+<li><p><span class="math inline">\(s^2=48/16=3.0\)</span>; <span class="math inline">\(\tilde\sigma^2=48/20=2.4\)</span> (<a href="#eq-mle-sigma" class="quarto-xref">Equation&nbsp;<span>5.4</span></a>).</p></li>
+<li><p>By <a href="#eq-mle-bias" class="quarto-xref">Equation&nbsp;<span>5.5</span></a>, bias <span class="math inline">\(=-p\sigma^2/n=-4(3)/20=-0.6\)</span>.</p></li>
+<li><p><span class="math inline">\(p/n&lt;0.05\Rightarrow n&gt;100\)</span>.</p></li>
+<li><p>Substituting <span class="math inline">\(\tilde\sigma^2=SS_{Res}/n\)</span> into <a href="#eq-mle-loglik" class="quarto-xref">Equation&nbsp;<span>5.2</span></a>: <span class="math inline">\(\ln L_{\max}=-\frac n2\left[\ln\left(2\pi SS_{Res}/n\right)+1\right]\)</span>.</p></li>
+<li><p>The OLSE (variance 0.25) is BLUE; by the Gauss–Markov theorem no linear unbiased estimator has smaller variance, and the BLUE is unique.</p></li>
+<li><p><span class="math inline">\(\tau_1\)</span> alone is not estimable (<span class="math inline">\(\mathbf X\)</span> is not of full rank; <span class="math inline">\(\mu\)</span> and <span class="math inline">\(\tau_1\)</span> cannot be separated). <span class="math inline">\(\tau_1-\tau_2\)</span> is estimable: it is the expectation of <span class="math inline">\(\bar y_1-\bar y_2\)</span>.</p></li>
+<li><p><span class="math inline">\((\mathbf X'\mathbf X)(\mathbf X'\mathbf X)^{-1}(\mathbf X'\mathbf X)=\mathbf X'\mathbf X\)</span>.</p></li>
+<li><p><span class="math inline">\(E(\mathbf C\mathbf y)=(\mathbf X'\mathbf X)^{-1}\mathbf X'\mathbf X\boldsymbol\beta+\mathbf D\mathbf X\boldsymbol\beta=\boldsymbol\beta+\mathbf D\mathbf X\boldsymbol\beta\)</span>; this equals <span class="math inline">\(\boldsymbol\beta\)</span> for all <span class="math inline">\(\boldsymbol\beta\)</span> only if <span class="math inline">\(\mathbf D\mathbf X=\mathbf 0\)</span>.</p></li>
+</ol>
+
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list" style="display: none">
+<div id="ref-Aitken1935" class="csl-entry" role="listitem">
+Aitken, A. C. 1935. <span>“On Least Squares and Linear Combination of Observations.”</span> <em>Proceedings of the Royal Society of Edinburgh</em> 55: 42–48. <a href="https://doi.org/10.1017/S0370164600014346">https://doi.org/10.1017/S0370164600014346</a>.
+</div>
+<div id="ref-Montgomery2021" class="csl-entry" role="listitem">
+Montgomery, Douglas C., Elizabeth A. Peck, and G. Geoffrey Vining. 2021. <em>Introduction to Linear Regression Analysis</em>. 6th ed. Hoboken, NJ: John Wiley &amp; Sons.
+</div>
+<div id="ref-Rao1973" class="csl-entry" role="listitem">
+Rao, C. Radhakrishna. 1973. <em>Linear Statistical Inference and Its Applications</em>. 2nd ed. New York: John Wiley &amp; Sons.
+</div>
+</div>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const disableStylesheet = (stylesheets) => {
+    for (let i=0; i < stylesheets.length; i++) {
+      const stylesheet = stylesheets[i];
+      stylesheet.rel = 'prefetch';
+    }
+  }
+  const enableStylesheet = (stylesheets) => {
+    for (let i=0; i < stylesheets.length; i++) {
+      const stylesheet = stylesheets[i];
+      stylesheet.rel = 'stylesheet';
+    }
+  }
+  const manageTransitions = (selector, allowTransitions) => {
+    const els = window.document.querySelectorAll(selector);
+    for (let i=0; i < els.length; i++) {
+      const el = els[i];
+      if (allowTransitions) {
+        el.classList.remove('notransition');
+      } else {
+        el.classList.add('notransition');
+      }
+    }
+  }
+  const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+    const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+    const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+    let newTheme = '';
+    if(darkModeDefault) {
+      newTheme = isAlternate ? baseTheme : alternateTheme;
+    } else {
+      newTheme = isAlternate ? alternateTheme : baseTheme;
+    }
+    const changeGiscusTheme = () => {
+      // From: https://github.com/giscus/giscus/issues/336
+      const sendMessage = (message) => {
+        const iframe = document.querySelector('iframe.giscus-frame');
+        if (!iframe) return;
+        iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+      }
+      sendMessage({
+        setConfig: {
+          theme: newTheme
+        }
+      });
+    }
+    const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+    if (isGiscussLoaded) {
+      changeGiscusTheme();
+    }
+  }
+  const toggleColorMode = (alternate) => {
+    // Switch the stylesheets
+    const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+    manageTransitions('#quarto-margin-sidebar .nav-link', false);
+    if (alternate) {
+      enableStylesheet(alternateStylesheets);
+      for (const sheetNode of alternateStylesheets) {
+        if (sheetNode.id === "quarto-bootstrap") {
+          toggleBodyColorMode(sheetNode);
+        }
+      }
+    } else {
+      disableStylesheet(alternateStylesheets);
+      toggleBodyColorPrimary();
+    }
+    manageTransitions('#quarto-margin-sidebar .nav-link', true);
+    // Switch the toggles
+    const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+    for (let i=0; i < toggles.length; i++) {
+      const toggle = toggles[i];
+      if (toggle) {
+        if (alternate) {
+          toggle.classList.add("alternate");     
+        } else {
+          toggle.classList.remove("alternate");
+        }
+      }
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455)
+    if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+      manageTransitions("body", false);
+      window.scrollTo(0, 1);
+      setTimeout(() => {
+        window.scrollTo(0, 0);
+        manageTransitions("body", true);
+      }, 40);  
+    }
+  }
+  const isFileUrl = () => { 
+    return window.location.protocol === 'file:';
+  }
+  const hasAlternateSentinel = () => {  
+    let styleSentinel = getColorSchemeSentinel();
+    if (styleSentinel !== null) {
+      return styleSentinel === "alternate";
+    } else {
+      return false;
+    }
+  }
+  const setStyleSentinel = (alternate) => {
+    const value = alternate ? "alternate" : "default";
+    if (!isFileUrl()) {
+      window.localStorage.setItem("quarto-color-scheme", value);
+    } else {
+      localAlternateSentinel = value;
+    }
+  }
+  const getColorSchemeSentinel = () => {
+    if (!isFileUrl()) {
+      const storageValue = window.localStorage.getItem("quarto-color-scheme");
+      return storageValue != null ? storageValue : localAlternateSentinel;
+    } else {
+      return localAlternateSentinel;
+    }
+  }
+  const darkModeDefault = false;
+  let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+  // Dark / light mode switch
+  window.quartoToggleColorScheme = () => {
+    // Read the current dark / light value 
+    let toAlternate = !hasAlternateSentinel();
+    toggleColorMode(toAlternate);
+    setStyleSentinel(toAlternate);
+    toggleGiscusIfUsed(toAlternate, darkModeDefault);
+  };
+  // Ensure there is a toggle, if there isn't float one in the top right
+  if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+    const a = window.document.createElement('a');
+    a.classList.add('top-right');
+    a.classList.add('quarto-color-scheme-toggle');
+    a.href = "";
+    a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+    const i = window.document.createElement("i");
+    i.classList.add('bi');
+    a.appendChild(i);
+    window.document.body.appendChild(a);
+  }
+  // Switch to dark mode if need be
+  if (hasAlternateSentinel()) {
+    toggleColorMode(true);
+  } else {
+    toggleColorMode(false);
+  }
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp("https:\/\/kaumelon\.github\.io\/Regression\/");
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./multipleReg.html" class="pagination-link" aria-label="Multiple Linear Regression in Matrix Form">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Multiple Linear Regression in Matrix Form</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./standardized.html" class="pagination-link" aria-label="Standardized Regression Coefficients">
+        <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Standardized Regression Coefficients</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Published by PAPAYA publishing division of <a href="https://www.statoberry.com/papaya"><img src="./images/statoberry.png" class="img-fluid" style="width: auto; height: 35px; padding-left: 10px; padding-right: 10px; margin-bottom:5px;"></a></p>
+</div>   
+    <div class="nav-footer-center">
+<p><a href="https://www.statoberry.com/papaya"><img src="./images/papayalogo.png" class="img-fluid" style="width: auto; height: 90px; padding-left: 10px; padding-right: 10px; margin-bottom:5px;"></a></p>
+</div>
+    <div class="nav-footer-right">
+<p>Licenced under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC-BY-NC-ND 4.0 Int License</a> <a href="http://creativecommons.org/licenses/by-nc-nd/4.0/"><img src="./images/cclogo.png" class="img-fluid" style="width: auto; height: 35px; padding-left: 10px; padding-right: 10px; margin-bottom:5px;"></a> Built with <a href="https://quarto.org/">Quarto</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

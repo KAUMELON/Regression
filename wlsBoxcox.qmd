@@ -1,0 +1,355 @@
+# Heteroscedasticity, Weighted Least Squares and Transformations {#sec-wls}
+
+```{r}
+#| include: false
+library(knitr)
+f3 <- function(x, d = 3) formatC(x, format = "f", digits = d)
+inp <- read.csv("csv/inputs.csv")
+fo <- lm(expend ~ size, data = inp)
+bp <- lmtest::bptest(fo)
+fw <- lm(expend ~ size, data = inp, weights = 1 / size^2)
+so <- summary(fo)$coef; sw <- summary(fw)$coef
+aph <- read.csv("csv/aphids.csv")
+fa <- lm(aphid ~ day, data = aph)
+bc <- MASS::boxcox(fa, lambda = seq(-1, 1.5, 0.01), plotit = FALSE)
+lam <- bc$x[which.max(bc$y)]
+ci <- range(bc$x[bc$y > max(bc$y) - qchisq(0.95, 1) / 2])
+fl <- lm(log(aphid) ~ day, data = aph)
+```
+
+The assumption $V(\varepsilon_i)=\sigma^2$ for all $i$ is called **homoscedasticity**. When the error variance changes from observation to observation the errors are **heteroscedastic**. Heteroscedasticity is common in agricultural and economic data [@Montgomery2021; @Draper1998; @Gujarati2009]:
+
+-   **Size effects**: expenditure, income and output vary more among large farms than among small farms.
+-   **Mean–variance relations**: counts of insects or weeds follow Poisson-like distributions where the variance equals (or increases with) the mean; yields of high-yielding varieties vary more in absolute terms.
+-   **Grouped or averaged data**: an observation that is the mean of $n_i$ units has variance $\sigma^2/n_i$.
+-   **Proportions**: the variance $\pi(1-\pi)/m$ of a proportion depends on its mean.
+-   **Outliers and misspecification** can also produce apparent heteroscedasticity.
+
+## Consequences
+
+With $V(\boldsymbol\varepsilon)=\sigma^2\mathbf V$, $\mathbf V$ diagonal but $\neq\mathbf I$:
+
+1.  OLS estimates remain **unbiased** but are **not BLUE**: observations with large variance receive the same weight as precise ones.
+2.  The true covariance matrix is $\sigma^2(\mathbf X'\mathbf X)^{-1}\mathbf X'\mathbf V\mathbf X(\mathbf X'\mathbf X)^{-1}$, so the usual standard errors, $t$ and $F$ tests and confidence intervals are **invalid**.
+3.  Prediction intervals have the wrong width: too wide where the variance is small and too narrow where it is large.
+
+Detection uses residual plots (a funnel in residuals against $\hat y$ or $x_j$) and the Breusch–Pagan, White or Goldfeld–Quandt tests of @sec-residuals.
+
+## Generalized least squares
+
+Suppose $\mathbf y=\mathbf X\boldsymbol\beta+\boldsymbol\varepsilon$ with $E(\boldsymbol\varepsilon)=\mathbf 0$ and $V(\boldsymbol\varepsilon)=\sigma^2\mathbf V$, where $\mathbf V$ is a known positive definite matrix. Since $\mathbf V$ is positive definite, there is a non-singular matrix $\mathbf K$ with $\mathbf V=\mathbf K\mathbf K'$ (for example the Cholesky factor). Premultiplying the model by $\mathbf K^{-1}$,
+
+$$\mathbf K^{-1}\mathbf y=\mathbf K^{-1}\mathbf X\boldsymbol\beta+\mathbf K^{-1}\boldsymbol\varepsilon,\qquad\text{i.e.}\qquad \mathbf z=\mathbf B\boldsymbol\beta+\mathbf g,$$
+
+where $V(\mathbf g)=\mathbf K^{-1}\sigma^2\mathbf V\mathbf K'^{-1}=\sigma^2\mathbf I$. The transformed model satisfies the Gauss–Markov conditions, so OLS on it is BLUE:
+
+$$\hat{\boldsymbol\beta}_{GLS}=(\mathbf B'\mathbf B)^{-1}\mathbf B'\mathbf z=(\mathbf X'\mathbf V^{-1}\mathbf X)^{-1}\mathbf X'\mathbf V^{-1}\mathbf y,$$ {#eq-wls-gls}
+
+$$E(\hat{\boldsymbol\beta}_{GLS})=\boldsymbol\beta,\qquad V(\hat{\boldsymbol\beta}_{GLS})=\sigma^2(\mathbf X'\mathbf V^{-1}\mathbf X)^{-1}.$$ {#eq-wls-glsvar}
+
+This is **generalized** (Aitken) **least squares** [@Aitken1935]. It minimizes $(\mathbf y-\mathbf X\boldsymbol\beta)'\mathbf V^{-1}(\mathbf y-\mathbf X\boldsymbol\beta)$. The Cochrane–Orcutt transformation of @sec-autocorrelation is a special case for AR(1) errors.
+
+## Weighted least squares {#sec-wls-wls}
+
+When the errors are uncorrelated but have unequal variances, $\mathbf V$ is diagonal:
+
+$$V(\varepsilon_i)=\frac{\sigma^2}{w_i},\qquad \mathbf V=\operatorname{diag}\left(\frac1{w_1},\ldots,\frac1{w_n}\right),\qquad \mathbf W=\mathbf V^{-1}=\operatorname{diag}(w_1,\ldots,w_n).$$
+
+The **weights** $w_i$ are inversely proportional to the error variances. The GLS estimator becomes the **weighted least squares (WLS)** estimator, which minimizes the weighted sum of squares $S_W(\boldsymbol\beta)=\sum_{i=1}^nw_i(y_i-\mathbf x_i'\boldsymbol\beta)^2$:
+
+$$\hat{\boldsymbol\beta}_W=(\mathbf X'\mathbf W\mathbf X)^{-1}\mathbf X'\mathbf W\mathbf y.$$ {#eq-wls-est}
+
+Equivalently, multiply each observation (including the column of ones) by $\sqrt{w_i}$ and apply OLS to the transformed data.
+
+[**Properties of WLS estimators**]{.underline}
+
+1.  Unbiased: $E(\hat{\boldsymbol\beta}_W)=(\mathbf X'\mathbf W\mathbf X)^{-1}\mathbf X'\mathbf W\mathbf X\boldsymbol\beta=\boldsymbol\beta$.
+2.  $V(\hat{\boldsymbol\beta}_W)=\sigma^2(\mathbf X'\mathbf W\mathbf X)^{-1}$.
+3.  BLUE among linear unbiased estimators when the weights are correct (Gauss–Markov theorem applied to the transformed model).
+4.  $\sigma^2$ is estimated by the weighted residual mean square $MS_{Res,W}=\sum w_ie_i^2/(n-p)$.
+5.  Observations with small variance (large weight) have more influence on the fit, as they should.
+
+For simple linear regression, WLS gives
+
+$$\hat\beta_{1W}=\frac{\sum w_i(x_i-\bar x_w)(y_i-\bar y_w)}{\sum w_i(x_i-\bar x_w)^2},\qquad \hat\beta_{0W}=\bar y_w-\hat\beta_{1W}\bar x_w,$$ {#eq-wls-slr}
+
+where $\bar x_w=\sum w_ix_i/\sum w_i$ and $\bar y_w=\sum w_iy_i/\sum w_i$ are weighted means.
+
+## Choosing the weights
+
+1.  **Known structure.** If $V(\varepsilon_i)\propto x_i$ then $w_i=1/x_i$; if the standard deviation is proportional to $x_i$, $V(\varepsilon_i)\propto x_i^2$ and $w_i=1/x_i^2$. In the latter case, dividing the model $y_i=\beta_0+\beta_1x_i+\varepsilon_i$ by $x_i$ gives $y_i/x_i=\beta_1+\beta_0(1/x_i)+\varepsilon_i/x_i$, a homoscedastic model in which the roles of slope and intercept are exchanged.
+2.  **Replicates.** If there are replicate observations at each $x$ level, estimate the variance $s_i^2$ at each level and use $w_i=1/s_i^2$ (or smooth the $s_i^2$ against $\bar x_i$ first).
+3.  **Grouped data.** When each $y_i$ is the mean of $n_i$ observations, $V(\bar y_i)=\sigma^2/n_i$, so $w_i=n_i$ (@sec-wls-grouped).
+4.  **Estimated weights (feasible GLS).** Fit OLS, regress $|e_i|$ (or $e_i^2$, or $\ln e_i^2$) on $x$ or $\hat y$ to model the variance function, set $w_i=1/\hat\sigma_i^2$, and refit by WLS; iterate if necessary (**iteratively reweighted least squares**).
+
+When the form of heteroscedasticity is unknown, OLS can be retained with **heteroscedasticity-consistent (White) standard errors**, $\widehat V(\hat{\boldsymbol\beta})=(\mathbf X'\mathbf X)^{-1}\mathbf X'\operatorname{diag}(e_i^2)\mathbf X(\mathbf X'\mathbf X)^{-1}$, which give valid large-sample inference.
+
+::: {#exm-wls}
+Annual input expenditure (Rs '000) and farm size (ha) for 30 farms are in `csv/inputs.csv`. Fit a regression of expenditure on size, test for heteroscedasticity, and refit by WLS if necessary.
+
+**Solution**
+
+OLS gives $\widehat{\text{expend}}=`r f3(so[1,1])`+`r f3(so[2,1])`\,\text{size}$. The residual plot (@fig-wls-resid) shows a clear funnel, and the Breusch–Pagan test gives $\chi^2=`r f3(bp$statistic)`$ on 1 df ($p=`r f3(bp$p.value,4)`$): the variance increases with farm size.
+
+Plotting $|e_i|$ against size suggests that the standard deviation is roughly proportional to size, so $w_i=1/\text{size}_i^2$. WLS gives $\widehat{\text{expend}}=`r f3(sw[1,1])`+`r f3(sw[2,1])`\,\text{size}$.
+
+: OLS and WLS fits for @exm-wls {#tbl-wls-ex .bordered}
+
+| | $\hat\beta_0$ | SE | $\hat\beta_1$ | SE |
+|:---|:---:|:---:|:---:|:---:|
+| OLS | `r f3(so[1,1])` | `r f3(so[1,2])` | `r f3(so[2,1])` | `r f3(so[2,2])` |
+| WLS ($w=1/\text{size}^2$) | `r f3(sw[1,1])` | `r f3(sw[1,2])` | `r f3(sw[2,1])` | `r f3(sw[2,2])` |
+
+The estimates are similar (both are unbiased), but WLS gives the small farms, whose expenditure is known precisely, more weight, and its standard errors are valid. The weighted residuals $\sqrt{w_i}e_i$ show no funnel.
+:::
+
+```{r}
+#| echo: false
+#| label: fig-wls-resid
+#| fig-cap: "Residuals against farm size: (a) OLS residuals, (b) weighted residuals from WLS"
+#| fig-width: 9
+#| fig-height: 4
+op <- par(mfrow = c(1, 2), mar = c(4, 4, 2, 1))
+plot(inp$size, resid(fo), pch = 19, col = "darkgreen", xlab = "Farm size (ha)", ylab = "OLS residual", main = "(a)"); abline(h = 0, lty = 2)
+plot(inp$size, resid(fw) / inp$size, pch = 19, col = "steelblue", xlab = "Farm size (ha)", ylab = "Weighted residual", main = "(b)"); abline(h = 0, lty = 2)
+par(op)
+```
+
+## Regression equation on grouped data {#sec-wls-grouped}
+
+Data are often available only as group means: average yield of farms in each size class, average weight of animals in each age group. If group $i$ contains $n_i$ units with mean response $\bar y_i$ and mean regressor $\bar x_i$, then
+
+$$\bar y_i=\beta_0+\beta_1\bar x_i+\bar\varepsilon_i,\qquad V(\bar\varepsilon_i)=\frac{\sigma^2}{n_i}.$$
+
+The appropriate analysis is WLS with weights $w_i=n_i$, which gives exactly the same slope and intercept as OLS on the original ungrouped data when $x$ is constant within groups. Unweighted regression on group means gives unbiased but inefficient estimates and wrong standard errors. Correlations computed from group means are generally much larger than those between individual observations (the **ecological correlation** fallacy), so conclusions from grouped data must not be transferred to individuals.
+
+## Variance-stabilizing transformations
+
+When the variance is a function of the mean, $V(y)=\sigma^2g(\mu)$, a transformation $h(y)$ with $h'(\mu)\propto1/\sqrt{g(\mu)}$ makes the variance approximately constant.
+
+: Common variance-stabilizing transformations {#tbl-wls-transf .bordered}
+
+| Relation | Typical data | Transformation |
+|:---|:---|:---|
+| $\sigma^2\propto$ constant | | none |
+| $\sigma^2\propto\mu$ | counts (Poisson): insects, weeds, lesions | $\sqrt y$ or $\sqrt{y+0.5}$ |
+| $\sigma^2\propto\mu(1-\mu)$ | proportions: germination, mortality | $\sin^{-1}\sqrt y$ |
+| $\sigma\propto\mu$ ($\sigma^2\propto\mu^2$) | yields, incomes, growth | $\ln y$ or $\ln(y+1)$ |
+| $\sigma\propto\mu^2$ | | $1/y$ |
+
+Transformations may also linearize the relationship and make the errors more nearly normal. Their disadvantage is that the model is then for the transformed mean, and predictions must be back-transformed (for $\ln y$, $\exp(\hat\mu)$ estimates the median rather than the mean of $y$).
+
+## The Box–Cox family of transformations {#sec-wls-boxcox}
+
+Box and Cox [@BoxCox1964] proposed choosing a power transformation of the response from the data. The family is
+
+$$y^{(\lambda)}=\begin{cases}\dfrac{y^\lambda-1}{\lambda},&\lambda\neq0,\\[2mm]\ln y,&\lambda=0,\end{cases}\qquad y>0.$$ {#eq-wls-bc}
+
+It includes no transformation ($\lambda=1$), square root ($\lambda=0.5$), logarithm ($\lambda=0$) and reciprocal ($\lambda=-1$). The form $(y^\lambda-1)/\lambda$ rather than $y^\lambda$ makes the family continuous at $\lambda=0$.
+
+Because the residual sums of squares for different $\lambda$ are on different scales, the normalized version
+
+$$y^{(\lambda)}=\begin{cases}\dfrac{y^\lambda-1}{\lambda\,\dot y^{\lambda-1}},&\lambda\neq0,\\[2mm]\dot y\ln y,&\lambda=0,\end{cases}\qquad \dot y=\left(\prod_{i=1}^ny_i\right)^{1/n}$$ {#eq-wls-bcnorm}
+
+($\dot y$ is the geometric mean) is used. Assuming $y^{(\lambda)}=\mathbf X\boldsymbol\beta+\boldsymbol\varepsilon$ with normal errors, maximizing the likelihood over $\boldsymbol\beta$ and $\sigma^2$ for fixed $\lambda$ gives the profile log-likelihood
+
+$$L_{\max}(\lambda)=-\frac n2\ln SS_{Res}(\lambda),$$ {#eq-wls-bclik}
+
+where $SS_{Res}(\lambda)$ is the residual sum of squares of the regression of the normalized $y^{(\lambda)}$ on $\mathbf X$. The procedure is:
+
+1.  For a grid of $\lambda$ values (say $-2$ to $2$), compute $y^{(\lambda)}$, fit the model and record $SS_{Res}(\lambda)$.
+2.  Choose $\hat\lambda$ that minimizes $SS_{Res}(\lambda)$ (maximizes $L_{\max}$).
+3.  An approximate $100(1-\alpha)\%$ confidence interval for $\lambda$ contains all $\lambda$ with $L_{\max}(\lambda)\ge L_{\max}(\hat\lambda)-\frac12\chi^2_{\alpha,1}$.
+4.  In practice choose a convenient value inside the interval (such as 0, 0.5 or 1) that is easy to interpret, and refit using $y^\lambda$ or $\ln y$.
+
+A related method, the **Box–Tidwell** procedure, chooses power transformations of the regressors.
+
+::: {#exm-wls-bc}
+Aphid counts per plant were recorded at different days after infestation (`csv/aphids.csv`). Use the Box–Cox method to choose a transformation for a regression of count on day.
+
+**Solution**
+
+The straight-line fit to the raw counts has a curved, fan-shaped residual pattern. The profile log-likelihood (@fig-wls-bc) is maximized at $\hat\lambda=`r f3(lam,2)`$, with approximate 95% confidence interval $(`r f3(ci[1],2)`,\ `r f3(ci[2],2)`)$. The interval contains $\lambda=0$ but not $\lambda=1$, so the logarithmic transformation is indicated. The fitted model is
+
+$$\widehat{\ln(\text{aphids})}=`r f3(coef(fl)[1])`+`r f3(coef(fl)[2],4)`\,\text{day},$$
+
+with $R^2=`r f3(summary(fl)$r.squared)`$: the population grows exponentially at about `r f3(100*(exp(coef(fl)[2])-1),1)`% per day.
+:::
+
+```{r}
+#| echo: false
+#| label: fig-wls-bc
+#| fig-cap: "Box–Cox profile log-likelihood for the aphid data, with 95% confidence interval for λ"
+MASS::boxcox(fa, lambda = seq(-1, 1.5, 0.01))
+```
+
+## R practical
+
+```{r}
+#| echo: true
+inp <- read.csv("csv/inputs.csv")
+ols <- lm(expend ~ size, data = inp)
+lmtest::bptest(ols)                                  # Breusch-Pagan
+plot(inp$size, abs(resid(ols)), xlab = "size", ylab = "|e|")   # variance function
+
+wls <- lm(expend ~ size, data = inp, weights = 1 / size^2)
+summary(wls)
+
+# Same fit by transforming: divide through by size
+coef(lm(I(expend / size) ~ I(1 / size), data = inp))   # slope and intercept swap roles
+
+# Feasible GLS with estimated weights
+sdfit <- lm(abs(resid(ols)) ~ size, data = inp)
+w2 <- 1 / fitted(sdfit)^2
+coef(lm(expend ~ size, data = inp, weights = w2))
+
+# White heteroscedasticity-consistent standard errors
+lmtest::coeftest(ols, vcov. = car::hccm(ols, type = "hc0"))
+```
+
+```{r}
+#| echo: true
+aph <- read.csv("csv/aphids.csv")
+bc  <- MASS::boxcox(lm(aphid ~ day, data = aph), lambda = seq(-1, 1.5, 0.01),
+                    plotit = FALSE)
+bc$x[which.max(bc$y)]                 # lambda-hat
+summary(lm(log(aphid) ~ day, data = aph))
+```
+
+::: {.callout-caution title="Historical Insights"}
+**Box and Cox**
+
+George Box and David Cox were visiting the University of Wisconsin together in 1964 when, as Box later recalled, they decided that they ought to write a paper together simply because their names sounded so well as a pair. The result, *An Analysis of Transformations* [@BoxCox1964], used both likelihood and Bayesian arguments to let the data choose a power transformation, and became one of the most cited papers in statistics. Weighted least squares is much older: Gauss himself weighted astronomical observations by their precision.
+:::
+
+::: {.callout-tip title="Quotes to Inspire"}
+**"Essentially, all models are wrong, but some are useful."**\
+**- George E. P. Box and Norman R. Draper**
+:::
+
+## Chapter Summary
+
+### Fill in the blanks {.unnumbered}
+
+Answers are given at the end of the chapter.
+
+1. Unequal error variances are called __________.
+
+2. Under heteroscedasticity, OLS estimators are unbiased but not __________.
+
+3. The GLS estimator is $\hat{\boldsymbol\beta}_{GLS}=$ __________.
+
+4. In WLS, the weights are inversely proportional to the __________.
+
+5. If the error standard deviation is proportional to $x_i$, the weight is $w_i=$ __________.
+
+6. When each observation is a mean of $n_i$ units, the weight is $w_i=$ __________.
+
+7. For Poisson counts, the variance-stabilizing transformation is __________.
+
+8. In the Box–Cox family, $\lambda=0$ corresponds to the __________ transformation.
+
+9. The Box–Cox $\hat\lambda$ minimizes __________.
+
+10. White's standard errors are called __________-consistent standard errors.
+
+### Short-answer questions {.unnumbered}
+
+1. List sources of heteroscedasticity in agricultural data.
+
+2. What are the consequences of heteroscedasticity for OLS?
+
+3. Derive the GLS estimator and show that it is BLUE.
+
+4. Derive the WLS estimator and state its properties.
+
+5. How are weights chosen in practice?
+
+6. How should a regression be fitted to grouped data?
+
+7. Explain the idea of variance-stabilizing transformations with examples.
+
+8. Describe the Box–Cox family and the procedure for estimating $\lambda$.
+
+9. Why is the normalized Box–Cox transformation used?
+
+10. What are heteroscedasticity-consistent standard errors?
+
+### Numerical and conceptual questions {.unnumbered}
+
+Answers are given at the end of the chapter.
+
+1. Five observations have variances $\sigma^2,\ 2\sigma^2,\ 4\sigma^2,\ 4\sigma^2,\ 8\sigma^2$. Give the WLS weights.
+
+2. Transform $y_i=\beta_0+\beta_1x_i+\varepsilon_i$ with $V(\varepsilon_i)=\sigma^2x_i^2$ to a homoscedastic model.
+
+3. Group means of yield are 2.4, 3.1 and 3.9 t/ha based on 10, 25 and 15 farms. What weights should be used?
+
+4. Write $y^{(\lambda)}$ for $\lambda=0.5$ and $\lambda=-1$.
+
+5. The Box–Cox profile likelihood has maximum $-20.4$ at $\hat\lambda=0.3$. Which values of $\lambda$ are in the 95% confidence interval?
+
+6. Percentage germination data show variance largest near 50%. Which transformation is appropriate?
+
+7. If $\ln y$ is used, how is a prediction back-transformed, and what does it estimate?
+
+8. Show that WLS with $w_i=1$ for all $i$ is OLS.
+
+### Important formulae {.unnumbered}
+
+Generalized least squares:
+
+$$
+\hat{\boldsymbol\beta}_{GLS}=(\mathbf X'\mathbf V^{-1}\mathbf X)^{-1}\mathbf X'\mathbf V^{-1}\mathbf y,\qquad V(\hat{\boldsymbol\beta}_{GLS})=\sigma^2(\mathbf X'\mathbf V^{-1}\mathbf X)^{-1}
+$$
+
+Weighted least squares:
+
+$$
+\hat{\boldsymbol\beta}_W=(\mathbf X'\mathbf W\mathbf X)^{-1}\mathbf X'\mathbf W\mathbf y,\qquad w_i\propto\frac1{V(\varepsilon_i)}
+$$
+
+Box–Cox transformation:
+
+$$
+y^{(\lambda)}=\frac{y^\lambda-1}{\lambda}\ (\lambda\ne0),\qquad y^{(0)}=\ln y,\qquad L_{\max}(\lambda)=-\frac n2\ln SS_{Res}(\lambda)
+$$
+
+Confidence interval for $\lambda$:
+
+$$
+\left\{\lambda:\ L_{\max}(\lambda)\ge L_{\max}(\hat\lambda)-\tfrac12\chi^2_{\alpha,1}\right\}
+$$
+
+### Quick revision {.unnumbered}
+
+-   Heteroscedasticity → OLS unbiased, not BLUE, SEs invalid.
+-   GLS/WLS → transform to constant variance; weights $\propto1/\text{variance}$.
+-   SD ∝ $x$ → $w=1/x^2$; group means → $w=n_i$.
+-   Transformations: counts → $\sqrt y$; proportions → arcsine; SD ∝ mean → $\ln y$.
+-   Box–Cox → let the data choose $\lambda$; pick a convenient value in its CI.
+-   Unknown form → White's robust SEs.
+
+### Answers to fill in the blanks {.unnumbered}
+
+::: {.answer-key}
+`1.` Heteroscedasticity `2.` BLUE (efficient) `3.` $(\mathbf X'\mathbf V^{-1}\mathbf X)^{-1}\mathbf X'\mathbf V^{-1}\mathbf y$ `4.` Error variances `5.` $1/x_i^2$ `6.` $n_i$ `7.` Square root `8.` Logarithmic `9.` $SS_{Res}(\lambda)$ of the normalized transform `10.` Heteroscedasticity
+:::
+
+### Solutions to numerical and conceptual questions {.unnumbered}
+
+1.  $w_i\propto1/V$: $1,\ 0.5,\ 0.25,\ 0.25,\ 0.125$ (any common multiple).
+
+2.  Divide by $x_i$: $y_i/x_i=\beta_1+\beta_0(1/x_i)+u_i$ with $V(u_i)=\sigma^2$.
+
+3.  $w=10,\ 25,\ 15$ (@sec-wls-grouped).
+
+4.  $\lambda=0.5$: $2(\sqrt y-1)$; $\lambda=-1$: $1-1/y$ (@eq-wls-bc).
+
+5.  All $\lambda$ with $L_{\max}(\lambda)\ge-20.4-3.84/2=-22.32$.
+
+6.  The arcsine square root transformation, $\sin^{-1}\sqrt{p}$.
+
+7.  $\exp(\hat\mu)$; it estimates the median of $y$ (for the mean, multiply by $\exp(\hat\sigma^2/2)$ under log-normality).
+
+8.  $\mathbf W=\mathbf I$ gives $(\mathbf X'\mathbf X)^{-1}\mathbf X'\mathbf y$.

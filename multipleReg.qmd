@@ -1,0 +1,444 @@
+# Multiple Linear Regression in Matrix Form {#sec-multiple}
+
+```{r}
+#| include: false
+library(knitr)
+f3 <- function(x, d = 3) formatC(x, format = "f", digits = d)
+d12 <- read.csv("csv/notes12.csv")
+y <- d12$y; X <- cbind(1, d12$x1, d12$x2); n <- 12; p <- 3
+XtX <- crossprod(X); Xty <- crossprod(X, y); XtXi <- solve(XtX)
+b <- drop(XtXi %*% Xty); yty <- sum(y^2)
+bXty <- sum(b * Xty); SSres <- yty - bXty; s2 <- SSres / (n - p)
+H <- X %*% XtXi %*% t(X)
+mat <- function(M, d = 3) {
+  rows <- apply(M, 1, function(r) paste(formatC(r, format = "f", digits = d), collapse = " & "))
+  paste0("\\begin{bmatrix}", paste(rows, collapse = " \\\\ "), "\\end{bmatrix}")
+}
+imat <- function(M) {
+  rows <- apply(M, 1, function(r) paste(r, collapse = " & "))
+  paste0("\\begin{bmatrix}", paste(rows, collapse = " \\\\ "), "\\end{bmatrix}")
+}
+nt <- read.csv("csv/nitrogen.csv"); Xn <- cbind(1, nt$N)
+An <- crossprod(Xn); cn <- crossprod(Xn, nt$yield); Ani <- solve(An)
+bn <- drop(Ani %*% cn); ssn <- sum(nt$yield^2) - sum(bn * cn); s2n <- ssn / 8
+```
+
+When the response depends on several regressors, the scalar formulae of @sec-simple become unwieldy. Matrix notation expresses the whole theory of linear regression in a few compact results that hold for any number of regressors [@Draper1998; @Montgomery2021; @Rao1973]. This chapter derives the least squares estimator, introduces the **hat matrix**, studies the residuals, and obtains an unbiased estimator of $\sigma^2$. The results are illustrated on a small data set with twelve observations and two regressors that is used throughout the book.
+
+## The model and its assumptions
+
+$$\mathbf y=\mathbf X\boldsymbol\beta+\boldsymbol\varepsilon,\qquad E(\boldsymbol\varepsilon)=\mathbf 0,\qquad D(\boldsymbol\varepsilon)=E(\boldsymbol\varepsilon\boldsymbol\varepsilon')=\sigma^2\mathbf I_n$$ {#eq-mlr-model}
+
+where $\mathbf y$ is $n\times1$, $\mathbf X$ is $n\times p$ of full column rank $p$, $\boldsymbol\beta$ is $p\times1$ and $\boldsymbol\varepsilon$ is $n\times1$. Consequently $E(\mathbf y)=\mathbf X\boldsymbol\beta$ and $D(\mathbf y)=\sigma^2\mathbf I_n$.
+
+## Ordinary least squares estimation {#sec-mlr-ols}
+
+The error vector is $\boldsymbol\varepsilon=\mathbf y-\mathbf X\boldsymbol\beta$. The method of least squares chooses $\boldsymbol\beta$ to minimize the error sum of squares
+
+$$S(\boldsymbol\beta)=\boldsymbol\varepsilon'\boldsymbol\varepsilon=\sum_{i=1}^n\varepsilon_i^2=(\mathbf y-\mathbf X\boldsymbol\beta)'(\mathbf y-\mathbf X\boldsymbol\beta).$$
+
+Expanding,
+
+$$\boldsymbol\varepsilon'\boldsymbol\varepsilon=\mathbf y'\mathbf y-\underset{1\times n}{\mathbf y'}\,\underset{n\times p}{\mathbf X}\,\underset{p\times1}{\boldsymbol\beta}-\boldsymbol\beta'\mathbf X'\mathbf y+\boldsymbol\beta'\mathbf X'\mathbf X\boldsymbol\beta.$$
+
+Each of the two middle terms is a scalar ($1\times1$), and a scalar equals its own transpose, so $\mathbf y'\mathbf X\boldsymbol\beta=(\mathbf y'\mathbf X\boldsymbol\beta)'=\boldsymbol\beta'\mathbf X'\mathbf y$. Hence
+
+$$\boldsymbol\varepsilon'\boldsymbol\varepsilon=\mathbf y'\mathbf y-2\boldsymbol\beta'\mathbf X'\mathbf y+\boldsymbol\beta'\mathbf X'\mathbf X\boldsymbol\beta.$$ {#eq-mlr-sse}
+
+Using the rules of vector differentiation $\partial(\boldsymbol\beta'\mathbf a)/\partial\boldsymbol\beta=\mathbf a$ and $\partial(\boldsymbol\beta'\mathbf A\boldsymbol\beta)/\partial\boldsymbol\beta=2\mathbf A\boldsymbol\beta$ for symmetric $\mathbf A$ (@sec-matrix), differentiate @eq-mlr-sse with respect to $\boldsymbol\beta$ and equate to zero:
+
+$$\frac{\partial\,\boldsymbol\varepsilon'\boldsymbol\varepsilon}{\partial\boldsymbol\beta}=-2\mathbf X'\mathbf y+2\mathbf X'\mathbf X\boldsymbol\beta=\mathbf 0.$$
+
+This gives the **normal equations**
+
+$$\mathbf X'\mathbf X\hat{\boldsymbol\beta}=\mathbf X'\mathbf y$$ {#eq-mlr-normal}
+
+and, since $\mathbf X$ has full column rank so that $\mathbf X'\mathbf X$ is non-singular, the **ordinary least squares estimator (OLSE)**
+
+$$\boxed{\hat{\boldsymbol\beta}=(\mathbf X'\mathbf X)^{-1}\mathbf X'\mathbf y}$$ {#eq-mlr-ols}
+
+[**The solution is a minimum**]{.underline}
+
+The matrix of second derivatives is
+
+$$\frac{\partial^2\,\boldsymbol\varepsilon'\boldsymbol\varepsilon}{\partial\boldsymbol\beta\,\partial\boldsymbol\beta'}=2\mathbf X'\mathbf X.$$
+
+Since $\mathbf X$ is of full rank, $\mathbf X'\mathbf X$ is a **positive definite** matrix: it is symmetric and all its eigenvalues are positive (for any $\mathbf c\neq\mathbf 0$, $\mathbf c'\mathbf X'\mathbf X\mathbf c=\|\mathbf X\mathbf c\|^2>0$). Hence $\hat{\boldsymbol\beta}$ minimizes $\boldsymbol\varepsilon'\boldsymbol\varepsilon$.
+
+::: {.callout-important title="Note"}
+For the simple linear regression model, $\mathbf X=[\mathbf 1\ \ \mathbf x]$ and
+
+$$\mathbf X'\mathbf X=\begin{bmatrix}n&\sum x_i\\\sum x_i&\sum x_i^2\end{bmatrix},\qquad \mathbf X'\mathbf y=\begin{bmatrix}\sum y_i\\\sum x_iy_i\end{bmatrix},$$
+
+so @eq-mlr-normal reproduces the scalar normal equations @eq-slr-normal, and @eq-mlr-ols reproduces @eq-slr-est.
+:::
+
+## Fitted values and the hat matrix {#sec-mlr-hat}
+
+If $\hat{\boldsymbol\beta}$ is the estimator of $\boldsymbol\beta$ for the model $\mathbf y=\mathbf X\boldsymbol\beta+\boldsymbol\varepsilon$, the vector of fitted values is
+
+$$\hat{\mathbf y}=\mathbf X\hat{\boldsymbol\beta}=\mathbf X(\mathbf X'\mathbf X)^{-1}\mathbf X'\mathbf y=\mathbf H\mathbf y,$$ {#eq-mlr-fitted}
+
+where
+
+$$\underset{n\times n}{\mathbf H}=\underset{n\times p}{\mathbf X}\ \underset{p\times p}{(\mathbf X'\mathbf X)^{-1}}\ \underset{p\times n}{\mathbf X'}$$ {#eq-mlr-hat}
+
+is called the **hat matrix**, because it "puts the hat on $\mathbf y$" [@Hoaglin1978]. Geometrically, $\mathbf H$ is the orthogonal projection onto the column space of $\mathbf X$: $\hat{\mathbf y}$ is the point in that space closest to $\mathbf y$.
+
+[**Properties of the hat matrix**]{.underline}
+
+1.  **Symmetric:** $\mathbf H'=\left[\mathbf X(\mathbf X'\mathbf X)^{-1}\mathbf X'\right]'=\mathbf X(\mathbf X'\mathbf X)^{-1}\mathbf X'=\mathbf H$, because $(\mathbf X'\mathbf X)^{-1}$ is symmetric.
+
+2.  **Idempotent:** $\mathbf H\mathbf H=\mathbf X(\mathbf X'\mathbf X)^{-1}\mathbf X'\mathbf X(\mathbf X'\mathbf X)^{-1}\mathbf X'=\mathbf X(\mathbf X'\mathbf X)^{-1}\mathbf X'=\mathbf H$.
+
+3.  **Trace equals rank:** using $\operatorname{tr}(\mathbf A\mathbf B)=\operatorname{tr}(\mathbf B\mathbf A)$,
+    $$\operatorname{tr}(\mathbf H)=\operatorname{tr}\left[\mathbf X(\mathbf X'\mathbf X)^{-1}\mathbf X'\right]=\operatorname{tr}\left[\underset{p\times n}{\mathbf X'}\underset{n\times p}{\mathbf X}(\mathbf X'\mathbf X)^{-1}\right]=\operatorname{tr}(\mathbf I_p)=p=\operatorname{rank}(\mathbf X).$$
+
+4.  $\mathbf H\mathbf X=\mathbf X$: projecting a vector already in the column space leaves it unchanged.
+
+5.  The diagonal elements satisfy $0\le h_{ii}\le1$ (and $1/n\le h_{ii}$ when the model has an intercept), with $\sum h_{ii}=p$.
+
+::: {.callout-important title="Note"}
+The **trace** of a square matrix is the sum of its main diagonal elements; it is defined only for square matrices. The trace of a matrix also equals the sum of its eigenvalues. An idempotent matrix has eigenvalues 0 or 1 only, so its trace equals its rank.
+:::
+
+## Residuals {#sec-mlr-residuals}
+
+The **residual** is the difference between the observed and fitted values of the study variable:
+
+$$\mathbf e=\mathbf y-\hat{\mathbf y}=\mathbf y-\mathbf X\hat{\boldsymbol\beta}=\mathbf y-\mathbf H\mathbf y=(\mathbf I-\mathbf H)\mathbf y=\bar{\mathbf H}\mathbf y,\qquad \bar{\mathbf H}=\mathbf I-\mathbf H.$$ {#eq-mlr-resid}
+
+[**Properties of $\mathbf I-\mathbf H$**]{.underline}
+
+1.  $\mathbf I-\mathbf H$ is symmetric.
+2.  $(\mathbf I-\mathbf H)(\mathbf I-\mathbf H)=\mathbf I-2\mathbf H+\mathbf H\mathbf H=\mathbf I-\mathbf H$: it is idempotent.
+3.  $\operatorname{tr}(\mathbf I-\mathbf H)=\operatorname{tr}(\mathbf I_n)-\operatorname{tr}(\mathbf H)=n-p$.
+4.  $(\mathbf I-\mathbf H)\mathbf X=\mathbf X-\mathbf X=\mathbf 0$, and therefore $\mathbf X'(\mathbf I-\mathbf H)=\mathbf 0$.
+
+Property 4 gives $\mathbf X'\mathbf e=\mathbf 0$: the residuals are orthogonal to every column of $\mathbf X$. With an intercept, the first column is $\mathbf 1$, so $\sum e_i=0$. It also gives a useful expression of the residuals in terms of the unobservable errors:
+
+$$\mathbf e=(\mathbf I-\mathbf H)\mathbf y=(\mathbf I-\mathbf H)(\mathbf X\boldsymbol\beta+\boldsymbol\varepsilon)=(\mathbf I-\mathbf H)\boldsymbol\varepsilon.$$ {#eq-mlr-eeps}
+
+## Properties of the least squares estimator {#sec-mlr-props}
+
+[**(i) Estimation error**]{.underline}
+
+$$\begin{aligned}
+\hat{\boldsymbol\beta}-\boldsymbol\beta&=(\mathbf X'\mathbf X)^{-1}\mathbf X'\mathbf y-\boldsymbol\beta\\
+&=(\mathbf X'\mathbf X)^{-1}\mathbf X'(\mathbf X\boldsymbol\beta+\boldsymbol\varepsilon)-\boldsymbol\beta\\
+&=(\mathbf X'\mathbf X)^{-1}\mathbf X'\mathbf X\boldsymbol\beta+(\mathbf X'\mathbf X)^{-1}\mathbf X'\boldsymbol\varepsilon-\boldsymbol\beta\\
+&=(\mathbf X'\mathbf X)^{-1}\mathbf X'\boldsymbol\varepsilon.
+\end{aligned}$$ {#eq-mlr-error}
+
+[**(ii) Bias**]{.underline}
+
+$$E(\hat{\boldsymbol\beta}-\boldsymbol\beta)=(\mathbf X'\mathbf X)^{-1}\mathbf X'E(\boldsymbol\varepsilon)=\mathbf 0.$$
+
+So $\hat{\boldsymbol\beta}$ is an **unbiased** estimator of $\boldsymbol\beta$. Equivalently, $E(\hat{\boldsymbol\beta})=(\mathbf X'\mathbf X)^{-1}\mathbf X'E(\mathbf y)=(\mathbf X'\mathbf X)^{-1}\mathbf X'\mathbf X\boldsymbol\beta=\boldsymbol\beta$.
+
+[**(iii) Covariance matrix**]{.underline}
+
+$$\begin{aligned}
+V(\hat{\boldsymbol\beta})&=E\left[(\hat{\boldsymbol\beta}-E(\hat{\boldsymbol\beta}))(\hat{\boldsymbol\beta}-E(\hat{\boldsymbol\beta}))'\right]=E\left[(\hat{\boldsymbol\beta}-\boldsymbol\beta)(\hat{\boldsymbol\beta}-\boldsymbol\beta)'\right]\\
+&=E\left[(\mathbf X'\mathbf X)^{-1}\mathbf X'\boldsymbol\varepsilon\boldsymbol\varepsilon'\mathbf X(\mathbf X'\mathbf X)^{-1}\right]\\
+&=(\mathbf X'\mathbf X)^{-1}\mathbf X'E(\boldsymbol\varepsilon\boldsymbol\varepsilon')\mathbf X(\mathbf X'\mathbf X)^{-1}\\
+&=\sigma^2(\mathbf X'\mathbf X)^{-1}\mathbf X'\mathbf I\mathbf X(\mathbf X'\mathbf X)^{-1}\\
+&=\sigma^2(\mathbf X'\mathbf X)^{-1}.
+\end{aligned}$$ {#eq-mlr-varb}
+
+The diagonal elements $\sigma^2C_{jj}$ are the variances of the individual estimates $\hat\beta_j$, and the off-diagonal elements $\sigma^2C_{ij}$ are their covariances.
+
+[**(iv) Variance of fitted values and residuals**]{.underline}
+
+$$V(\hat{\mathbf y})=V(\mathbf X\hat{\boldsymbol\beta})=\mathbf XV(\hat{\boldsymbol\beta})\mathbf X'=\sigma^2\mathbf X(\mathbf X'\mathbf X)^{-1}\mathbf X'=\sigma^2\mathbf H,$$ {#eq-mlr-vyhat}
+
+$$V(\mathbf e)=(\mathbf I-\mathbf H)V(\mathbf y)(\mathbf I-\mathbf H)'=\sigma^2(\mathbf I-\mathbf H).$$ {#eq-mlr-ve}
+
+So $V(\hat y_i)=\sigma^2h_{ii}$ and $V(e_i)=\sigma^2(1-h_{ii})$: residuals do **not** have equal variance even when the errors do, a fact used in @sec-residuals.
+
+## Estimation of $\sigma^2$ {#sec-mlr-sigma}
+
+The principle of least squares cannot be used to estimate $\sigma^2$, because $\sigma^2$ does not appear in $\boldsymbol\varepsilon'\boldsymbol\varepsilon$. Since $E(\varepsilon_i^2)=\sigma^2$, we attempt to estimate $\sigma^2$ from the residuals $e_i$, which are the observable counterparts of the $\varepsilon_i$.
+
+From @eq-mlr-resid, and because $\mathbf I-\mathbf H$ is symmetric and idempotent,
+
+$$SS_{Res}=\mathbf e'\mathbf e=\mathbf y'(\mathbf I-\mathbf H)'(\mathbf I-\mathbf H)\mathbf y=\mathbf y'(\mathbf I-\mathbf H)\mathbf y.$$ {#eq-mlr-ssres}
+
+Substituting $\mathbf y=\mathbf X\boldsymbol\beta+\boldsymbol\varepsilon$ and using $(\mathbf I-\mathbf H)\mathbf X=\mathbf 0$,
+
+$$\mathbf e'\mathbf e=(\mathbf X\boldsymbol\beta+\boldsymbol\varepsilon)'(\mathbf I-\mathbf H)(\mathbf X\boldsymbol\beta+\boldsymbol\varepsilon)=\boldsymbol\varepsilon'(\mathbf I-\mathbf H)\boldsymbol\varepsilon.$$
+
+For any symmetric matrix $\mathbf A$, $E(\boldsymbol\varepsilon'\mathbf A\boldsymbol\varepsilon)=\operatorname{tr}[\mathbf A\,E(\boldsymbol\varepsilon\boldsymbol\varepsilon')]=\sigma^2\operatorname{tr}(\mathbf A)$ when $E(\boldsymbol\varepsilon)=\mathbf 0$. Therefore
+
+$$E(SS_{Res})=\sigma^2\operatorname{tr}(\mathbf I-\mathbf H)=\sigma^2(n-p),\qquad\text{i.e.}\qquad E\left[\frac{\mathbf y'(\mathbf I-\mathbf H)\mathbf y}{n-p}\right]=E\left[\frac{SS_{Res}}{n-p}\right]=\sigma^2.$$
+
+Further, if $\boldsymbol\varepsilon\sim N(\mathbf 0,\sigma^2\mathbf I)$, so that $\mathbf y\sim N(\mathbf X\boldsymbol\beta,\sigma^2\mathbf I)$, a quadratic form in an idempotent matrix of rank $n-p$ gives
+
+$$\frac{\mathbf y'(\mathbf I-\mathbf H)\mathbf y}{\sigma^2}\sim\chi^2_{n-p}.$$ {#eq-mlr-chisq}
+
+Hence
+
+$$\boxed{\hat\sigma^2=MS_{Res}=\frac{SS_{Res}}{n-p}=s^2}$$ {#eq-mlr-msres}
+
+the **mean sum of squares due to residual**, is the unbiased estimator of $\sigma^2$. A convenient computing formula is
+
+$$SS_{Res}=\mathbf y'\mathbf y-\mathbf y'\mathbf H\mathbf y=\mathbf y'\mathbf y-\mathbf y'\mathbf X(\mathbf X'\mathbf X)^{-1}\mathbf X'\mathbf y=\mathbf y'\mathbf y-\hat{\boldsymbol\beta}'\mathbf X'\mathbf y.$$ {#eq-mlr-sscomp}
+
+The estimated covariance matrix of $\hat{\boldsymbol\beta}$ is then
+
+$$\hat V(\hat{\boldsymbol\beta})=s^2(\mathbf X'\mathbf X)^{-1}.$$ {#eq-mlr-vhat}
+
+## Example for illustration {#sec-mlr-example}
+
+::: {#exm-mlr12}
+The data in @tbl-mlr-data (`csv/notes12.csv`) give a response $y$ and two regressors $x_1$ and $x_2$ for twelve units. Fit the model $y=\beta_0+\beta_1x_1+\beta_2x_2+\varepsilon$ using matrices, and estimate $\sigma^2$ and the covariance matrix of $\hat{\boldsymbol\beta}$.
+
+```{r}
+#| echo: false
+#| label: tbl-mlr-data
+#| tbl-cap: "Data for the illustrative example"
+kable(data.frame(`Sl No.` = 1:12, y = d12$y, `$x_1$` = d12$x1, `$x_2$` = d12$x2,
+                 check.names = FALSE), align = "c", escape = FALSE)
+```
+
+**Solution**
+
+Step 1: Form $\mathbf y$ and $\mathbf X$. The first column of $\mathbf X$ is a column of ones for the intercept.
+
+$$\mathbf y=`r imat(matrix(y))`,\qquad \mathbf X=`r imat(X)`$$
+
+Step 2: Compute $\mathbf X'\mathbf X$ and $\mathbf X'\mathbf y$.
+
+$$\mathbf X'\mathbf X=\begin{bmatrix}n&\sum x_1&\sum x_2\\\sum x_1&\sum x_1^2&\sum x_1x_2\\\sum x_2&\sum x_1x_2&\sum x_2^2\end{bmatrix}=`r imat(XtX)`,\qquad \mathbf X'\mathbf y=\begin{bmatrix}\sum y\\\sum x_1y\\\sum x_2y\end{bmatrix}=`r imat(Xty)`$$
+
+Step 3: Invert $\mathbf X'\mathbf X$ ($|\mathbf X'\mathbf X|=`r f3(det(XtX),0)`$):
+
+$$(\mathbf X'\mathbf X)^{-1}=`r mat(XtXi, 4)`$$
+
+Step 4: The least squares estimates, by @eq-mlr-ols:
+
+$$\hat{\boldsymbol\beta}=(\mathbf X'\mathbf X)^{-1}\mathbf X'\mathbf y=`r mat(XtXi, 4)``r imat(Xty)`=`r mat(matrix(b), 3)`$$
+
+The fitted equation is $\hat y=`r f3(b[1])`+`r f3(b[2])`x_1`r f3(b[3])`x_2$.
+
+Step 5: Residual sum of squares, by @eq-mlr-sscomp, with $\mathbf y'\mathbf y=\sum y_i^2=`r yty`$:
+
+$$SS_{Res}=\mathbf y'\mathbf y-\hat{\boldsymbol\beta}'\mathbf X'\mathbf y=`r yty`-\begin{bmatrix}`r f3(b[1])`&`r f3(b[2])`&`r f3(b[3])`\end{bmatrix}`r imat(Xty)`=`r yty`-`r f3(bXty)`=`r f3(SSres)`.$$
+
+Step 6: Estimate of $\sigma^2$, by @eq-mlr-msres:
+
+$$s^2=\frac{SS_{Res}}{n-p}=\frac{`r f3(SSres)`}{12-3}=`r f3(s2)`.$$
+
+Step 7: Estimated covariance matrix of $\hat{\boldsymbol\beta}$, by @eq-mlr-vhat:
+
+$$\hat V(\hat{\boldsymbol\beta})=s^2(\mathbf X'\mathbf X)^{-1}=`r f3(s2)``r mat(XtXi, 4)`=`r mat(s2*XtXi, 4)`$$
+
+The standard errors are the square roots of the diagonal: $SE(\hat\beta_0)=`r f3(sqrt(s2*XtXi[1,1]),4)`$, $SE(\hat\beta_1)=`r f3(sqrt(s2*XtXi[2,2]),4)`$ and $SE(\hat\beta_2)=`r f3(sqrt(s2*XtXi[3,3]),4)`$.
+
+As a check, the hat matrix has trace $\operatorname{tr}(\mathbf H)=`r f3(sum(diag(H)),3)`=p$, and the residuals $\mathbf e=(\mathbf I-\mathbf H)\mathbf y$ sum to `r f3(abs(sum(y - H %*% y)),3)`.
+:::
+
+::: {.callout-important title="Note"}
+In the regression of $y$ on $x_1$ alone, $x_1$ has a positive effect, and $x_2$ is also positively correlated with $y$ (`r f3(cor(y, d12$x2))`). Yet in the joint model the coefficient of $x_2$ is negative. Each coefficient in a multiple regression is a **partial** effect: the change in mean $y$ per unit change in $x_j$ *when the other regressors are held fixed*. Because $x_1$ and $x_2$ are strongly correlated (`r f3(cor(d12$x1, d12$x2))`), the partial and simple effects can differ even in sign.
+:::
+
+## R practical
+
+[**Fitting with `lm()`**]{.underline}
+
+```{r}
+#| echo: true
+d12 <- read.csv("csv/notes12.csv")
+rlg <- lm(y ~ x1 + x2, data = d12)
+summary(rlg)
+```
+
+[**Scatter plots**]{.underline}
+
+```{r}
+#| echo: true
+#| label: fig-mlr-scatter
+#| fig-cap: "Scatter plot matrix of the illustrative data"
+plot(d12$x1, d12$y, xlab = "x1", ylab = "y", pch = 19)   # one pair
+pairs(d12, pch = 19, col = "darkgreen")                    # all pairs
+```
+
+[**The same results by matrix algebra**]{.underline}
+
+```{r}
+#| echo: true
+y <- d12$y
+X <- cbind(1, d12$x1, d12$x2)            # or model.matrix(rlg)
+XtX  <- t(X) %*% X
+XtXi <- solve(XtX)
+b    <- XtXi %*% t(X) %*% y              # beta-hat
+H    <- X %*% XtXi %*% t(X)              # hat matrix
+e    <- (diag(12) - H) %*% y             # residuals
+SSres <- sum(e^2); s2 <- SSres / (12 - 3)
+round(b, 4); SSres; s2
+round(s2 * XtXi, 4)                      # same as vcov(rlg)
+sum(diag(H))                             # trace = p = 3
+```
+
+::: {.callout-tip title="Exercise"}
+Write the nitrogen–yield data of @exm-slr in matrix–vector form ($\mathbf y$, $\mathbf X$ with a column of ones), compute $\mathbf X'\mathbf X$, $\mathbf X'\mathbf y$, $(\mathbf X'\mathbf X)^{-1}$, $\hat{\boldsymbol\beta}$, $SS_{Res}$, $s^2$ and $\hat V(\hat{\boldsymbol\beta})$, and verify that they agree with the scalar results of @sec-simple. (Solution: Question 10 of the chapter summary.)
+:::
+
+::: {.callout-caution title="Historical Insights"}
+**Matrices enter statistics**
+
+Although Gauss solved his normal equations by systematic elimination in 1809, matrix notation was not used in regression until the 1930s. A. C. Aitken, a New Zealand mathematician famous for his prodigious mental arithmetic, wrote the least squares problem as $\mathbf y=\mathbf X\boldsymbol\beta+\boldsymbol\varepsilon$ and derived the generalized least squares estimator $(\mathbf X'\mathbf V^{-1}\mathbf X)^{-1}\mathbf X'\mathbf V^{-1}\mathbf y$ in 1935 [@Aitken1935]. The compact notation made it possible to state results such as $V(\hat{\boldsymbol\beta})=\sigma^2(\mathbf X'\mathbf X)^{-1}$ once for any number of regressors, and later made regression ideally suited to the digital computer.
+:::
+
+::: {.callout-tip title="Quotes to Inspire"}
+**"The purpose of computing is insight, not numbers."**\
+**- Richard Hamming**
+:::
+
+## Chapter Summary
+
+### Fill in the blanks {.unnumbered}
+
+Answers are given at the end of the chapter.
+
+1. The normal equations in matrix form are __________.
+
+2. The ordinary least squares estimator is $\hat{\boldsymbol\beta}=$ __________.
+
+3. The matrix of second derivatives of $\boldsymbol\varepsilon'\boldsymbol\varepsilon$ is $2\mathbf X'\mathbf X$, which is positive __________.
+
+4. The hat matrix is $\mathbf H=$ __________.
+
+5. A matrix $\mathbf A$ with $\mathbf A\mathbf A=\mathbf A$ is called __________.
+
+6. $\operatorname{tr}(\mathbf H)=$ __________ and $\operatorname{tr}(\mathbf I-\mathbf H)=$ __________.
+
+7. The covariance matrix of $\hat{\boldsymbol\beta}$ is __________.
+
+8. $V(\hat{\mathbf y})=$ __________ and $V(\mathbf e)=$ __________.
+
+9. Under normality, $SS_{Res}/\sigma^2$ follows a __________ distribution with __________ degrees of freedom.
+
+10. In @exm-mlr12, $s^2=$ __________.
+
+### Short-answer questions {.unnumbered}
+
+1. Derive the normal equations of multiple regression in matrix form.
+
+2. Why is $\mathbf y'\mathbf X\boldsymbol\beta=\boldsymbol\beta'\mathbf X'\mathbf y$?
+
+3. Show that the least squares solution minimizes $\boldsymbol\varepsilon'\boldsymbol\varepsilon$.
+
+4. Define the hat matrix and prove that it is symmetric and idempotent.
+
+5. Prove that $\operatorname{tr}(\mathbf H)=p$.
+
+6. Show that $\mathbf e=(\mathbf I-\mathbf H)\boldsymbol\varepsilon$.
+
+7. Prove that $\hat{\boldsymbol\beta}$ is unbiased and find its covariance matrix.
+
+8. Why can least squares not be used to estimate $\sigma^2$?
+
+9. Prove that $MS_{Res}$ is an unbiased estimator of $\sigma^2$.
+
+10. Explain why a coefficient in multiple regression may differ in sign from the corresponding simple correlation.
+
+### Numerical and conceptual questions {.unnumbered}
+
+Answers are given at the end of the chapter.
+
+1. A model with intercept and three regressors is fitted to 25 observations. Give the orders of $\mathbf X$, $\mathbf X'\mathbf X$, $\mathbf H$ and $\hat{\boldsymbol\beta}$.
+
+2. For Question 1, find $\operatorname{tr}(\mathbf H)$ and the average hat value.
+
+3. Given $\mathbf X'\mathbf X=\begin{bmatrix}4&8\\8&20\end{bmatrix}$ and $\mathbf X'\mathbf y=\begin{bmatrix}12\\28\end{bmatrix}$, find $\hat{\boldsymbol\beta}$.
+
+4. For Question 3, if $\mathbf y'\mathbf y=40$ and $n=4$, find $SS_{Res}$ and $s^2$.
+
+5. For Questions 3 and 4, find $\hat V(\hat{\boldsymbol\beta})$.
+
+6. Show that $\mathbf H\mathbf 1=\mathbf 1$ when the model contains an intercept.
+
+7. If $\mathbf A$ is idempotent, show that $\mathbf I-\mathbf A$ is idempotent.
+
+8. A $3\times3$ idempotent matrix has trace 2. What is its rank?
+
+9. Using @exm-mlr12, predict $y$ at $x_1=5$, $x_2=8$.
+
+10. Solve the exercise: express the nitrogen data of @exm-slr in matrix form and fit the line.
+
+### Important formulae {.unnumbered}
+
+Normal equations and OLS estimator:
+
+$$
+\mathbf X'\mathbf X\hat{\boldsymbol\beta}=\mathbf X'\mathbf y,\qquad\hat{\boldsymbol\beta}=(\mathbf X'\mathbf X)^{-1}\mathbf X'\mathbf y
+$$
+
+Hat matrix and fitted values:
+
+$$
+\mathbf H=\mathbf X(\mathbf X'\mathbf X)^{-1}\mathbf X',\qquad\hat{\mathbf y}=\mathbf H\mathbf y
+$$
+
+Residuals:
+
+$$
+\mathbf e=(\mathbf I-\mathbf H)\mathbf y=(\mathbf I-\mathbf H)\boldsymbol\varepsilon
+$$
+
+Moments of the estimator:
+
+$$
+E(\hat{\boldsymbol\beta})=\boldsymbol\beta,\qquad V(\hat{\boldsymbol\beta})=\sigma^2(\mathbf X'\mathbf X)^{-1}
+$$
+
+Variances of fitted values and residuals:
+
+$$
+V(\hat{\mathbf y})=\sigma^2\mathbf H,\qquad V(\mathbf e)=\sigma^2(\mathbf I-\mathbf H)
+$$
+
+Residual sum of squares and estimate of $\sigma^2$:
+
+$$
+SS_{Res}=\mathbf y'\mathbf y-\hat{\boldsymbol\beta}'\mathbf X'\mathbf y,\qquad s^2=\frac{SS_{Res}}{n-p}
+$$
+
+### Quick revision {.unnumbered}
+
+-   Minimize $(\mathbf y-\mathbf X\boldsymbol\beta)'(\mathbf y-\mathbf X\boldsymbol\beta)$ → $\hat{\boldsymbol\beta}=(\mathbf X'\mathbf X)^{-1}\mathbf X'\mathbf y$.
+-   $2\mathbf X'\mathbf X$ positive definite → the solution is a minimum.
+-   $\mathbf H$ → symmetric, idempotent, trace $p$, projects $\mathbf y$ onto the column space of $\mathbf X$.
+-   $\mathbf I-\mathbf H$ → symmetric, idempotent, trace $n-p$, $(\mathbf I-\mathbf H)\mathbf X=\mathbf 0$.
+-   $\hat{\boldsymbol\beta}-\boldsymbol\beta=(\mathbf X'\mathbf X)^{-1}\mathbf X'\boldsymbol\varepsilon$ → unbiased, covariance $\sigma^2(\mathbf X'\mathbf X)^{-1}$.
+-   $E(\mathbf e'\mathbf e)=(n-p)\sigma^2$ → $s^2=SS_{Res}/(n-p)$ is unbiased.
+-   Residuals have unequal variances $\sigma^2(1-h_{ii})$.
+
+### Answers to fill in the blanks {.unnumbered}
+
+::: {.answer-key}
+`1.` $\mathbf X'\mathbf X\hat{\boldsymbol\beta}=\mathbf X'\mathbf y$ `2.` $(\mathbf X'\mathbf X)^{-1}\mathbf X'\mathbf y$ `3.` Definite `4.` $\mathbf X(\mathbf X'\mathbf X)^{-1}\mathbf X'$ `5.` Idempotent `6.` $p$; $n-p$ `7.` $\sigma^2(\mathbf X'\mathbf X)^{-1}$ `8.` $\sigma^2\mathbf H$; $\sigma^2(\mathbf I-\mathbf H)$ `9.` Chi-square; $n-p$ `10.` `r f3(s2)`
+:::
+
+### Solutions to numerical and conceptual questions {.unnumbered}
+
+1.  $\mathbf X$: $25\times4$; $\mathbf X'\mathbf X$: $4\times4$; $\mathbf H$: $25\times25$; $\hat{\boldsymbol\beta}$: $4\times1$.
+
+2.  $\operatorname{tr}(\mathbf H)=p=4$; average hat value $=4/25=0.16$.
+
+3.  $|\mathbf X'\mathbf X|=16$, $(\mathbf X'\mathbf X)^{-1}=\frac1{16}\begin{bmatrix}20&-8\\-8&4\end{bmatrix}$; by @eq-mlr-ols, $\hat{\boldsymbol\beta}=\frac1{16}\begin{bmatrix}240-224\\-96+112\end{bmatrix}=\begin{bmatrix}1\\1\end{bmatrix}$.
+
+4.  By @eq-mlr-sscomp, $SS_{Res}=40-(1\times12+1\times28)=0$, so $s^2=0$: the fit is exact.
+
+5.  $\hat V(\hat{\boldsymbol\beta})=s^2(\mathbf X'\mathbf X)^{-1}=\mathbf 0$ since $s^2=0$.
+
+6.  $\mathbf 1$ is the first column of $\mathbf X$, and $\mathbf H\mathbf X=\mathbf X$, so $\mathbf H\mathbf 1=\mathbf 1$.
+
+7.  $(\mathbf I-\mathbf A)^2=\mathbf I-2\mathbf A+\mathbf A^2=\mathbf I-2\mathbf A+\mathbf A=\mathbf I-\mathbf A$.
+
+8.  Rank $=$ trace $=2$.
+
+9.  $\hat y=`r f3(b[1])`+`r f3(b[2])`(5)`r f3(b[3])`(8)=`r f3(b[1]+5*b[2]+8*b[3])`$.
+
+10. $\mathbf X'\mathbf X=`r imat(An)`$, $\mathbf X'\mathbf y=`r mat(cn,1)`$, $(\mathbf X'\mathbf X)^{-1}=`r mat(Ani,6)`$, $\hat{\boldsymbol\beta}=`r mat(matrix(bn),5)`$, $SS_{Res}=`r f3(sum(nt$yield^2),2)`-`r f3(sum(bn*cn),4)`=`r f3(ssn,4)`$, $s^2=`r f3(s2n,5)`$ and $\hat V(\hat{\boldsymbol\beta})=`r mat(s2n*Ani,7)`$, the same as @exm-slr.

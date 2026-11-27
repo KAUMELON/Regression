@@ -1,0 +1,114 @@
+project:
+  type: book
+  output-dir: docs
+  resources:
+    - assets/
+    - csv/
+    - "!docs/**"
+
+book:
+  title: "REGRESSION ANALYSIS"
+  subtitle: "Linear, diagnostic and nonlinear regression models for agricultural research"
+  favicon: images/cover.png
+  author:
+    - Dr. Pratheesh P. Gopinath
+  date: "2026-11-27"
+  date-format: "D MMMM YYYY"
+  reader-mode: true
+  page-navigation: true
+  back-to-top-navigation: true
+  search: true
+  site-url: https://kaumelon.github.io/Regression/
+  repo-url: https://github.com/KAUMELON/Regression
+  image: images/cover.png
+  image-alt: "Regression Analysis"
+  open-graph:
+    image: images/cover.png
+    image-alt: "Regression Analysis"
+  chapters:
+    - index.qmd
+    - preface.qmd
+    - part: "Foundations"
+      chapters:
+        - intro.qmd
+        - correlation.qmd
+        - simpleReg.qmd
+    - part: "The General Linear Model"
+      chapters:
+        - multipleReg.qmd
+        - mleGaussMarkov.qmd
+        - standardized.qmd
+        - inference.qmd
+    - part: "Diagnostics and Remedies"
+      chapters:
+        - residuals.qmd
+        - influence.qmd
+        - autocorrelation.qmd
+        - multicollinearity.qmd
+        - wlsBoxcox.qmd
+    - part: "Extending the Model"
+      chapters:
+        - polynomial.qmd
+        - dummy.qmd
+        - selection.qmd
+        - robust.qmd
+        - nonlinear.qmd
+  appendices:
+    - appendix_matrix.qmd
+    - appendix_practicals.qmd
+    - appendix_syllabus.qmd
+    - references.qmd
+  twitter-card:
+    image: images/cover.png
+    image-alt: "Regression Analysis"
+    card-style: summary_large_image
+  sidebar:
+    logo: images/cover.png
+  page-footer:
+    border: true
+    left: |
+        Published by PAPAYA publishing division of <a href="https://www.statoberry.com/papaya">![](/images/statoberry.png){style='width: auto; height: 35px; padding-left: 10px; padding-right: 10px; margin-bottom:5px;'}</a>
+    center: |
+        <a href="https://www.statoberry.com/papaya">![](/images/papayalogo.png){style='width: auto; height: 90px; padding-left: 10px; padding-right: 10px; margin-bottom:5px;'}</a>
+    right: |
+        Licenced under [CC-BY-NC-ND 4.0 Int License](https://creativecommons.org/licenses/by-nc-nd/4.0/) <a href="http://creativecommons.org/licenses/by-nc-nd/4.0/">![](/images/cclogo.png){style='width: auto; height: 35px; padding-left: 10px; padding-right: 10px; margin-bottom:5px;'}</a>
+        Built with <a href="https://quarto.org/">Quarto</a>
+  cover-image: images/cover.png
+
+bibliography:
+  - book.bib
+
+format:
+  html:
+    filters:
+      - compact-tables.lua
+    include-in-header: table-math-config.html
+    mainfont: Georgia
+    monofont: Fira Code
+    highlight-style: arrow
+    number-sections: true
+    monobackgroundcolor: "#F7F7F7"
+    math: mathjax
+    code-copy: true
+    theme:
+      light:
+        - theme.css
+        - theme.scss
+        - lumen
+      dark:
+        - darktheme.css
+        - darktheme.scss
+        - slate
+
+execute:
+  freeze: auto
+  warning: false
+  message: false
+
+knitr:
+  opts_chunk:
+    comment: "#>"
+    fig.align: center
+    out.width: "80%"
+
+number-depth: 3

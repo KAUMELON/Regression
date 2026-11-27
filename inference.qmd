@@ -1,0 +1,518 @@
+# Hypothesis Testing, Confidence Regions and Goodness of Fit {#sec-inference}
+
+```{r}
+#| include: false
+library(knitr)
+f3 <- function(x, d = 3) formatC(x, format = "f", digits = d)
+mat <- function(M, d = 3) {
+  M <- as.matrix(M)
+  rows <- apply(M, 1, function(r) paste(formatC(r, format = "f", digits = d), collapse = " & "))
+  paste0("\\begin{bmatrix}", paste(rows, collapse = " \\\\ "), "\\end{bmatrix}")
+}
+d12 <- read.csv("csv/notes12.csv")
+fit <- lm(y ~ x1 + x2, data = d12)
+n <- 12; p <- 3; X <- model.matrix(fit); y <- d12$y
+b <- coef(fit); XtXi <- solve(crossprod(X))
+SSres <- sum(resid(fit)^2); MSres <- SSres / (n - p)
+SST <- sum((y - mean(y))^2); SSR <- SST - SSres; MSR <- SSR / (p - 1)
+F0 <- MSR / MSres; R2 <- SSR / SST; R2a <- 1 - (SSres / (n - p)) / (SST / (n - 1))
+se <- sqrt(MSres * diag(XtXi)); tt <- b / se; tc <- qt(.975, n - p)
+```
+
+Once a model has been fitted, we want to know whether it explains a significant part of the variation in the response, which regressors contribute, how precisely each coefficient is estimated, and how well the model fits overall. This chapter develops the analysis of variance for regression, $t$ tests and confidence intervals for individual coefficients, joint confidence regions, the coefficient of determination and its adjusted form, tests of general linear hypotheses (sub-hypotheses) and restricted least squares [@Draper1998; @Montgomery2021; @Kutner2004]. Throughout, the errors are assumed to be $N(\mathbf 0,\sigma^2\mathbf I)$.
+
+## Distribution of $\hat{\boldsymbol\beta}$ and independence from $\hat\sigma^2$
+
+Since $\mathbf y\sim N(\mathbf X\boldsymbol\beta,\sigma^2\mathbf I)$ and $\hat{\boldsymbol\beta}=(\mathbf X'\mathbf X)^{-1}\mathbf X'\mathbf y$ is a linear function of $\mathbf y$,
+
+$$\hat{\boldsymbol\beta}\sim N_p\left(\boldsymbol\beta,\ \sigma^2(\mathbf X'\mathbf X)^{-1}\right),\qquad \hat\beta_j\sim N(\beta_j,\ \sigma^2C_{jj}),$$ {#eq-inf-betadist}
+
+where $C_{jj}$ is the $j$th diagonal element of $(\mathbf X'\mathbf X)^{-1}$. The estimate of $\sigma^2$ is
+
+$$\hat\sigma^2=\frac{SS_{Res}}{n-p}=\frac{(\mathbf y-\hat{\mathbf y})'(\mathbf y-\hat{\mathbf y})}{n-p}=\frac{\mathbf y'\left[\mathbf I-\mathbf X(\mathbf X'\mathbf X)^{-1}\mathbf X'\right]\mathbf y}{n-p}=\frac{\mathbf y'\bar{\mathbf H}\mathbf y}{n-p}.$$
+
+[**$\hat{\boldsymbol\beta}$ and $\hat\sigma^2$ are independent**]{.underline}
+
+$$Cov\left(\hat{\boldsymbol\beta},\ \mathbf e\right)=Cov\left((\mathbf X'\mathbf X)^{-1}\mathbf X'\mathbf y,\ (\mathbf I-\mathbf H)\mathbf y\right)=\sigma^2(\mathbf X'\mathbf X)^{-1}\mathbf X'(\mathbf I-\mathbf H)=\mathbf 0,$$
+
+since $\mathbf X'(\mathbf I-\mathbf H)=\mathbf 0$ (equivalently $(\mathbf X'\mathbf X)^{-1}\mathbf X'\bar{\mathbf H}=\mathbf 0$). Under normality, zero covariance between jointly normal vectors implies independence, so $\hat{\boldsymbol\beta}$ is independent of $\mathbf e$ and hence of $\hat\sigma^2=\mathbf e'\mathbf e/(n-p)$. Together with $(n-p)\hat\sigma^2/\sigma^2\sim\chi^2_{n-p}$ (@eq-mlr-chisq), this independence is what makes the $t$ and $F$ statistics below exact.
+
+The residual sum of squares can be written in several equivalent ways:
+
+$$SS_{Res}=\mathbf e'\mathbf e=\mathbf y'(\mathbf I-\mathbf H)'(\mathbf I-\mathbf H)\mathbf y=\mathbf y'(\mathbf I-\mathbf H)\mathbf y=\mathbf y'\bar{\mathbf H}\mathbf y=\mathbf y'\mathbf y-\mathbf y'\mathbf H\mathbf y.$$
+
+## Test of significance of regression (ANOVA) {#sec-inf-anova}
+
+The overall test asks whether there is a linear relation between $y$ and *any* of the regressors:
+
+$$H_0:\beta_1=\beta_2=\cdots=\beta_{p-1}=0\qquad\text{vs}\qquad H_1:\beta_j\neq0\ \text{for at least one }j=1,2,\ldots,p-1.$$
+
+This is an **overall**, **omnibus** or **global** test of model adequacy. The intercept is not included in $H_0$.
+
+[**Partition of the total sum of squares**]{.underline}
+
+The **uncorrected** regression sum of squares is
+
+$$\mathbf y'\mathbf H\mathbf y=\mathbf y'\mathbf X(\mathbf X'\mathbf X)^{-1}\mathbf X'\mathbf y=\hat{\boldsymbol\beta}'\mathbf X'\mathbf y,$$
+
+and $\mathbf y'\mathbf y=\mathbf y'\mathbf H\mathbf y+\mathbf y'(\mathbf I-\mathbf H)\mathbf y$. Subtracting the correction factor $n\bar y^2$ (the sum of squares due to the intercept) from both sides gives the **corrected** partition
+
+$$\underbrace{\mathbf y'\mathbf y-n\bar y^2}_{SS_T}=\underbrace{\hat{\boldsymbol\beta}'\mathbf X'\mathbf y-n\bar y^2}_{SS_R}+\underbrace{\mathbf y'\mathbf y-\hat{\boldsymbol\beta}'\mathbf X'\mathbf y}_{SS_{Res}},$$ {#eq-inf-partition}
+
+where $SS_T=\sum(y_i-\bar y)^2$ is the total sum of squares, $SS_R$ (also written $SS_{reg}$) the regression sum of squares and $SS_{Res}$ the residual sum of squares. Thus $SS_{Res}=SS_T-SS_R$.
+
+: ANOVA for testing significance of regression {#tbl-inf-anova .bordered}
+
+| Source of variation | SS | df | MS | $F$ |
+|:---|:---:|:---:|:---:|:---:|
+| Regression | $SS_R$ | $p-1$ | $MS_R=SS_R/(p-1)$ | $F=MS_R/MS_{Res}$ |
+| Error (residual) | $SS_{Res}$ | $n-p$ | $MS_{Res}=SS_{Res}/(n-p)$ | |
+| Total | $SS_T$ | $n-1$ | | |
+
+Under $H_0$, $SS_R/\sigma^2\sim\chi^2_{p-1}$ independently of $SS_{Res}/\sigma^2\sim\chi^2_{n-p}$, so
+
+$$F=\frac{MS_R}{MS_{Res}}\sim F_{p-1,\,n-p}.$$ {#eq-inf-F}
+
+$H_0$ is rejected at level $\alpha$ if $F>F_\alpha(p-1,n-p)$. Since $E(MS_R)=\sigma^2+\boldsymbol\beta_1'\mathbf X_c'\mathbf X_c\boldsymbol\beta_1/(p-1)$, where $\mathbf X_c$ is the centred regressor matrix and $\boldsymbol\beta_1$ the slope vector, large values of $F$ indicate that at least one slope is non-zero.
+
+::: {#exm-inf-anova}
+Test the significance of the regression fitted in @exm-mlr12.
+
+**Solution**
+
+$\hat{\boldsymbol\beta}'\mathbf X'\mathbf y=`r f3(sum(b*crossprod(X,y)))`$, $n\bar y^2=12(`r f3(mean(y),1)`)^2=`r f3(n*mean(y)^2)`$, so $SS_R=`r f3(sum(b*crossprod(X,y)))`-`r f3(n*mean(y)^2)`=`r f3(SSR)`$; $SS_T=`r sum(y^2)`-`r f3(n*mean(y)^2)`=`r f3(SST)`$; $SS_{Res}=`r f3(SSres)`$.
+
+: ANOVA for @exm-inf-anova {#tbl-inf-anovaex .bordered}
+
+| Source | SS | df | MS | $F$ |
+|:---|:---:|:---:|:---:|:---:|
+| Regression | `r f3(SSR)` | 2 | `r f3(MSR)` | `r f3(F0,2)` |
+| Residual | `r f3(SSres)` | 9 | `r f3(MSres)` | |
+| Total | `r f3(SST)` | 11 | | |
+
+$F=`r f3(F0,2)`>F_{0.05}(2,9)=`r f3(qf(.95,2,9),2)`$ (the $p$-value is `r formatC(pf(F0,2,9,lower.tail=FALSE),format="e",digits=2)`), so the regression is significant: at least one of $x_1$, $x_2$ is linearly related to $y$.
+:::
+
+## Tests on individual regression coefficients {#sec-inf-t}
+
+Consider the model $y=\beta_0+\beta_1x_1+\cdots+\beta_{p-1}x_{p-1}+\varepsilon$ and the hypotheses
+
+$$H_0:\beta_j=0\qquad\text{vs}\qquad H_1:\beta_j\neq0,\qquad j=1,2,\ldots,p-1.$$
+
+From @eq-inf-betadist and the independence of $\hat\beta_j$ and $\hat\sigma^2$,
+
+$$t=\frac{\hat\beta_j}{SE(\hat\beta_j)}\sim t_{n-p}\ \text{under }H_0,\qquad SE(\hat\beta_j)=\sqrt{\hat\sigma^2C_{jj}},$$ {#eq-inf-t}
+
+where $C_{jj}$ is the $j$th diagonal element of $(\mathbf X'\mathbf X)^{-1}$ corresponding to $\hat\beta_j$. More generally, $t_j=(\hat\beta_j-\beta_j)/\sqrt{\hat\sigma^2C_{jj}}\sim t_{n-p}$.
+
+::: {.callout-important title="Note"}
+The $t$ test of $\beta_j$ is a **partial** (marginal) test: it tests the contribution of $x_j$ *given that all the other regressors are already in the model*. A regressor may be non-significant in a multiple regression yet strongly related to $y$ on its own, because its information is already supplied by correlated regressors. The test of $H_0:\beta_j=0$ by $t^2$ is identical to the partial $F$ test of @sec-inf-glh with $q=1$.
+:::
+
+## Confidence intervals for regression coefficients {#sec-inf-ci}
+
+Since $\mathbf y\sim N(\mathbf X\boldsymbol\beta,\sigma^2\mathbf I)$, $\hat{\boldsymbol\beta}\sim N\left(\boldsymbol\beta,\sigma^2(\mathbf X'\mathbf X)^{-1}\right)$ and $\hat\beta_j\sim N(\beta_j,\sigma^2C_{jj})$,
+
+$$P\left[-t_{\alpha/2,n-p}\le\frac{\hat\beta_j-\beta_j}{\sqrt{\hat\sigma^2C_{jj}}}\le t_{\alpha/2,n-p}\right]=1-\alpha$$
+
+$$\Rightarrow\ P\left[\hat\beta_j-t_{\alpha/2,n-p}\sqrt{\hat\sigma^2C_{jj}}\le\beta_j\le\hat\beta_j+t_{\alpha/2,n-p}\sqrt{\hat\sigma^2C_{jj}}\right]=1-\alpha.$$
+
+The $100(1-\alpha)\%$ confidence interval for $\beta_j$ is
+
+$$\left(\hat\beta_j-t_{\alpha/2,n-p}\sqrt{\hat\sigma^2C_{jj}},\ \ \hat\beta_j+t_{\alpha/2,n-p}\sqrt{\hat\sigma^2C_{jj}}\right).$$ {#eq-inf-ci}
+
+### Confidence interval for the mean response and prediction interval
+
+At a point $\mathbf x_0=(1,x_{01},\ldots,x_{0,p-1})'$, $\hat y_0=\mathbf x_0'\hat{\boldsymbol\beta}$ has variance $\sigma^2\mathbf x_0'(\mathbf X'\mathbf X)^{-1}\mathbf x_0$. Hence
+
+$$E(y\mid\mathbf x_0):\ \hat y_0\pm t_{\alpha/2,n-p}\sqrt{\hat\sigma^2\mathbf x_0'(\mathbf X'\mathbf X)^{-1}\mathbf x_0},\qquad y_0:\ \hat y_0\pm t_{\alpha/2,n-p}\sqrt{\hat\sigma^2\left[1+\mathbf x_0'(\mathbf X'\mathbf X)^{-1}\mathbf x_0\right]}.$$ {#eq-inf-ciy}
+
+::: {#exm-inf-t}
+For @exm-mlr12, test each coefficient and find 95% confidence intervals.
+
+**Solution**
+
+$\hat\sigma^2=`r f3(MSres)`$, and the diagonal of $(\mathbf X'\mathbf X)^{-1}$ is $(`r f3(XtXi[1,1],4)`,\ `r f3(XtXi[2,2],4)`,\ `r f3(XtXi[3,3],4)`)$. With $t_{0.025,9}=`r f3(tc)`$:
+
+: Tests and 95% confidence intervals for @exm-inf-t {#tbl-inf-tex .bordered}
+
+| Coefficient | Estimate | $C_{jj}$ | SE | $t$ | 95% CI |
+|:---|:---:|:---:|:---:|:---:|:---:|
+| $\beta_0$ | `r f3(b[1],4)` | `r f3(XtXi[1,1],4)` | `r f3(se[1],4)` | `r f3(tt[1])` | (`r f3(b[1]-tc*se[1])`, `r f3(b[1]+tc*se[1])`) |
+| $\beta_1$ | `r f3(b[2],4)` | `r f3(XtXi[2,2],4)` | `r f3(se[2],4)` | `r f3(tt[2])` | (`r f3(b[2]-tc*se[2])`, `r f3(b[2]+tc*se[2])`) |
+| $\beta_2$ | `r f3(b[3],4)` | `r f3(XtXi[3,3],4)` | `r f3(se[3],4)` | `r f3(tt[3])` | (`r f3(b[3]-tc*se[3])`, `r f3(b[3]+tc*se[3])`) |
+
+All $|t|>`r f3(tc)`$: each regressor contributes significantly given the other. Neither interval for a slope contains zero.
+:::
+
+## Simultaneous confidence intervals and joint confidence region {#sec-inf-joint}
+
+The intervals of @eq-inf-ci each have coverage $1-\alpha$ individually, but the probability that *all* of them are simultaneously correct is smaller. Two remedies are used.
+
+[**Joint confidence region**]{.underline}
+
+Since $(\hat{\boldsymbol\beta}-\boldsymbol\beta)'\mathbf X'\mathbf X(\hat{\boldsymbol\beta}-\boldsymbol\beta)/\sigma^2\sim\chi^2_p$ independently of $(n-p)MS_{Res}/\sigma^2\sim\chi^2_{n-p}$,
+
+$$\frac{(\hat{\boldsymbol\beta}-\boldsymbol\beta)'\mathbf X'\mathbf X(\hat{\boldsymbol\beta}-\boldsymbol\beta)}{p\,MS_{Res}}\sim F_{p,\,n-p}$$
+
+$$\Rightarrow\ P\left[\frac{(\hat{\boldsymbol\beta}-\boldsymbol\beta)'\mathbf X'\mathbf X(\hat{\boldsymbol\beta}-\boldsymbol\beta)}{p\,MS_{Res}}\le F_\alpha(p,n-p)\right]=1-\alpha.$$
+
+Hence the $100(1-\alpha)\%$ **joint confidence region** for all the parameters in $\boldsymbol\beta$ is the ellipsoid
+
+$$\frac{(\hat{\boldsymbol\beta}-\boldsymbol\beta)'\mathbf X'\mathbf X(\hat{\boldsymbol\beta}-\boldsymbol\beta)}{p\,MS_{Res}}\le F_\alpha(p,\,n-p).$$ {#eq-inf-region}
+
+For a subset of $q$ parameters $\boldsymbol\beta_2$ the region is $(\hat{\boldsymbol\beta}_2-\boldsymbol\beta_2)'\mathbf C_{22}^{-1}(\hat{\boldsymbol\beta}_2-\boldsymbol\beta_2)/(q\,MS_{Res})\le F_\alpha(q,n-p)$, where $\mathbf C_{22}$ is the corresponding block of $(\mathbf X'\mathbf X)^{-1}$. For two slopes this is an ellipse; its tilt reflects the correlation between the estimates.
+
+[**Bonferroni and Scheffé intervals**]{.underline}
+
+For $g$ intervals with joint coverage at least $1-\alpha$, the **Bonferroni** intervals replace $t_{\alpha/2,n-p}$ in @eq-inf-ci by $t_{\alpha/(2g),n-p}$. The **Scheffé** intervals, valid for all linear combinations, use $\sqrt{p\,F_\alpha(p,n-p)}$; they are the projections of the ellipsoid @eq-inf-region on the coordinate axes.
+
+```{r}
+#| echo: false
+#| label: fig-inf-ellipse
+#| fig-cap: "95% joint confidence region for (β1, β2) in the illustrative example, with the individual 95% intervals (dashed rectangle)"
+idx <- 2:3; C22 <- XtXi[idx, idx]; q <- 2
+th <- seq(0, 2 * pi, length.out = 300)
+Lc <- t(chol(solve(C22) / (q * MSres * qf(.95, q, n - p))))
+pts <- t(solve(t(Lc)) %*% rbind(cos(th), sin(th)))
+pts <- sweep(pts, 2, b[idx], "+")
+plot(pts, type = "l", lwd = 2, col = "darkgreen", xlab = expression(beta[1]), ylab = expression(beta[2]))
+points(b[2], b[3], pch = 19)
+rect(b[2] - tc * se[2], b[3] - tc * se[3], b[2] + tc * se[2], b[3] + tc * se[3], lty = 2, border = "firebrick")
+abline(h = 0, v = 0, col = "grey60")
+```
+
+@fig-inf-ellipse shows that the joint region is a narrow, tilted ellipse: because $x_1$ and $x_2$ are highly correlated, $\hat\beta_1$ and $\hat\beta_2$ are strongly negatively correlated, and combinations of $(\beta_1,\beta_2)$ inside the rectangle of individual intervals may lie outside the joint region.
+
+## Coefficient of determination ($R^2$) {#sec-inf-r2}
+
+$R$ is the **multiple correlation coefficient** between $y$ and $x_1,x_2,\ldots,x_k$ (equivalently between $y$ and $\hat y$), and $R^2$ is the **coefficient of determination**. It is a measure of goodness of fit: it describes how well the sample regression fits the observed data.
+
+$$R^2=1-\frac{\mathbf e'\mathbf e}{\sum_{i=1}^n(y_i-\bar y)^2}=1-\frac{SS_{Res}}{SS_T}=\frac{SS_R}{SS_T},\qquad 0\le R^2\le1.$$ {#eq-inf-r2}
+
+$R^2=0$ indicates a poor fit (the regressors explain nothing), and $R^2=1$ a perfect fit.
+
+### Adjusted $R^2$
+
+If more explanatory variables are added to the model, $R^2$ increases (it cannot decrease) even if the added variables are irrelevant, because $SS_{Res}$ can only fall. The **adjusted** $R^2$ ($\bar R^2$ or $R^2_{adj}$) divides each sum of squares by its degrees of freedom:
+
+$$\bar R^2=1-\frac{SS_{Res}/(n-p)}{SS_T/(n-1)}=1-\left(\frac{n-1}{n-p}\right)(1-R^2).$$ {#eq-inf-r2adj}
+
+$\bar R^2$ increases when a variable is added only if its $|t|>1$, so it penalizes unnecessary regressors. Adjusted $R^2$ **can be negative**: for example, with $p=3$, $n=10$ and $R^2=0.16$,
+
+$$\bar R^2=1-\frac{9}{7}(0.84)=1-1.08=-0.08,$$
+
+which has no interpretation as a proportion of variation explained.
+
+### Limitations of $R^2$
+
+-   If the intercept is absent from the model, $R^2$ cannot be defined in the usual way: @eq-inf-partition no longer holds with the corrected total, and software then reports an uncorrected $R^2=\hat{\boldsymbol\beta}'\mathbf X'\mathbf y/\mathbf y'\mathbf y$ that is not comparable with the usual one.
+-   $R^2$ is sensitive to extreme values; it lacks robustness. A single remote point can make $R^2$ very large or very small (@sec-influence).
+-   $R^2$ always increases with the number of variables, so it cannot be used to choose between models of different size.
+-   $R^2$ depends on the range of the regressors: the same relation looks stronger when $x$ is spread more widely.
+-   A high $R^2$ does not mean that the model is correct (a straight line fitted to a curve can have $R^2>0.9$) nor that it will predict well.
+
+### Relationship between $F$ and $R^2$
+
+$$F=\frac{MS_R}{MS_{Res}}=\frac{(n-p)\,SS_R}{(p-1)\,SS_{Res}}=\frac{n-p}{p-1}\cdot\frac{SS_R}{SS_T-SS_R}=\frac{n-p}{p-1}\cdot\frac{SS_R/SS_T}{1-SS_R/SS_T}=\frac{n-p}{p-1}\cdot\frac{R^2}{1-R^2}.$$ {#eq-inf-FR2}
+
+So $F$ is an increasing function of $R^2$: when $R^2=0$, $F=0$; as $R^2\to1$, $F\to\infty$. The $F$ test of @tbl-inf-anova is therefore also a test of $H_0:\rho_{y\cdot x_1\ldots x_k}=0$ (@eq-cor-multtest).
+
+::: {#exm-inf-r2}
+For @exm-mlr12, $R^2=`r f3(SSR)`/`r f3(SST)`=`r f3(R2,4)`$, so the two regressors explain `r f3(100*R2,1)`% of the variation in $y$. By @eq-inf-r2adj, $\bar R^2=1-\frac{11}{9}(1-`r f3(R2,4)`)=`r f3(R2a,4)`$. Check with @eq-inf-FR2: $F=\frac{9}{2}\cdot\frac{`r f3(R2,4)`}{`r f3(1-R2,4)`}=`r f3(F0,2)`$, as in @tbl-inf-anovaex.
+:::
+
+## Testing general linear hypotheses (sub-hypotheses) {#sec-inf-glh}
+
+Many questions concern a subset of the coefficients or relations among them. For example: do phosphorus and potassium jointly contribute to yield after nitrogen is in the model ($\beta_P=\beta_K=0$)? Are the effects of P and K equal ($\beta_P=\beta_K$)? Such **sub-hypotheses** are written as
+
+$$H_0:\mathbf C\boldsymbol\beta=\mathbf d,$$
+
+where $\mathbf C$ is a $q\times p$ matrix of rank $q$ and $\mathbf d$ a $q\times1$ vector of constants.
+
+[**The Wald form**]{.underline}
+
+Under $H_0$, $\mathbf C\hat{\boldsymbol\beta}-\mathbf d\sim N\left(\mathbf 0,\sigma^2\mathbf C(\mathbf X'\mathbf X)^{-1}\mathbf C'\right)$, and
+
+$$F=\frac{(\mathbf C\hat{\boldsymbol\beta}-\mathbf d)'\left[\mathbf C(\mathbf X'\mathbf X)^{-1}\mathbf C'\right]^{-1}(\mathbf C\hat{\boldsymbol\beta}-\mathbf d)/q}{MS_{Res}}\sim F_{q,\,n-p}.$$ {#eq-inf-glh}
+
+[**The extra sum of squares principle**]{.underline}
+
+Equivalently, fit the **full model** (FM) and the **reduced model** (RM) obtained by imposing $H_0$. The increase in residual sum of squares when the constraints are imposed is the **extra sum of squares**:
+
+$$F=\frac{\left[SS_{Res}(RM)-SS_{Res}(FM)\right]/q}{SS_{Res}(FM)/(n-p)}\sim F_{q,\,n-p}.$$ {#eq-inf-extrass}
+
+When $H_0$ sets a subset $\boldsymbol\beta_2$ of $q$ coefficients to zero, partition $\mathbf X\boldsymbol\beta=\mathbf X_1\boldsymbol\beta_1+\mathbf X_2\boldsymbol\beta_2$. The extra sum of squares
+
+$$SS_R(\boldsymbol\beta_2\mid\boldsymbol\beta_1)=SS_R(\boldsymbol\beta_1,\boldsymbol\beta_2)-SS_R(\boldsymbol\beta_1)$$
+
+measures the contribution of $\mathbf X_2$ given that $\mathbf X_1$ is already in the model, and the test is called the **partial $F$ test**. Adding regressors one at a time gives the **sequential** (Type I) sums of squares printed by `anova()` in R; they add up to $SS_R$ but depend on the order of entry. The extra sum of squares for each regressor entered last is the **partial** (Type II/III for main effects) sum of squares, and its $F$ equals $t^2$ of @eq-inf-t.
+
+## Partial regression coefficients
+
+In $y=\beta_0+\beta_1x_1+\cdots+\beta_kx_k+\varepsilon$, $\beta_j$ is called a **partial regression coefficient**: it measures the change in the mean of $y$ for a unit change in $x_j$ when all other regressors are held constant. The **Frisch–Waugh** result makes this precise: $\hat\beta_j$ equals the slope of the simple regression (through the origin) of the residuals of $y$ on the other regressors against the residuals of $x_j$ on the other regressors. A plot of these two sets of residuals, the **added variable plot** or **partial regression plot**, shows the partial relation of $y$ with $x_j$ and reveals points that are influential for $\hat\beta_j$.
+
+## Restricted least squares {#sec-inf-restricted}
+
+Sometimes prior knowledge requires the coefficients to satisfy exact linear restrictions $\mathbf C\boldsymbol\beta=\mathbf d$ (for example constant returns to scale in a Cobb–Douglas production function, $\beta_1+\beta_2=1$). The **restricted least squares** estimator minimizes $(\mathbf y-\mathbf X\boldsymbol\beta)'(\mathbf y-\mathbf X\boldsymbol\beta)$ subject to $\mathbf C\boldsymbol\beta=\mathbf d$. Using a vector $\boldsymbol\lambda$ of Lagrange multipliers,
+
+$$\phi=(\mathbf y-\mathbf X\boldsymbol\beta)'(\mathbf y-\mathbf X\boldsymbol\beta)-2\boldsymbol\lambda'(\mathbf C\boldsymbol\beta-\mathbf d).$$
+
+Setting $\partial\phi/\partial\boldsymbol\beta=-2\mathbf X'\mathbf y+2\mathbf X'\mathbf X\boldsymbol\beta-2\mathbf C'\boldsymbol\lambda=\mathbf 0$ gives $\boldsymbol\beta=\hat{\boldsymbol\beta}+(\mathbf X'\mathbf X)^{-1}\mathbf C'\boldsymbol\lambda$. Substituting into the restriction $\mathbf C\boldsymbol\beta=\mathbf d$ and solving for $\boldsymbol\lambda$:
+
+$$\hat{\boldsymbol\beta}_R=\hat{\boldsymbol\beta}-(\mathbf X'\mathbf X)^{-1}\mathbf C'\left[\mathbf C(\mathbf X'\mathbf X)^{-1}\mathbf C'\right]^{-1}(\mathbf C\hat{\boldsymbol\beta}-\mathbf d).$$ {#eq-inf-rls}
+
+[**Properties**]{.underline}
+
+1.  $\hat{\boldsymbol\beta}_R$ satisfies the restrictions exactly: $\mathbf C\hat{\boldsymbol\beta}_R=\mathbf d$.
+2.  If the restrictions are true, $\hat{\boldsymbol\beta}_R$ is unbiased and $V(\hat{\boldsymbol\beta}_R)=\sigma^2\left[(\mathbf X'\mathbf X)^{-1}-(\mathbf X'\mathbf X)^{-1}\mathbf C'\left(\mathbf C(\mathbf X'\mathbf X)^{-1}\mathbf C'\right)^{-1}\mathbf C(\mathbf X'\mathbf X)^{-1}\right]$, which is smaller than $V(\hat{\boldsymbol\beta})$: correct prior information improves precision.
+3.  If the restrictions are false, $\hat{\boldsymbol\beta}_R$ is biased.
+4.  $SS_{Res}(\hat{\boldsymbol\beta}_R)-SS_{Res}(\hat{\boldsymbol\beta})=(\mathbf C\hat{\boldsymbol\beta}-\mathbf d)'\left[\mathbf C(\mathbf X'\mathbf X)^{-1}\mathbf C'\right]^{-1}(\mathbf C\hat{\boldsymbol\beta}-\mathbf d)$, which is exactly the numerator of @eq-inf-glh. Thus the Wald test and the extra sum of squares test are identical, and the restrictions can be tested before they are imposed.
+
+```{r}
+#| include: false
+pd <- read.csv("csv/paddy.csv")
+ff <- lm(yield ~ N + P + K, data = pd)
+rm1 <- lm(yield ~ N, data = pd)
+Fs <- anova(rm1, ff)
+Xp <- model.matrix(ff); bp <- coef(ff); Ai <- solve(crossprod(Xp))
+MSp <- sum(resid(ff)^2) / (30 - 4)
+Cm <- matrix(c(0, 0, 1, -1), 1); dd <- 0
+num <- drop(t(Cm %*% bp - dd) %*% solve(Cm %*% Ai %*% t(Cm)) %*% (Cm %*% bp - dd))
+Fw <- num / MSp
+bR <- drop(bp - Ai %*% t(Cm) %*% solve(Cm %*% Ai %*% t(Cm)) %*% (Cm %*% bp - dd))
+rr <- lm(yield ~ N + I(P + K), data = pd)
+```
+
+::: {#exm-inf-glh}
+For 30 paddy farms (`csv/paddy.csv`) the model $\text{yield}=\beta_0+\beta_1N+\beta_2P+\beta_3K+\varepsilon$ was fitted (yield in q/ha; N, P, K in kg/ha). (a) Test $H_0:\beta_2=\beta_3=0$ (P and K contribute nothing once N is in the model). (b) Test $H_0:\beta_2=\beta_3$ (equal effects of P and K) and obtain the restricted estimates.
+
+**Solution**
+
+The full model gives $SS_{Res}(FM)=`r f3(Fs$RSS[2])`$ with 26 df and $MS_{Res}=`r f3(MSp)`$.
+
+(a) The reduced model $\text{yield}=\beta_0+\beta_1N+\varepsilon$ gives $SS_{Res}(RM)=`r f3(Fs$RSS[1])`$. By @eq-inf-extrass,
+
+$$F=\frac{(`r f3(Fs$RSS[1])`-`r f3(Fs$RSS[2])`)/2}{`r f3(MSp)`}=`r f3(Fs$F[2])`,$$
+
+which exceeds $F_{0.05}(2,26)=`r f3(qf(.95,2,26))`$ ($p=`r f3(Fs[2,"Pr(>F)"],4)`$). P and K together make a significant contribution.
+
+(b) Here $\mathbf C=(0,0,1,-1)$, $d=0$, $q=1$. $\mathbf C\hat{\boldsymbol\beta}=\hat\beta_2-\hat\beta_3=`r f3(bp[3]-bp[4],4)`$. By @eq-inf-glh, $F=`r f3(Fw,3)`<F_{0.05}(1,26)=`r f3(qf(.95,1,26))`$, so equality of the P and K effects is not rejected. The restricted estimates from @eq-inf-rls are
+
+$$\hat{\boldsymbol\beta}_R=(`r f3(bR[1],3)`,\ `r f3(bR[2],4)`,\ `r f3(bR[3],4)`,\ `r f3(bR[4],4)`)',$$
+
+with $\hat\beta_{2R}=\hat\beta_{3R}$. The same estimates are obtained by regressing yield on N and the combined variable $(P+K)$.
+:::
+
+## R practical
+
+```{r}
+#| echo: true
+d12 <- read.csv("csv/notes12.csv")
+fit <- lm(y ~ x1 + x2, data = d12)
+summary(fit)                   # t tests, R^2, adjusted R^2, overall F
+anova(fit)                     # sequential (Type I) SS
+confint(fit)                   # individual 95% CIs
+confint(fit, level = 1 - 0.05 / 2)   # Bonferroni for the two slopes (approx.)
+predict(fit, data.frame(x1 = 5, x2 = 8), interval = "confidence")
+predict(fit, data.frame(x1 = 5, x2 = 8), interval = "prediction")
+```
+
+```{r}
+#| echo: true
+pd <- read.csv("csv/paddy.csv")
+full <- lm(yield ~ N + P + K, data = pd)
+red  <- lm(yield ~ N, data = pd)
+anova(red, full)                              # extra SS test of beta_P = beta_K = 0
+
+# General linear hypothesis C beta = d by hand
+C <- matrix(c(0, 0, 1, -1), nrow = 1); d <- 0
+b <- coef(full); V <- vcov(full)              # V = MSres (X'X)^-1
+Fw <- t(C %*% b - d) %*% solve(C %*% V %*% t(C)) %*% (C %*% b - d) / nrow(C)
+Fw; pf(Fw, 1, df.residual(full), lower.tail = FALSE)
+
+car::linearHypothesis(full, "P = K")          # the same test with the car package
+
+# Restricted least squares
+XtXi <- solve(crossprod(model.matrix(full)))
+bR <- b - XtXi %*% t(C) %*% solve(C %*% XtXi %*% t(C)) %*% (C %*% b - d)
+round(drop(bR), 4)
+coef(lm(yield ~ N + I(P + K), data = pd))     # same restricted fit
+
+car::avPlots(full)                            # added variable (partial regression) plots
+```
+
+::: {.callout-caution title="Historical Insights"}
+**Fisher's analysis of variance for regression**
+
+R. A. Fisher introduced the analysis of variance at Rothamsted in the early 1920s, first for field experiments and then, in *Statistical Methods for Research Workers* (1925), for regression. He showed that the significance of a regression could be judged by comparing the variance it explains with the residual variance, and derived the distribution of their ratio. In Fisher's honour, George Snedecor at Iowa State College tabulated this distribution in 1934 and named it $F$. The extra sum of squares principle, which underlies every partial $F$ test in this chapter, is a direct descendant of Fisher's idea.
+:::
+
+::: {.callout-tip title="Quotes to Inspire"}
+**"The analysis of variance is not a mathematical theorem, but rather a convenient method of arranging the arithmetic."**\
+**- R. A. Fisher**
+:::
+
+## Chapter Summary
+
+### Fill in the blanks {.unnumbered}
+
+Answers are given at the end of the chapter.
+
+1. The overall $F$ test of regression tests $H_0:$ __________.
+
+2. In the regression ANOVA, the regression and residual degrees of freedom are __________ and __________.
+
+3. $\hat{\boldsymbol\beta}$ and $\hat\sigma^2$ are independent because $(\mathbf X'\mathbf X)^{-1}\mathbf X'(\mathbf I-\mathbf H)=$ __________.
+
+4. $SE(\hat\beta_j)=$ __________.
+
+5. The joint confidence region for $\boldsymbol\beta$ has the shape of an __________.
+
+6. $R^2=1-$ __________.
+
+7. Adjusted $R^2$ can be __________.
+
+8. In terms of $R^2$, $F=$ __________.
+
+9. The increase in $SS_{Res}$ when restrictions are imposed is called the __________ sum of squares.
+
+10. If the restrictions are true, restricted least squares estimates have __________ variance than unrestricted ones.
+
+### Short-answer questions {.unnumbered}
+
+1. Show that $\hat{\boldsymbol\beta}$ and $\hat\sigma^2$ are independently distributed under normality.
+
+2. Construct the ANOVA table for testing the significance of regression.
+
+3. What is the difference between the overall $F$ test and the $t$ tests of individual coefficients?
+
+4. Derive the confidence interval for $\beta_j$.
+
+5. Why are simultaneous confidence intervals needed? Describe two methods.
+
+6. Define $R^2$ and adjusted $R^2$. Why is the adjusted form preferred for comparing models?
+
+7. State the limitations of $R^2$.
+
+8. Derive the relation between $F$ and $R^2$.
+
+9. Explain the extra sum of squares principle and the partial $F$ test.
+
+10. Derive the restricted least squares estimator.
+
+11. What is a partial regression coefficient? Explain the added variable plot.
+
+12. Distinguish between sequential and partial sums of squares.
+
+### Numerical and conceptual questions {.unnumbered}
+
+Answers are given at the end of the chapter.
+
+1. A regression with $n=25$ and three regressors gave $SS_R=360$ and $SS_{Res}=210$. Construct the ANOVA table and test the regression.
+
+2. For Question 1, find $R^2$ and $\bar R^2$.
+
+3. $\hat\beta_2=1.8$, $\hat\sigma^2=4$, $C_{22}=0.09$, $n=20$, $p=4$. Test $H_0:\beta_2=0$ and find the 95% CI.
+
+4. A model has $R^2=0.64$ with $n=30$, $p=5$. Find $F$.
+
+5. Find $\bar R^2$ when $n=12$, $p=6$, $R^2=0.40$.
+
+6. The full model with 5 parameters has $SS_{Res}=120$ ($n=35$); dropping two regressors gives $SS_{Res}=150$. Test whether the two regressors are needed.
+
+7. For a Cobb–Douglas function $\ln y=\beta_0+\beta_1\ln L+\beta_2\ln K$, write $\mathbf C$ and $\mathbf d$ for constant returns to scale.
+
+8. Show that $t^2=F$ for testing a single coefficient by the extra sum of squares.
+
+9. How many Bonferroni intervals at overall 95% confidence would use $t_{0.005}$?
+
+10. Using @exm-inf-t, are the individual 95% intervals for $\beta_1$ and $\beta_2$ jointly valid at 95%? Explain with @fig-inf-ellipse.
+
+### Important formulae {.unnumbered}
+
+Distribution of the estimator:
+
+$$
+\hat{\boldsymbol\beta}\sim N_p\left(\boldsymbol\beta,\sigma^2(\mathbf X'\mathbf X)^{-1}\right)
+$$
+
+Partition of sums of squares:
+
+$$
+SS_T=\mathbf y'\mathbf y-n\bar y^2,\quad SS_R=\hat{\boldsymbol\beta}'\mathbf X'\mathbf y-n\bar y^2,\quad SS_{Res}=\mathbf y'\mathbf y-\hat{\boldsymbol\beta}'\mathbf X'\mathbf y
+$$
+
+Overall $F$ test:
+
+$$
+F=\frac{SS_R/(p-1)}{SS_{Res}/(n-p)}\sim F_{p-1,n-p}
+$$
+
+Test and interval for one coefficient:
+
+$$
+t=\frac{\hat\beta_j}{\sqrt{\hat\sigma^2C_{jj}}}\sim t_{n-p},\qquad \hat\beta_j\pm t_{\alpha/2,n-p}\sqrt{\hat\sigma^2C_{jj}}
+$$
+
+Joint confidence region:
+
+$$
+\frac{(\hat{\boldsymbol\beta}-\boldsymbol\beta)'\mathbf X'\mathbf X(\hat{\boldsymbol\beta}-\boldsymbol\beta)}{p\,MS_{Res}}\le F_\alpha(p,n-p)
+$$
+
+$R^2$, adjusted $R^2$ and $F$:
+
+$$
+R^2=\frac{SS_R}{SS_T},\qquad\bar R^2=1-\frac{n-1}{n-p}(1-R^2),\qquad F=\frac{n-p}{p-1}\cdot\frac{R^2}{1-R^2}
+$$
+
+General linear hypothesis:
+
+$$
+F=\frac{(\mathbf C\hat{\boldsymbol\beta}-\mathbf d)'[\mathbf C(\mathbf X'\mathbf X)^{-1}\mathbf C']^{-1}(\mathbf C\hat{\boldsymbol\beta}-\mathbf d)/q}{MS_{Res}}\sim F_{q,n-p}
+$$
+
+Restricted least squares:
+
+$$
+\hat{\boldsymbol\beta}_R=\hat{\boldsymbol\beta}-(\mathbf X'\mathbf X)^{-1}\mathbf C'[\mathbf C(\mathbf X'\mathbf X)^{-1}\mathbf C']^{-1}(\mathbf C\hat{\boldsymbol\beta}-\mathbf d)
+$$
+
+### Quick revision {.unnumbered}
+
+-   Overall $F$ → is any slope non-zero? df $(p-1,\,n-p)$.
+-   $t$ test → contribution of $x_j$ given all others; $t^2=$ partial $F$.
+-   CI for $\beta_j$ → $\hat\beta_j\pm t\sqrt{\hat\sigma^2C_{jj}}$; joint region → ellipsoid with $F_\alpha(p,n-p)$.
+-   $R^2$ never decreases with more regressors; $\bar R^2$ penalizes them and can be negative.
+-   $F=\frac{n-p}{p-1}\frac{R^2}{1-R^2}$.
+-   Sub-hypothesis $\mathbf C\boldsymbol\beta=\mathbf d$ → Wald $F$ = extra SS $F$.
+-   Restricted LS → exact restrictions via Lagrange multipliers; more precise if restrictions are true.
+
+### Answers to fill in the blanks {.unnumbered}
+
+::: {.answer-key}
+`1.` $\beta_1=\cdots=\beta_{p-1}=0$ `2.` $p-1$; $n-p$ `3.` $\mathbf 0$ `4.` $\sqrt{\hat\sigma^2C_{jj}}$ `5.` Ellipsoid `6.` $SS_{Res}/SS_T$ `7.` Negative `8.` $\frac{n-p}{p-1}\cdot\frac{R^2}{1-R^2}$ `9.` Extra `10.` Smaller
+:::
+
+### Solutions to numerical and conceptual questions {.unnumbered}
+
+1.  $p=4$. $MS_R=360/3=120$, $MS_{Res}=210/21=10$, $F=12.0>F_{0.05}(3,21)=3.07$; the regression is significant (@eq-inf-F).
+
+2.  $R^2=360/570=0.632$; $\bar R^2=1-\frac{24}{21}(0.368)=0.579$.
+
+3.  $SE=\sqrt{4\times0.09}=0.6$, $t=3.0>t_{0.025,16}=2.120$; reject $H_0$. CI: $1.8\pm2.120(0.6)=(0.528,\ 3.072)$ (@eq-inf-ci).
+
+4.  By @eq-inf-FR2, $F=\frac{25}{4}\cdot\frac{0.64}{0.36}=11.11$.
+
+5.  $\bar R^2=1-\frac{11}{6}(0.60)=-0.10$.
+
+6.  By @eq-inf-extrass, $F=\dfrac{(150-120)/2}{120/30}=3.75>F_{0.05}(2,30)=3.32$; the two regressors are needed.
+
+7.  $\mathbf C=(0,1,1)$, $d=1$.
+
+8.  With $q=1$ and $\mathbf C=\mathbf e_j'$, @eq-inf-glh becomes $F=\hat\beta_j^2/(C_{jj}MS_{Res})=t^2$.
+
+9.  $\alpha/(2g)=0.005$ with $\alpha=0.05$ gives $g=5$ intervals.
+
+10. No. Each interval has 95% coverage separately; jointly the coverage is lower. The ellipse is narrow and tilted, so points inside the rectangle of individual intervals can lie outside the 95% joint region.

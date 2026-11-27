@@ -1,0 +1,361 @@
+# Nonlinear Regression {#sec-nonlinear}
+
+```{r}
+#| include: false
+library(knitr)
+f3 <- function(x, d = 3) formatC(x, format = "f", digits = d)
+lf <- read.csv("csv/leaf.csv")
+X <- log(lf$length); Y <- log(lf$area); n <- nrow(lf)
+Sx <- sum(X); Sy <- sum(Y); Sxx <- sum(X^2); Sxy <- sum(X * Y)
+bp <- (n * Sxy - Sx * Sy) / (n * Sxx - Sx^2); lna <- mean(Y) - bp * mean(X)
+gr <- read.csv("csv/growth.csv")
+fl <- nls(drymatter ~ SSlogis(das, Asym, xmid, scal), data = gr)
+fg <- nls(drymatter ~ SSgompertz(das, Asym, b2, b3), data = gr)
+cl <- summary(fl)$coef; cg <- summary(fg)$coef
+# Gauss-Newton by hand from rough starting values
+th <- c(A = 260, m = 55, s = 10); itab <- c()
+for (it in 1:8) {
+  A <- th[1]; m <- th[2]; s <- th[3]; x <- gr$das
+  E <- exp(-(x - m) / s); f <- A / (1 + E)
+  J <- cbind(1 / (1 + E), -A * E / (s * (1 + E)^2), -A * E * (x - m) / (s^2 * (1 + E)^2))
+  r <- gr$drymatter - f
+  itab <- rbind(itab, c(it - 1, th, sum(r^2)))
+  th <- th + drop(solve(crossprod(J), crossprod(J, r)))
+}
+```
+
+Many relationships in agriculture are inherently nonlinear: crop growth follows an S-shaped curve that approaches a ceiling, yield approaches a plateau as fertilizer increases (the law of diminishing returns), pest populations grow exponentially, leaf area is a power function of leaf length, and soil nutrients are released by first-order kinetics. Some of these can be made linear by a transformation; others cannot. This chapter covers both cases, and the method of nonlinear least squares [@Bates1988; @Draper1998; @Montgomery2021].
+
+## Intrinsically linear models
+
+A model is **intrinsically linear** if a transformation of $y$ and/or $x$ makes it linear in the parameters.
+
+: Common intrinsically linear models {#tbl-nl-linearizable .bordered}
+
+| Model | Form | Linearized form | Regress |
+|:---|:---|:---|:---|
+| Exponential | $y=ae^{bx}$ | $\ln y=\ln a+bx$ | $\ln y$ on $x$ |
+| Exponential (base $b$) | $y=ab^x$ | $\ln y=\ln a+x\ln b$ | $\ln y$ on $x$ |
+| Power | $y=ax^b$ | $\ln y=\ln a+b\ln x$ | $\ln y$ on $\ln x$ |
+| Logarithmic | $y=a+b\ln x$ | (already linear) | $y$ on $\ln x$ |
+| Reciprocal | $y=1/(a+bx)$ | $1/y=a+bx$ | $1/y$ on $x$ |
+| Hyperbolic | $y=x/(a+bx)$ | $1/y=b+a(1/x)$ | $1/y$ on $1/x$ |
+| Cobb–Douglas | $y=AL^{\beta_1}K^{\beta_2}$ | $\ln y=\ln A+\beta_1\ln L+\beta_2\ln K$ | $\ln y$ on $\ln L$, $\ln K$ |
+
+### Fitting the exponential curve
+
+For $y=ab^x$, taking logarithms gives $Y=A+Bx$ with $Y=\ln y$, $A=\ln a$, $B=\ln b$. The normal equations are
+
+$$\sum Y=nA+B\sum x,\qquad \sum xY=A\sum x+B\sum x^2,$$ {#eq-nl-expnormal}
+
+and $a=e^A$, $b=e^B$. The growth rate per unit of $x$ is $(b-1)\times100\%$; this is how **compound growth rates** of area, production and productivity are computed from time series ($x$ = year).
+
+### Fitting the power curve
+
+For $y=ax^b$, $\ln y=\ln a+b\ln x$. With $X=\ln x$ and $Y=\ln y$,
+
+$$\sum Y=n\ln a+b\sum X,\qquad \sum XY=\ln a\sum X+b\sum X^2.$$ {#eq-nl-pownormal}
+
+The exponent $b$ is the **elasticity**: a 1% increase in $x$ gives a $b\%$ increase in $y$.
+
+::: {#exm-nl-power}
+The length (cm) and area (cm²) of 15 banana sucker leaves are in `csv/leaf.csv`. Fit the power curve $\text{area}=a\cdot\text{length}^b$.
+
+**Solution**
+
+With $X=\ln(\text{length})$ and $Y=\ln(\text{area})$: $n=15$, $\sum X=`r f3(Sx,4)`$, $\sum Y=`r f3(Sy,4)`$, $\sum X^2=`r f3(Sxx,4)`$, $\sum XY=`r f3(Sxy,4)`$. Solving @eq-nl-pownormal,
+
+$$b=\frac{n\sum XY-\sum X\sum Y}{n\sum X^2-(\sum X)^2}=`r f3(bp,4)`,\qquad \ln a=\bar Y-b\bar X=`r f3(lna,4)`,\qquad a=e^{`r f3(lna,4)`}=`r f3(exp(lna),4)`.$$
+
+The fitted curve is $\widehat{\text{area}}=`r f3(exp(lna),3)`\times\text{length}^{`r f3(bp,3)`}$. An exponent close to 2 is expected for leaves of similar shape, since area scales with the square of a linear dimension.
+:::
+
+::: {.callout-important title="Note"}
+Fitting on the log scale assumes **multiplicative** errors, $y=ax^b\varepsilon$, so that $\ln\varepsilon$ is additive with constant variance. If instead the error is additive, $y=ax^b+\varepsilon$, the model is intrinsically nonlinear and should be fitted by nonlinear least squares; the log-scale fit can provide good starting values. Also, $e^{\hat A}$ estimates the median, not the mean, of $y$ at $x=0$ (or $x=1$).
+:::
+
+## Intrinsically nonlinear models
+
+The general nonlinear regression model is
+
+$$y_i=f(\mathbf x_i,\boldsymbol\theta)+\varepsilon_i,\qquad i=1,2,\ldots,n,$$ {#eq-nl-model}
+
+where $f$ is a known function, nonlinear in the $p$ parameters $\boldsymbol\theta=(\theta_1,\ldots,\theta_p)'$, and $\varepsilon_i\sim\text{iid }N(0,\sigma^2)$.
+
+## Nonlinear least squares {#sec-nl-nls}
+
+The least squares estimate minimizes
+
+$$S(\boldsymbol\theta)=\sum_{i=1}^n\left[y_i-f(\mathbf x_i,\boldsymbol\theta)\right]^2.$$ {#eq-nl-S}
+
+Under normal errors this is also the maximum likelihood estimate. Differentiating and equating to zero gives the **normal equations**
+
+$$\sum_{i=1}^n\left[y_i-f(\mathbf x_i,\hat{\boldsymbol\theta})\right]\left[\frac{\partial f(\mathbf x_i,\boldsymbol\theta)}{\partial\theta_j}\right]_{\boldsymbol\theta=\hat{\boldsymbol\theta}}=0,\qquad j=1,\ldots,p.$$ {#eq-nl-normal}
+
+Unlike the linear case, the derivatives depend on $\boldsymbol\theta$, so these equations are nonlinear and must be solved iteratively.
+
+### The Gauss–Newton (linearization) method
+
+Let $\boldsymbol\theta_0$ be a starting value. Expand $f$ in a first-order Taylor series about $\boldsymbol\theta_0$:
+
+$$f(\mathbf x_i,\boldsymbol\theta)\approx f(\mathbf x_i,\boldsymbol\theta_0)+\sum_{j=1}^p\left[\frac{\partial f(\mathbf x_i,\boldsymbol\theta)}{\partial\theta_j}\right]_{\boldsymbol\theta_0}(\theta_j-\theta_{j0}).$$
+
+Writing $\mathbf r_0=\mathbf y-\mathbf f(\boldsymbol\theta_0)$ (current residuals), $\mathbf F_0$ for the $n\times p$ matrix of derivatives $F_{ij}=\partial f(\mathbf x_i,\boldsymbol\theta)/\partial\theta_j$ at $\boldsymbol\theta_0$, and $\boldsymbol\delta=\boldsymbol\theta-\boldsymbol\theta_0$, the model becomes approximately linear:
+
+$$\mathbf r_0\approx\mathbf F_0\boldsymbol\delta+\boldsymbol\varepsilon.$$
+
+Ordinary least squares gives the correction
+
+$$\hat{\boldsymbol\delta}_0=(\mathbf F_0'\mathbf F_0)^{-1}\mathbf F_0'\mathbf r_0,\qquad \boldsymbol\theta_1=\boldsymbol\theta_0+\hat{\boldsymbol\delta}_0.$$ {#eq-nl-gn}
+
+The process is repeated, linearizing about $\boldsymbol\theta_1$, until the relative change in the parameters or in $S(\boldsymbol\theta)$ is negligible (for example less than $10^{-6}$).
+
+[**Other algorithms**]{.underline}
+
+-   **Steepest descent** moves in the direction of $-\nabla S$; it is reliable far from the minimum but slow near it.
+-   **Newton–Raphson** uses the full Hessian of $S$; it converges fast near the minimum but can diverge.
+-   **Marquardt's (Levenberg–Marquardt) compromise** uses $(\mathbf F'\mathbf F+\lambda\mathbf I)^{-1}\mathbf F'\mathbf r$, behaving like steepest descent when $\lambda$ is large and like Gauss–Newton when $\lambda$ is small. It is the most widely used method.
+
+[**Starting values**]{.underline}
+
+Convergence depends heavily on good starting values. They can be obtained from the physical meaning of the parameters (an asymptote from the largest observed values, a midpoint from the graph), from a linearizing transformation, or from a grid search. R's **self-starting** models (`SSlogis`, `SSgompertz`, `SSasymp`, `SSmicmen`) compute them automatically.
+
+### Inference in nonlinear regression
+
+At convergence, with $\hat{\mathbf F}$ evaluated at $\hat{\boldsymbol\theta}$,
+
+$$s^2=\frac{S(\hat{\boldsymbol\theta})}{n-p},\qquad \widehat V(\hat{\boldsymbol\theta})\approx s^2(\hat{\mathbf F}'\hat{\mathbf F})^{-1}.$$ {#eq-nl-var}
+
+Approximate $t$ tests and confidence intervals follow, $\hat\theta_j\pm t_{\alpha/2,n-p}\,SE(\hat\theta_j)$. These are **asymptotic** results whose accuracy depends on how nearly linear the model is near $\hat{\boldsymbol\theta}$ (its **curvature**); profile-likelihood intervals (`confint()` on an `nls` object) are more reliable in small samples. $R^2$ is not well defined for nonlinear models; compare models by $S(\hat{\boldsymbol\theta})$, $s$, AIC and residual plots.
+
+## Growth and response models in agriculture
+
+: Common nonlinear models for growth and response {#tbl-nl-growth .bordered}
+
+| Model | Equation | Parameters |
+|:---|:---|:---|
+| Monomolecular / Mitscherlich | $y=A\left(1-e^{-c(x+b)}\right)$ | $A$ asymptote, $c$ rate |
+| Logistic | $y=\dfrac{A}{1+e^{-(x-m)/s}}$ | $A$ asymptote, $m$ inflection point, $s$ scale |
+| Gompertz | $y=A\exp\left(-b\,e^{-cx}\right)$ | $A$ asymptote, inflection at $y=A/e$ |
+| Richards | $y=A\left(1+\nu e^{-k(x-m)}\right)^{-1/\nu}$ | flexible inflection |
+| Michaelis–Menten | $y=\dfrac{V_{\max}x}{K+x}$ | $V_{\max}$ maximum rate, $K$ half-saturation |
+
+The **logistic** curve is symmetric about its inflection point $x=m$, where $y=A/2$ and the absolute growth rate is maximum ($A/4s$). The **Gompertz** curve is asymmetric, with inflection at $y=A/e\approx0.37A$, and often fits crop and animal growth better. The **Mitscherlich** model expresses the law of diminishing returns in fertilizer response [@Mitscherlich1909].
+
+::: {#exm-nl-growth}
+Dry matter accumulation (g/plant) of maize was recorded every 10 days from 10 to 110 days after sowing (`csv/growth.csv`). Fit the logistic growth model by nonlinear least squares and compare it with the Gompertz model.
+
+**Solution**
+
+Starting values can be read from the data: the asymptote is a little above the largest value ($A_0=260$), the inflection point is where dry matter is about half of the asymptote ($m_0=55$ days), and $s_0=10$. The Gauss–Newton iterations of @eq-nl-gn are shown in @tbl-nl-gn.
+
+```{r}
+#| echo: false
+#| label: tbl-nl-gn
+#| tbl-cap: "Gauss–Newton iterations for the logistic model"
+itab <- itab[1:5, ]
+kable(data.frame(Iteration = itab[, 1], A = f3(itab[, 2], 3), m = f3(itab[, 3], 3), s = f3(itab[, 4], 4), S = f3(itab[, 5], 3)),
+      col.names = c("Iteration", "$A$", "$m$", "$s$", "$S(\\boldsymbol\\theta)$"), align = "c", escape = FALSE)
+```
+
+The procedure converges in a few iterations to
+
+$$\widehat{\text{DM}}=\frac{`r f3(cl[1,1],2)`}{1+\exp\left[-(\text{DAS}-`r f3(cl[2,1],2)`)/`r f3(cl[3,1],3)`\right]},$$
+
+with standard errors `r f3(cl[1,2],2)`, `r f3(cl[2,2],3)` and `r f3(cl[3,2],3)` respectively, and residual standard error $s=`r f3(summary(fl)$sigma,3)`$ on `r summary(fl)$df[2]` df. The crop reaches half of its final dry matter of about `r round(cl[1,1])` g/plant at `r f3(cl[2,1],1)` days after sowing, when the growth rate is maximum, $A/4s=`r f3(cl[1,1]/(4*cl[3,1]),2)`$ g/plant/day.
+
+The Gompertz model gives $s=`r f3(summary(fg)$sigma,3)`$ (AIC `r f3(AIC(fg),1)` against `r f3(AIC(fl),1)` for the logistic), so the `r ifelse(AIC(fl) < AIC(fg), "logistic", "Gompertz")` model fits these data better.
+:::
+
+```{r}
+#| echo: false
+#| label: fig-nl-growth
+#| fig-cap: "Logistic (solid) and Gompertz (dashed) curves fitted to maize dry matter"
+plot(drymatter ~ das, data = gr, pch = 19, col = "darkgreen",
+     xlab = "Days after sowing", ylab = "Dry matter (g/plant)")
+xx <- seq(5, 115, 1)
+lines(xx, predict(fl, data.frame(das = xx)), lwd = 2)
+lines(xx, predict(fg, data.frame(das = xx)), lwd = 2, lty = 2)
+```
+
+## R practical
+
+```{r}
+#| echo: true
+# Intrinsically linear: power and exponential curves
+lf <- read.csv("csv/leaf.csv")
+pw <- lm(log(area) ~ log(length), data = lf)
+c(a = exp(coef(pw)[[1]]), b = coef(pw)[[2]])
+
+aph <- read.csv("csv/aphids.csv")
+ex <- lm(log(aphid) ~ day, data = aph)
+c(a = exp(coef(ex)[[1]]), growth_rate_percent = 100 * (exp(coef(ex)[[2]]) - 1))
+
+# Same power model with additive error, by nonlinear least squares
+nls(area ~ a * length^b, data = lf, start = list(a = exp(coef(pw)[[1]]), b = coef(pw)[[2]]))
+```
+
+```{r}
+#| echo: true
+gr <- read.csv("csv/growth.csv")
+
+# Logistic with user-supplied starting values (Gauss-Newton is the default algorithm)
+fl <- nls(drymatter ~ A / (1 + exp(-(das - m) / s)), data = gr,
+          start = list(A = 260, m = 55, s = 10), trace = TRUE)
+summary(fl)
+confint(fl)                          # profile-likelihood intervals
+
+# Self-starting models need no starting values
+fl2 <- nls(drymatter ~ SSlogis(das, Asym, xmid, scal), data = gr)
+fg  <- nls(drymatter ~ SSgompertz(das, Asym, b2, b3), data = gr)
+sapply(list(logistic = fl2, gompertz = fg), AIC)
+# The monomolecular model, nls(drymatter ~ SSasymp(das, Asym, R0, lrc)), fails here
+# ("singular gradient"): it has no inflection point and cannot describe S-shaped growth.
+
+plot(fitted(fl), resid(fl), xlab = "Fitted", ylab = "Residual"); abline(h = 0, lty = 2)
+```
+
+::: {.callout-caution title="Historical Insights"}
+**Verhulst, Gompertz and Mitscherlich**
+
+The logistic curve was introduced by the Belgian mathematician Pierre-François Verhulst in 1838 to describe population growth limited by resources; it was rediscovered by Raymond Pearl and Lowell Reed in 1920 for the population of the United States. Benjamin Gompertz, an actuary, proposed his curve in 1825 to describe human mortality. In 1909 the German soil scientist Eilhard Alfred Mitscherlich formulated his "law of physiological relationships", that each increment of a growth factor produces a smaller increase in yield than the previous one [@Mitscherlich1909], the basis of the monomolecular response curve still used in fertilizer research.
+:::
+
+::: {.callout-tip title="Quotes to Inspire"}
+**"Nature uses only the longest threads to weave her patterns, so that each small piece of her fabric reveals the organization of the entire tapestry."**\
+**- Richard Feynman**
+:::
+
+## Chapter Summary
+
+### Fill in the blanks {.unnumbered}
+
+Answers are given at the end of the chapter.
+
+1. A nonlinear model that can be linearized by transformation is called __________ linear.
+
+2. The power curve $y=ax^b$ is linearized by regressing __________ on __________.
+
+3. In $y=ab^x$, the compound growth rate is __________.
+
+4. In the power model, the exponent $b$ is the __________ of $y$ with respect to $x$.
+
+5. Nonlinear least squares minimizes $S(\boldsymbol\theta)=$ __________.
+
+6. The Gauss–Newton method is based on a first-order __________ expansion of $f$.
+
+7. The Gauss–Newton correction is $\hat{\boldsymbol\delta}=$ __________.
+
+8. The method that combines steepest descent and Gauss–Newton is due to __________.
+
+9. The logistic curve has its inflection point at $y=$ __________.
+
+10. The Gompertz curve has its inflection point at $y=$ __________.
+
+### Short-answer questions {.unnumbered}
+
+1. Distinguish between intrinsically linear and intrinsically nonlinear models with examples.
+
+2. Explain how to fit exponential and power curves.
+
+3. What error structure is assumed when a model is linearized by logarithms?
+
+4. Write the normal equations of nonlinear least squares and explain why they are difficult to solve.
+
+5. Derive the Gauss–Newton iteration.
+
+6. How are starting values obtained?
+
+7. How are standard errors obtained in nonlinear regression?
+
+8. Describe the logistic, Gompertz and Mitscherlich models and interpret their parameters.
+
+9. How is the compound growth rate of production computed?
+
+10. Why is $R^2$ not appropriate for nonlinear models?
+
+### Numerical and conceptual questions {.unnumbered}
+
+Answers are given at the end of the chapter.
+
+1. A fitted exponential trend of rice production is $\ln y=2.30+0.025t$. Find the compound growth rate.
+
+2. A power curve $\ln y=0.5+0.8\ln x$ is fitted. Find $a$ and interpret $b$.
+
+3. Linearize $y=x/(a+bx)$.
+
+4. For the logistic curve with $A=240$, $m=60$, $s=12$, find $y$ at $x=60$ and $x=84$.
+
+5. For Question 4, find the maximum growth rate.
+
+6. For the Michaelis–Menten model, what is $y$ when $x=K$?
+
+7. Given $n=12$, $p=3$ and $S(\hat{\boldsymbol\theta})=45$, find $s^2$.
+
+8. Why might the Gauss–Newton method fail to converge?
+
+### Important formulae {.unnumbered}
+
+Exponential and power curves:
+
+$$
+\ln y=\ln a+x\ln b,\qquad\ln y=\ln a+b\ln x
+$$
+
+Nonlinear least squares:
+
+$$
+S(\boldsymbol\theta)=\sum[y_i-f(\mathbf x_i,\boldsymbol\theta)]^2
+$$
+
+Gauss–Newton step:
+
+$$
+\boldsymbol\theta_{k+1}=\boldsymbol\theta_k+(\mathbf F_k'\mathbf F_k)^{-1}\mathbf F_k'[\mathbf y-\mathbf f(\boldsymbol\theta_k)]
+$$
+
+Approximate covariance matrix:
+
+$$
+\widehat V(\hat{\boldsymbol\theta})=s^2(\hat{\mathbf F}'\hat{\mathbf F})^{-1},\qquad s^2=\frac{S(\hat{\boldsymbol\theta})}{n-p}
+$$
+
+Logistic and Gompertz models:
+
+$$
+y=\frac{A}{1+e^{-(x-m)/s}},\qquad y=A\exp(-be^{-cx})
+$$
+
+### Quick revision {.unnumbered}
+
+-   Intrinsically linear → transform (log, reciprocal) and use OLS; assumes multiplicative error.
+-   Exponential → growth rate $(b-1)\times100\%$; power → elasticity $b$.
+-   Intrinsically nonlinear → nonlinear least squares, iterative.
+-   Gauss–Newton → linearize, regress residuals on derivatives, update; Marquardt for stability.
+-   Good starting values are essential; self-starting models help.
+-   Inference is approximate: $s^2(\hat{\mathbf F}'\hat{\mathbf F})^{-1}$, profile intervals.
+-   Growth curves: logistic (symmetric), Gompertz (asymmetric), Mitscherlich (diminishing returns).
+
+### Answers to fill in the blanks {.unnumbered}
+
+::: {.answer-key}
+`1.` Intrinsically `2.` $\ln y$; $\ln x$ `3.` $(b-1)\times100\%$ `4.` Elasticity `5.` $\sum[y_i-f(\mathbf x_i,\boldsymbol\theta)]^2$ `6.` Taylor series `7.` $(\mathbf F'\mathbf F)^{-1}\mathbf F'\mathbf r$ `8.` Marquardt `9.` $A/2$ `10.` $A/e$
+:::
+
+### Solutions to numerical and conceptual questions {.unnumbered}
+
+1.  $b=e^{0.025}=1.0253$; compound growth rate $=2.53\%$ per year.
+
+2.  $a=e^{0.5}=1.649$; $b=0.8$: a 1% increase in $x$ gives a 0.8% increase in $y$.
+
+3.  $1/y=b+a(1/x)$: regress $1/y$ on $1/x$.
+
+4.  At $x=60$: $y=240/2=120$. At $x=84$: $y=240/(1+e^{-2})=211.2$.
+
+5.  $A/(4s)=240/48=5$ units per unit of $x$.
+
+6.  $y=V_{\max}/2$.
+
+7.  $s^2=45/9=5$ (@eq-nl-var).
+
+8.  Poor starting values, strong correlation among parameter estimates (an ill-conditioned $\mathbf F'\mathbf F$), or a model that is not supported by the data (for example, data that do not reach the asymptote).

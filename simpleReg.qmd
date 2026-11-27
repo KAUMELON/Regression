@@ -1,0 +1,351 @@
+# Simple Linear Regression {#sec-simple}
+
+```{r}
+#| include: false
+library(knitr)
+f3 <- function(x, d = 3) formatC(x, format = "f", digits = d)
+nt <- read.csv("csv/nitrogen.csv")
+x <- nt$N; y <- nt$yield; n <- length(y)
+xb <- mean(x); yb <- mean(y)
+Sxx <- sum((x - xb)^2); Syy <- sum((y - yb)^2); Sxy <- sum((x - xb) * (y - yb))
+b1 <- Sxy / Sxx; b0 <- yb - b1 * xb
+SSR <- b1 * Sxy; SSE <- Syy - SSR; MSE <- SSE / (n - 2)
+se1 <- sqrt(MSE / Sxx); se0 <- sqrt(MSE * (1 / n + xb^2 / Sxx))
+tc <- qt(0.975, n - 2)
+```
+
+The simple linear regression model relates a response $y$ to a single regressor $x$ by a straight line. Although real problems usually involve several regressors, the simple model is worth studying in detail because every idea of the general theory (least squares, the partition of the total sum of squares, $t$ and $F$ tests, confidence and prediction intervals, $R^2$) appears here in a form that can be computed by hand [@Draper1998; @Montgomery2021].
+
+## The model
+
+$$y_i=\beta_0+\beta_1x_i+\varepsilon_i,\qquad i=1,2,\ldots,n$$ {#eq-slr-model}
+
+where $\beta_0$ (intercept) is the mean of $y$ when $x=0$, $\beta_1$ (slope or regression coefficient) is the change in the mean of $y$ per unit increase in $x$, and the errors satisfy $E(\varepsilon_i)=0$, $V(\varepsilon_i)=\sigma^2$ and $Cov(\varepsilon_i,\varepsilon_j)=0$ for $i\neq j$. Hence $E(y_i)=\beta_0+\beta_1x_i$ and $V(y_i)=\sigma^2$.
+
+## Least squares estimation
+
+The least squares estimates minimize
+
+$$S(\beta_0,\beta_1)=\sum_{i=1}^n(y_i-\beta_0-\beta_1x_i)^2.$$
+
+Setting $\partial S/\partial\beta_0=0$ and $\partial S/\partial\beta_1=0$ gives the **normal equations**
+
+$$n\hat\beta_0+\hat\beta_1\sum x_i=\sum y_i,\qquad \hat\beta_0\sum x_i+\hat\beta_1\sum x_i^2=\sum x_iy_i,$$ {#eq-slr-normal}
+
+whose solution is
+
+$$\hat\beta_1=\frac{S_{xy}}{S_{xx}}=\frac{\sum(x_i-\bar x)(y_i-\bar y)}{\sum(x_i-\bar x)^2},\qquad \hat\beta_0=\bar y-\hat\beta_1\bar x.$$ {#eq-slr-est}
+
+The fitted line is $\hat y=\hat\beta_0+\hat\beta_1x$, and the **residuals** are $e_i=y_i-\hat y_i$.
+
+[**Properties of the fitted line**]{.underline}
+
+1.  $\sum e_i=0$ (from the first normal equation), so the line passes through $(\bar x,\bar y)$.
+2.  $\sum x_ie_i=0$ and $\sum\hat y_ie_i=0$: residuals are orthogonal to the regressor and to the fitted values.
+3.  $\sum y_i=\sum\hat y_i$.
+
+## Properties of the estimators
+
+Write $\hat\beta_1=\sum c_iy_i$ with $c_i=(x_i-\bar x)/S_{xx}$. Since $\sum c_i=0$ and $\sum c_ix_i=1$,
+
+$$E(\hat\beta_1)=\sum c_i(\beta_0+\beta_1x_i)=\beta_1,\qquad V(\hat\beta_1)=\sigma^2\sum c_i^2=\frac{\sigma^2}{S_{xx}}.$$ {#eq-slr-varb1}
+
+Similarly,
+
+$$E(\hat\beta_0)=\beta_0,\qquad V(\hat\beta_0)=\sigma^2\left(\frac1n+\frac{\bar x^2}{S_{xx}}\right),\qquad Cov(\hat\beta_0,\hat\beta_1)=-\frac{\bar x\sigma^2}{S_{xx}}.$$ {#eq-slr-varb0}
+
+Both estimators are linear in $y$ and unbiased. The Gauss–Markov theorem (@sec-mle) shows that they have the smallest variance among all linear unbiased estimators. @eq-slr-varb1 also has a practical message for designing experiments: the slope is estimated most precisely when the $x$ values are spread widely (large $S_{xx}$).
+
+## Estimation of $\sigma^2$ and the analysis of variance
+
+The total variation in $y$ splits into a part explained by the line and a residual part:
+
+$$\underbrace{\sum(y_i-\bar y)^2}_{SS_T}=\underbrace{\sum(\hat y_i-\bar y)^2}_{SS_R}+\underbrace{\sum(y_i-\hat y_i)^2}_{SS_{Res}}$$ {#eq-slr-partition}
+
+with $SS_T=S_{yy}$, $SS_R=\hat\beta_1S_{xy}=\hat\beta_1^2S_{xx}$, and $SS_{Res}=S_{yy}-\hat\beta_1S_{xy}$. Since $E(SS_{Res})=(n-2)\sigma^2$, an unbiased estimate of $\sigma^2$ is
+
+$$\hat\sigma^2=MS_{Res}=\frac{SS_{Res}}{n-2}.$$ {#eq-slr-sigma}
+
+: Analysis of variance for simple linear regression {#tbl-slr-anova .bordered}
+
+| Source | df | SS | MS | $F$ |
+|:---|:---:|:---:|:---:|:---:|
+| Regression | 1 | $SS_R$ | $MS_R=SS_R$ | $MS_R/MS_{Res}$ |
+| Residual | $n-2$ | $SS_{Res}$ | $MS_{Res}=SS_{Res}/(n-2)$ | |
+| Total | $n-1$ | $SS_T$ | | |
+
+Under $H_0:\beta_1=0$ and normal errors, $F\sim F_{1,n-2}$.
+
+## Tests and confidence intervals
+
+With normal errors, $\hat\beta_1\sim N(\beta_1,\sigma^2/S_{xx})$ and $(n-2)MS_{Res}/\sigma^2\sim\chi^2_{n-2}$ independently, so
+
+$$t=\frac{\hat\beta_1-\beta_{10}}{\sqrt{MS_{Res}/S_{xx}}}\sim t_{n-2}\quad\text{under }H_0:\beta_1=\beta_{10}.$$ {#eq-slr-tb1}
+
+For $\beta_{10}=0$, $t^2=F$ of @tbl-slr-anova. Likewise for the intercept, $t=(\hat\beta_0-\beta_{00})/\sqrt{MS_{Res}(1/n+\bar x^2/S_{xx})}$. The $100(1-\alpha)\%$ confidence intervals are
+
+$$\hat\beta_1\pm t_{\alpha/2,n-2}\sqrt{\frac{MS_{Res}}{S_{xx}}},\qquad \hat\beta_0\pm t_{\alpha/2,n-2}\sqrt{MS_{Res}\left(\frac1n+\frac{\bar x^2}{S_{xx}}\right)}.$$ {#eq-slr-ci}
+
+### Mean response and prediction of a new observation
+
+At a given $x_0$, the estimated **mean response** $\hat\mu_0=\hat\beta_0+\hat\beta_1x_0$ has variance $\sigma^2\left[\frac1n+\frac{(x_0-\bar x)^2}{S_{xx}}\right]$. A **new observation** $y_0$ at $x_0$ carries its own error, so the prediction error $y_0-\hat y_0$ has variance $\sigma^2\left[1+\frac1n+\frac{(x_0-\bar x)^2}{S_{xx}}\right]$. Hence
+
+$$\text{CI for }E(y\mid x_0):\ \hat y_0\pm t_{\alpha/2,n-2}\sqrt{MS_{Res}\left[\frac1n+\frac{(x_0-\bar x)^2}{S_{xx}}\right]}$$ {#eq-slr-cimean}
+
+$$\text{PI for }y_0:\ \hat y_0\pm t_{\alpha/2,n-2}\sqrt{MS_{Res}\left[1+\frac1n+\frac{(x_0-\bar x)^2}{S_{xx}}\right]}$$ {#eq-slr-pi}
+
+Both intervals are narrowest at $x_0=\bar x$ and widen as $x_0$ moves away, which is another reason to avoid extrapolation.
+
+## Coefficient of determination
+
+$$R^2=\frac{SS_R}{SS_T}=1-\frac{SS_{Res}}{SS_T}$$ {#eq-slr-r2}
+
+is the proportion of the variation in $y$ explained by the regression. In simple linear regression $R^2=r_{xy}^2$.
+
+::: {#exm-slr}
+Rice grain yield (t/ha) at ten nitrogen doses (kg/ha) is given in @tbl-slr-data (`csv/nitrogen.csv`). Fit a simple linear regression, test its significance, obtain 95% confidence intervals for the coefficients and predict the yield at 100 kg N/ha.
+
+```{r}
+#| echo: false
+#| label: tbl-slr-data
+#| tbl-cap: "Nitrogen dose and rice grain yield"
+d <- data.frame(`Sl No.` = 1:n, `N (kg/ha), $x$` = x, `Yield (t/ha), $y$` = y,
+                `$x-\\bar x$` = x - xb, `$y-\\bar y$` = f3(y - yb),
+                `$(x-\\bar x)^2$` = (x - xb)^2,
+                `$(x-\\bar x)(y-\\bar y)$` = f3((x - xb) * (y - yb)),
+                check.names = FALSE)
+kable(d, align = "c", escape = FALSE)
+```
+
+**Solution**
+
+$n=10$, $\bar x=`r xb`$, $\bar y=`r f3(yb)`$, $S_{xx}=`r f3(Sxx,0)`$, $S_{xy}=`r f3(Sxy)`$ and $S_{yy}=`r f3(Syy,4)`$.
+
+By @eq-slr-est,
+
+$$\hat\beta_1=\frac{`r f3(Sxy)`}{`r f3(Sxx,0)`}=`r f3(b1,5)`,\qquad \hat\beta_0=`r f3(yb)`-`r f3(b1,5)`\times`r xb`=`r f3(b0,4)`.$$
+
+The fitted line is $\hat y=`r f3(b0,4)`+`r f3(b1,5)`x$: every additional kg of N raises yield by about `r f3(b1*1000,1)` kg/ha within the range studied.
+
+$SS_R=\hat\beta_1S_{xy}=`r f3(SSR,4)`$, $SS_{Res}=`r f3(Syy,4)`-`r f3(SSR,4)`=`r f3(SSE,4)`$, $MS_{Res}=`r f3(SSE,4)`/8=`r f3(MSE,5)`$.
+
+: ANOVA for @exm-slr {#tbl-slr-anovaex .bordered}
+
+| Source | df | SS | MS | $F$ |
+|:---|:---:|:---:|:---:|:---:|
+| Regression | 1 | `r f3(SSR,4)` | `r f3(SSR,4)` | `r f3(SSR/MSE,1)` |
+| Residual | 8 | `r f3(SSE,4)` | `r f3(MSE,5)` | |
+| Total | 9 | `r f3(Syy,4)` | | |
+
+$F=`r f3(SSR/MSE,1)`$ far exceeds $F_{0.05}(1,8)=`r f3(qf(.95,1,8),2)`$, so the regression is highly significant.
+
+$SE(\hat\beta_1)=\sqrt{`r f3(MSE,5)`/`r f3(Sxx,0)`}=`r f3(se1,5)`$ and $t=`r f3(b1,5)`/`r f3(se1,5)`=`r f3(b1/se1,2)`$ (note $t^2=F$). With $t_{0.025,8}=`r f3(tc)`$ the 95% confidence interval for $\beta_1$ is $(`r f3(b1-tc*se1,5)`,\ `r f3(b1+tc*se1,5)`)$. $SE(\hat\beta_0)=`r f3(se0,4)`$ and the interval for $\beta_0$ is $(`r f3(b0-tc*se0,3)`,\ `r f3(b0+tc*se0,3)`)$.
+
+At $x_0=100$: $\hat y_0=`r f3(b0+b1*100,3)`$ t/ha. By @eq-slr-cimean and @eq-slr-pi the 95% confidence interval for the mean yield is $`r f3(b0+b1*100,3)`\pm`r f3(tc*sqrt(MSE*(1/n+(100-xb)^2/Sxx)),3)`$ and the prediction interval for a single new plot is $`r f3(b0+b1*100,3)`\pm`r f3(tc*sqrt(MSE*(1+1/n+(100-xb)^2/Sxx)),3)`$.
+
+$R^2=`r f3(SSR,4)`/`r f3(Syy,4)`=`r f3(SSR/Syy,4)`$: nitrogen explains `r f3(100*SSR/Syy,1)`% of the variation in yield.
+:::
+
+## Regression through the origin
+
+When theory requires the line to pass through the origin (for example, no harvest when no plants are present), the model $y_i=\beta_1x_i+\varepsilon_i$ is fitted. Minimizing $\sum(y_i-\beta_1x_i)^2$ gives
+
+$$\hat\beta_1=\frac{\sum x_iy_i}{\sum x_i^2},\qquad MS_{Res}=\frac{\sum(y_i-\hat\beta_1x_i)^2}{n-1}.$$ {#eq-slr-origin}
+
+The residuals no longer sum to zero, and the usual $R^2$ is not meaningful (@sec-inference). Fit the no-intercept model only when it is justified by theory and the data lie close to the origin.
+
+## The two regression lines
+
+When both variables are random (as in correlation analysis), one may regress $y$ on $x$ or $x$ on $y$:
+
+$$y-\bar y=b_{yx}(x-\bar x),\quad b_{yx}=r\frac{s_y}{s_x};\qquad x-\bar x=b_{xy}(y-\bar y),\quad b_{xy}=r\frac{s_x}{s_y}.$$
+
+Both lines pass through $(\bar x,\bar y)$, $b_{yx}b_{xy}=r^2$, and the lines coincide only when $r=\pm1$. The line of $y$ on $x$ is used to predict $y$ from $x$; it is not the inverse of the line of $x$ on $y$.
+
+## R practical
+
+```{r}
+#| echo: true
+nt  <- read.csv("csv/nitrogen.csv")
+fit <- lm(yield ~ N, data = nt)
+summary(fit)          # estimates, SE, t, R^2, F
+anova(fit)            # ANOVA table
+confint(fit)          # 95% CIs for beta0 and beta1
+
+new <- data.frame(N = 100)
+predict(fit, new, interval = "confidence")
+predict(fit, new, interval = "prediction")
+```
+
+```{r}
+#| echo: true
+#| label: fig-slr-band
+#| fig-cap: "Fitted line with 95% confidence band (dashed) and prediction band (dotted)"
+grid <- data.frame(N = seq(0, 180, length.out = 100))
+cb <- predict(fit, grid, interval = "confidence")
+pb <- predict(fit, grid, interval = "prediction")
+plot(yield ~ N, data = nt, pch = 19, col = "darkgreen",
+     xlab = "Nitrogen (kg/ha)", ylab = "Grain yield (t/ha)")
+abline(fit, lwd = 2)
+matlines(grid$N, cb[, 2:3], lty = 2, col = "steelblue")
+matlines(grid$N, pb[, 2:3], lty = 3, col = "firebrick")
+```
+
+::: {.callout-caution title="Historical Insights"}
+**Legendre, Gauss and a priority dispute**
+
+When Legendre published least squares in 1805 he gave it a name and showed how to form the normal equations, but no probabilistic justification [@Legendre1805]. Gauss, in 1809, derived the method from the assumption of normally distributed errors and later (1821) proved that least squares gives minimum variance linear unbiased estimates without assuming normality [@Gauss1809]. Gauss's claim to have used the method since 1795 annoyed Legendre, who protested in print. Historians now accept both men as independent discoverers.
+:::
+
+::: {.callout-tip title="Quotes to Inspire"}
+**"The best thing about being a statistician is that you get to play in everyone's backyard."**\
+**- John W. Tukey**
+:::
+
+## Chapter Summary
+
+### Fill in the blanks {.unnumbered}
+
+Answers are given at the end of the chapter.
+
+1. The least squares slope in simple linear regression is $\hat\beta_1=$ __________.
+
+2. The fitted least squares line always passes through the point __________.
+
+3. The residuals of a least squares fit with intercept sum to __________.
+
+4. $V(\hat\beta_1)=$ __________.
+
+5. The unbiased estimate of $\sigma^2$ in simple linear regression has __________ degrees of freedom.
+
+6. In simple linear regression, the $F$ statistic for regression equals the square of the __________ statistic for the slope.
+
+7. The prediction interval for a new observation is always __________ than the confidence interval for the mean response.
+
+8. Both intervals are narrowest at $x_0=$ __________.
+
+9. In simple linear regression, $R^2$ equals the square of __________.
+
+10. In regression through the origin, $\hat\beta_1=$ __________.
+
+### Short-answer questions {.unnumbered}
+
+1. Write the simple linear regression model and its assumptions.
+
+2. Derive the normal equations for simple linear regression.
+
+3. Show that $\hat\beta_1$ is an unbiased estimator of $\beta_1$.
+
+4. Derive $V(\hat\beta_1)$ and explain its implication for choosing $x$ values in an experiment.
+
+5. State the properties of the least squares fitted line.
+
+6. Show that $SS_T=SS_R+SS_{Res}$.
+
+7. Distinguish between a confidence interval for the mean response and a prediction interval.
+
+8. When is regression through the origin appropriate?
+
+9. Why are the regression lines of $y$ on $x$ and $x$ on $y$ different?
+
+10. Explain the meaning of $R^2$.
+
+### Numerical and conceptual questions {.unnumbered}
+
+Answers are given at the end of the chapter.
+
+1. Given $n=8$, $\bar x=5$, $\bar y=20$, $S_{xx}=42$, $S_{xy}=84$, $S_{yy}=200$, find the fitted line.
+
+2. For Question 1, find $SS_R$, $SS_{Res}$, $MS_{Res}$ and $R^2$.
+
+3. For Question 1, test $H_0:\beta_1=0$.
+
+4. For Question 1, find the standard error of $\hat\beta_0$.
+
+5. For Question 1, find the 95% confidence interval for the mean response at $x_0=7$.
+
+6. For Question 1, find the 95% prediction interval for a new observation at $x_0=7$.
+
+7. If $r=0.8$, $s_x=2$, $s_y=5$, find $b_{yx}$ and $b_{xy}$.
+
+8. The $t$ value for the slope is 4.2 in a simple regression with $n=12$. Find the $F$ value of the ANOVA.
+
+9. Why is the residual degrees of freedom $n-2$?
+
+10. If all $x_i$ are equal, can $\beta_1$ be estimated? Why?
+
+### Important formulae {.unnumbered}
+
+Least squares estimates:
+
+$$
+\hat\beta_1=\frac{S_{xy}}{S_{xx}},\qquad\hat\beta_0=\bar y-\hat\beta_1\bar x
+$$
+
+Variances of estimates:
+
+$$
+V(\hat\beta_1)=\frac{\sigma^2}{S_{xx}},\qquad V(\hat\beta_0)=\sigma^2\left(\frac1n+\frac{\bar x^2}{S_{xx}}\right)
+$$
+
+Partition of sums of squares:
+
+$$
+SS_T=SS_R+SS_{Res},\qquad SS_R=\hat\beta_1S_{xy}
+$$
+
+Residual mean square:
+
+$$
+MS_{Res}=\frac{SS_{Res}}{n-2}
+$$
+
+Test of slope:
+
+$$
+t=\frac{\hat\beta_1}{\sqrt{MS_{Res}/S_{xx}}}\sim t_{n-2}
+$$
+
+Confidence and prediction intervals at $x_0$:
+
+$$
+\hat y_0\pm t_{\alpha/2,n-2}\sqrt{MS_{Res}\left[\frac1n+\frac{(x_0-\bar x)^2}{S_{xx}}\right]},\qquad \hat y_0\pm t_{\alpha/2,n-2}\sqrt{MS_{Res}\left[1+\frac1n+\frac{(x_0-\bar x)^2}{S_{xx}}\right]}
+$$
+
+### Quick revision {.unnumbered}
+
+-   Least squares → minimize $\sum(y_i-\beta_0-\beta_1x_i)^2$ → normal equations.
+-   Fitted line passes through $(\bar x,\bar y)$; $\sum e_i=0$.
+-   $\hat\beta_0,\hat\beta_1$ are unbiased; precision improves with larger $S_{xx}$.
+-   $MS_{Res}$ estimates $\sigma^2$ with $n-2$ df.
+-   $t$ test of slope ⇔ $F$ test of regression ($t^2=F$).
+-   Prediction interval is wider than confidence interval; both widen away from $\bar x$.
+-   $R^2=r^2$ in simple regression.
+
+### Answers to fill in the blanks {.unnumbered}
+
+::: {.answer-key}
+`1.` $S_{xy}/S_{xx}$ `2.` $(\bar x,\bar y)$ `3.` Zero `4.` $\sigma^2/S_{xx}$ `5.` $n-2$ `6.` $t$ `7.` Wider `8.` $\bar x$ `9.` $r_{xy}$ `10.` $\sum x_iy_i/\sum x_i^2$
+:::
+
+### Solutions to numerical and conceptual questions {.unnumbered}
+
+1.  By @eq-slr-est, $\hat\beta_1=84/42=2$, $\hat\beta_0=20-2(5)=10$; $\hat y=10+2x$.
+
+2.  $SS_R=2\times84=168$, $SS_{Res}=200-168=32$, $MS_{Res}=32/6=5.333$, $R^2=168/200=0.84$.
+
+3.  By @eq-slr-tb1, $t=2/\sqrt{5.333/42}=5.612>t_{0.025,6}=2.447$; reject $H_0$.
+
+4.  $SE(\hat\beta_0)=\sqrt{5.333(1/8+25/42)}=1.960$.
+
+5.  $\hat y_0=24$; by @eq-slr-cimean, $24\pm2.447\sqrt{5.333(0.125+4/42)}=24\pm2.652$, i.e. $(21.35,\ 26.65)$.
+
+6.  By @eq-slr-pi, $24\pm2.447\sqrt{5.333(1.125+4/42)}=24\pm6.242$, i.e. $(17.76,\ 30.24)$.
+
+7.  $b_{yx}=0.8(5/2)=2.0$, $b_{xy}=0.8(2/5)=0.32$.
+
+8.  $F=t^2=17.64$ with (1, 10) df.
+
+9.  Two parameters ($\beta_0,\beta_1$) are estimated, imposing two linear constraints ($\sum e_i=0$, $\sum x_ie_i=0$) on the residuals.
+
+10. No. $S_{xx}=0$, so $\hat\beta_1=S_{xy}/S_{xx}$ is undefined; the $\mathbf X$ matrix is not of full rank.

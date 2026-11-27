@@ -1,0 +1,272 @@
+# Indicator (Dummy) Variables {#sec-dummy}
+
+```{r}
+#| include: false
+library(knitr)
+f3 <- function(x, d = 3) formatC(x, format = "f", digits = d)
+vg <- read.csv("csv/variety.csv")
+vg$variety <- factor(vg$variety, levels = c("Jyothi", "Uma", "Kanchana"))
+m0 <- lm(yield ~ N, data = vg)                 # coincident
+m1 <- lm(yield ~ N + variety, data = vg)       # parallel
+m2 <- lm(yield ~ N * variety, data = vg)       # separate lines
+a12 <- anova(m1, m2); a01 <- anova(m0, m1); a02 <- anova(m0, m2)
+b1 <- coef(m1)
+```
+
+The regressors considered so far have been **quantitative**: nitrogen dose, rainfall, farm size. Many important factors are **qualitative**: variety, season, irrigation method (flood or drip), soil type, district, tillage system, sex of an animal. Such factors are included in a regression model through **indicator variables**, also called **dummy variables**, which take the values 0 and 1 [@Montgomery2021; @Gujarati2009; @Draper1998].
+
+## A qualitative factor with two levels
+
+Suppose rice yield depends on nitrogen dose $x$ and on the irrigation method, flood or drip. Define
+
+$$D=\begin{cases}0,&\text{flood irrigation}\\1,&\text{drip irrigation}\end{cases}$$
+
+and fit
+
+$$y=\beta_0+\beta_1x+\beta_2D+\varepsilon.$$ {#eq-dum-two}
+
+For flood irrigation ($D=0$): $E(y)=\beta_0+\beta_1x$. For drip irrigation ($D=1$): $E(y)=(\beta_0+\beta_2)+\beta_1x$. The two regression lines are **parallel** with common slope $\beta_1$; $\beta_2$ is the difference in mean yield between drip and flood at any fixed N dose. The level coded 0 is the **reference** (base) category. A test of $H_0:\beta_2=0$ is a test of no difference between irrigation methods after adjusting for nitrogen: this is exactly the **analysis of covariance**.
+
+## A factor with more than two levels
+
+A factor with $c$ levels requires $c-1$ indicator variables. For three varieties (Jyothi, Uma, Kanchana) with Jyothi as reference:
+
+: Coding three varieties with two indicator variables {#tbl-dum-code .bordered}
+
+| Variety | $D_1$ | $D_2$ |
+|:---|:---:|:---:|
+| Jyothi (reference) | 0 | 0 |
+| Uma | 1 | 0 |
+| Kanchana | 0 | 1 |
+
+$$y=\beta_0+\beta_1x+\beta_2D_1+\beta_3D_2+\varepsilon$$ {#eq-dum-three}
+
+gives three parallel lines with intercepts $\beta_0$ (Jyothi), $\beta_0+\beta_2$ (Uma) and $\beta_0+\beta_3$ (Kanchana). $\beta_2$ and $\beta_3$ are differences from the reference variety; $\beta_2-\beta_3$ is the Uma–Kanchana difference.
+
+::: {.callout-important title="Note"}
+**The dummy variable trap.** Using $c$ indicators for $c$ levels together with an intercept makes the columns of $\mathbf X$ linearly dependent (the indicators sum to the column of ones), so $\mathbf X'\mathbf X$ is singular. Either use $c-1$ indicators with an intercept, or $c$ indicators without an intercept. Coding the levels 1, 2, 3 in a single variable is wrong: it forces equal spacing and an arbitrary order on unordered categories.
+:::
+
+## Different slopes: interaction terms
+
+If the response to nitrogen differs among varieties, the lines are not parallel. Products of the dummy variables with $x$ allow different slopes:
+
+$$y=\beta_0+\beta_1x+\beta_2D_1+\beta_3D_2+\beta_4xD_1+\beta_5xD_2+\varepsilon.$$ {#eq-dum-inter}
+
+Jyothi: $E(y)=\beta_0+\beta_1x$; Uma: $(\beta_0+\beta_2)+(\beta_1+\beta_4)x$; Kanchana: $(\beta_0+\beta_3)+(\beta_1+\beta_5)x$. Fitting @eq-dum-inter is equivalent to fitting separate regressions for each variety, except that a single pooled estimate of $\sigma^2$ is used.
+
+## Testing equality of regression lines
+
+Three nested models answer three questions:
+
+| Model | Form | Lines |
+|:---|:---|:---|
+| A: separate | @eq-dum-inter | different intercepts and slopes |
+| B: parallel | @eq-dum-three | different intercepts, common slope |
+| C: coincident | $y=\beta_0+\beta_1x+\varepsilon$ | one line for all |
+
+1.  **Parallelism** ($H_0:\beta_4=\beta_5=0$): compare A and B by the extra sum of squares $F$ test (@eq-inf-extrass).
+2.  **Equal intercepts given parallelism** ($H_0:\beta_2=\beta_3=0$): compare B and C.
+3.  **Coincidence** ($H_0:\beta_2=\cdots=\beta_5=0$): compare A and C. For two groups this is the **Chow test** of structural stability, common in econometrics (for example, whether a yield–rainfall relation changed after a new variety was released):
+
+$$F=\frac{\left[SS_{Res}(C)-SS_{Res,1}-SS_{Res,2}\right]/p}{\left(SS_{Res,1}+SS_{Res,2}\right)/(n_1+n_2-2p)},$$ {#eq-dum-chow}
+
+where $SS_{Res,1}$ and $SS_{Res,2}$ come from separate regressions in the two groups.
+
+::: {#exm-dum}
+Yields (t/ha) of three rice varieties at four nitrogen doses with three replications are in `csv/variety.csv`. Test whether the varieties have parallel and coincident nitrogen response lines and estimate the variety differences.
+
+**Solution**
+
+```{r}
+#| echo: false
+#| label: tbl-dum-anova
+#| tbl-cap: "Comparison of separate, parallel and coincident regression lines"
+tb <- data.frame(Model = c("A: separate lines", "B: parallel lines", "C: coincident line"),
+                 df = c(m2$df.residual, m1$df.residual, m0$df.residual),
+                 SSres = f3(c(deviance(m2), deviance(m1), deviance(m0)), 4))
+names(tb) <- c("Model", "Residual df", "$SS_{Res}$")
+kable(tb, align = "lcc", escape = FALSE)
+```
+
+*Parallelism* (A vs B): $F=\dfrac{(`r f3(deviance(m1),4)`-`r f3(deviance(m2),4)`)/2}{`r f3(deviance(m2),4)`/`r m2$df.residual`}=`r f3(a12$F[2],3)`$ ($p=`r f3(a12[2,"Pr(>F)"],3)`$). Not significant: the varieties respond to nitrogen at the same rate.
+
+*Equal intercepts* (B vs C): $F=\dfrac{(`r f3(deviance(m0),4)`-`r f3(deviance(m1),4)`)/2}{`r f3(deviance(m1),4)`/`r m1$df.residual`}=`r f3(a01$F[2],2)`$ ($p<0.001$). The varieties differ in yield level.
+
+The parallel-lines model is
+
+$$\hat y=`r f3(b1[1])`+`r f3(b1[2],5)`N`r ifelse(b1[3]<0,"","+")``r f3(b1[3])`D_{\text{Uma}}`r ifelse(b1[4]<0,"","+")``r f3(b1[4])`D_{\text{Kanchana}}.$$
+
+Every kg of N raises yield by `r f3(1000*b1[2],1)` kg/ha for all varieties; at any dose Uma outyields Jyothi by `r f3(b1[3])` t/ha ($t=`r f3(summary(m1)$coef[3,3],2)`$) and Kanchana yields `r f3(abs(b1[4]))` t/ha less than Jyothi ($t=`r f3(summary(m1)$coef[4,3],2)`$).
+:::
+
+## Other uses of indicator variables
+
+-   **Seasonal effects** in monthly or quarterly data: 11 (or 3) seasonal dummies capture the seasonal pattern of prices or arrivals.
+-   **Structural breaks**: a dummy equal to 1 after a policy change (for example, introduction of minimum support price) and its interaction with time.
+-   **Piecewise linear (spline) regression**: to allow a change of slope at a known knot $x=t$ (for example, a linear-plateau fertilizer response), use $y=\beta_0+\beta_1x+\beta_2(x-t)D+\varepsilon$ with $D=1$ if $x>t$. The line is continuous at $t$ and its slope changes from $\beta_1$ to $\beta_1+\beta_2$.
+-   **Analysis of variance as regression**: a one-way ANOVA with $c$ treatments is a regression on $c-1$ dummies; the regression $F$ equals the ANOVA $F$. Two-way ANOVA and ANCOVA are likewise regressions with dummy variables, which is why unbalanced experiments are analysed with `lm()`.
+-   **Qualitative response**: when $y$ itself is a 0–1 variable (adopted or not, infested or not), linear regression is inappropriate; logistic regression is used instead.
+
+## R practical
+
+```{r}
+#| echo: true
+vg <- read.csv("csv/variety.csv")
+vg$variety <- factor(vg$variety, levels = c("Jyothi", "Uma", "Kanchana"))
+
+head(model.matrix(~ N + variety, data = vg))   # R creates c - 1 dummies automatically
+
+sep <- lm(yield ~ N * variety, data = vg)      # separate lines
+par <- lm(yield ~ N + variety, data = vg)      # parallel lines
+one <- lm(yield ~ N, data = vg)                # coincident line
+anova(par, sep)                                # test of parallelism
+anova(one, par)                                # test of equal intercepts
+summary(par)
+
+# Change the reference level
+summary(lm(yield ~ N + relevel(variety, ref = "Uma"), data = vg))$coef
+
+# Piecewise linear with a knot at 100 kg N
+vg$N100 <- pmax(vg$N - 100, 0)
+coef(lm(yield ~ N + N100 + variety, data = vg))
+```
+
+```{r}
+#| echo: true
+#| label: fig-dum-lines
+#| fig-cap: "Parallel nitrogen response lines for three rice varieties"
+cols <- c("darkgreen", "steelblue", "firebrick")
+plot(yield ~ N, data = vg, pch = 19, col = cols[variety],
+     xlab = "Nitrogen (kg/ha)", ylab = "Yield (t/ha)")
+for (k in 1:3) {
+  nn <- data.frame(N = c(0, 150), variety = levels(vg$variety)[k])
+  lines(nn$N, predict(par, nn), col = cols[k], lwd = 2)
+}
+legend("topleft", levels(vg$variety), col = cols, lwd = 2, bty = "n")
+```
+
+::: {.callout-caution title="Historical Insights"}
+**Dummies and the Chow test**
+
+Indicator variables were popularized in econometrics by Daniel Suits in a short 1957 note, "Use of dummy variables in regression equations", which also warned of the dummy variable trap. Gregory Chow's 1960 test for equality of regression coefficients in two samples, motivated by questions about whether economic relationships changed over time, became one of the most widely used tests in applied economics. In agricultural experiments the same idea had long been used under the name of **analysis of covariance**, introduced by Fisher in the 1930s.
+:::
+
+::: {.callout-tip title="Quotes to Inspire"}
+**"Far better an approximate answer to the right question, which is often vague, than an exact answer to the wrong question."**\
+**- John W. Tukey**
+:::
+
+## Chapter Summary
+
+### Fill in the blanks {.unnumbered}
+
+Answers are given at the end of the chapter.
+
+1. Qualitative regressors are included in regression through __________ variables.
+
+2. A factor with $c$ levels requires __________ indicator variables when the model has an intercept.
+
+3. The level coded 0 on all indicators is the __________ category.
+
+4. Including $c$ indicators and an intercept causes the __________.
+
+5. A model with a dummy but no interaction gives __________ regression lines.
+
+6. Different slopes for groups are obtained by including __________ of dummy variables with $x$.
+
+7. The test of equality of two regression lines is known in econometrics as the __________ test.
+
+8. A one-way ANOVA with $c$ treatments is a regression on __________ dummies.
+
+9. In piecewise linear regression with a knot at $t$, the extra regressor is __________.
+
+10. When the response is binary, __________ regression is preferred.
+
+### Short-answer questions {.unnumbered}
+
+1. Why can a qualitative factor not be coded 1, 2, 3 in a single variable?
+
+2. Explain the dummy variable trap.
+
+3. Interpret the coefficient of a dummy variable in a model with one quantitative regressor.
+
+4. How are different slopes for groups modelled?
+
+5. Describe the tests of parallelism and coincidence of regression lines.
+
+6. Explain the Chow test.
+
+7. How is a one-way ANOVA expressed as a regression?
+
+8. Explain piecewise linear regression using indicator variables.
+
+### Numerical and conceptual questions {.unnumbered}
+
+Answers are given at the end of the chapter.
+
+1. A model $\hat y=2.1+0.015x+0.4D$ is fitted, with $D=1$ for drip irrigation. Write the lines for flood and drip, and predict yield at $x=100$ for both.
+
+2. How many dummies are needed for 5 agro-climatic zones? For 12 months?
+
+3. In $\hat y=3+0.02x+0.5D+0.004xD$, find the slope and intercept for $D=0$ and $D=1$.
+
+4. Separate regressions for two periods gave $SS_{Res,1}=12$ ($n_1=15$) and $SS_{Res,2}=18$ ($n_2=20$); the pooled regression gave $SS_{Res}=45$; $p=2$. Apply the Chow test.
+
+5. For a piecewise line $\hat y=2+0.03x-0.025(x-120)D$, find the slope before and after 120.
+
+6. Why is $\beta_2-\beta_3$ in @eq-dum-three the difference between Uma and Kanchana?
+
+### Important formulae {.unnumbered}
+
+Parallel lines with one dummy:
+
+$$
+y=\beta_0+\beta_1x+\beta_2D+\varepsilon
+$$
+
+Separate lines:
+
+$$
+y=\beta_0+\beta_1x+\beta_2D+\beta_3xD+\varepsilon
+$$
+
+Chow test:
+
+$$
+F=\frac{[SS_{Res}-SS_{Res,1}-SS_{Res,2}]/p}{(SS_{Res,1}+SS_{Res,2})/(n_1+n_2-2p)}
+$$
+
+Piecewise linear model:
+
+$$
+y=\beta_0+\beta_1x+\beta_2(x-t)D+\varepsilon,\qquad D=1\text{ if }x>t
+$$
+
+### Quick revision {.unnumbered}
+
+-   Qualitative factor with $c$ levels → $c-1$ dummies + intercept.
+-   Dummy alone → shifts intercept (parallel lines); dummy × $x$ → changes slope.
+-   Nested models → test parallelism, then equal intercepts (coincidence).
+-   Chow test → structural stability between two groups or periods.
+-   ANOVA and ANCOVA are regressions on dummies.
+
+### Answers to fill in the blanks {.unnumbered}
+
+::: {.answer-key}
+`1.` Indicator (dummy) `2.` $c-1$ `3.` Reference (base) `4.` Dummy variable trap `5.` Parallel `6.` Products (interactions) `7.` Chow `8.` $c-1$ `9.` $(x-t)D$ `10.` Logistic
+:::
+
+### Solutions to numerical and conceptual questions {.unnumbered}
+
+1.  Flood: $\hat y=2.1+0.015x$; drip: $\hat y=2.5+0.015x$. At $x=100$: 3.6 and 4.0 t/ha.
+
+2.  4 dummies for 5 zones; 11 for 12 months.
+
+3.  $D=0$: intercept 3, slope 0.02; $D=1$: intercept 3.5, slope 0.024.
+
+4.  By @eq-dum-chow, $F=\dfrac{(45-12-18)/2}{30/31}=7.75>F_{0.05}(2,31)\approx3.30$; the relationship differs between periods.
+
+5.  Before 120: slope 0.03; after: $0.03-0.025=0.005$.
+
+6.  Uma mean $=\beta_0+\beta_1x+\beta_2$ and Kanchana mean $=\beta_0+\beta_1x+\beta_3$; their difference is $\beta_2-\beta_3$ at every $x$.

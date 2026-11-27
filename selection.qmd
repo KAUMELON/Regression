@@ -1,0 +1,301 @@
+# Selection of Variables and Model Building {#sec-selection}
+
+```{r}
+#| include: false
+library(knitr)
+f3 <- function(x, d = 3) formatC(x, format = "f", digits = d)
+pd <- read.csv("csv/paddy.csv")
+cand <- c("N", "P", "K", "OC", "rain", "Zn")
+n <- nrow(pd); SST <- sum((pd$yield - mean(pd$yield))^2)
+full <- lm(reformulate(cand, "yield"), data = pd); s2full <- sigma(full)^2
+res <- list()
+for (k in 1:6) for (cmb in combn(cand, k, simplify = FALSE)) {
+  f <- lm(reformulate(cmb, "yield"), data = pd); p <- k + 1; sse <- deviance(f)
+  h <- hatvalues(f)
+  res[[length(res) + 1]] <- data.frame(vars = paste(cmb, collapse = ", "), p = p,
+    R2 = 1 - sse / SST, R2a = 1 - (sse / (n - p)) / (SST / (n - 1)), MS = sse / (n - p),
+    Cp = sse / s2full - (n - 2 * p), AIC = AIC(f), BIC = BIC(f),
+    PRESS = sum((resid(f) / (1 - h))^2))
+}
+allr <- do.call(rbind, res)
+best <- do.call(rbind, lapply(split(allr, allr$p), function(d) d[which.min(d$Cp), ]))
+fwd <- step(lm(yield ~ 1, data = pd), scope = reformulate(cand, "yield"), direction = "forward", trace = 0)
+bwd <- step(full, direction = "backward", trace = 0)
+stw <- step(lm(yield ~ 1, data = pd), scope = reformulate(cand, "yield"), direction = "both", trace = 0)
+```
+
+In many studies a large number of candidate regressors is available: a yield forecasting study may record a dozen weather variables at several crop stages, and a farm survey may record dozens of inputs. Including all of them is rarely wise. The problem of **variable selection** is to find a subset that explains the response adequately while remaining simple, stable and interpretable [@Montgomery2021; @Draper1998; @Chatterjee2012].
+
+## Why not include every variable?
+
+Let the true model be $\mathbf y=\mathbf X_1\boldsymbol\beta_1+\mathbf X_2\boldsymbol\beta_2+\boldsymbol\varepsilon$.
+
+-   **Omitting relevant variables** (fitting only $\mathbf X_1$): $E(\hat{\boldsymbol\beta}_1)=\boldsymbol\beta_1+(\mathbf X_1'\mathbf X_1)^{-1}\mathbf X_1'\mathbf X_2\boldsymbol\beta_2$, so the estimates are **biased** unless $\mathbf X_1'\mathbf X_2=\mathbf 0$, and $MS_{Res}$ overestimates $\sigma^2$. On the other hand, the variances of the retained estimates are smaller.
+-   **Including irrelevant variables** ($\boldsymbol\beta_2=\mathbf 0$ but $\mathbf X_2$ fitted): estimates remain unbiased, but their variances increase (especially if $\mathbf X_2$ is correlated with $\mathbf X_1$), and prediction variance increases.
+
+Variable selection is therefore a trade-off between **bias** (too few variables) and **variance** (too many). In addition, a simpler model is cheaper to use (fewer variables to measure) and easier to explain.
+
+## Criteria for evaluating subset models
+
+Let a subset model have $p$ parameters (including the intercept) and residual sum of squares $SS_{Res}(p)$.
+
+1.  **Coefficient of determination** $R_p^2=1-SS_{Res}(p)/SS_T$. It always increases with $p$, so it is used to see where additional variables stop giving worthwhile increases.
+2.  **Adjusted $R^2$** $\bar R_p^2=1-\frac{n-1}{n-p}(1-R_p^2)$. Choose the subset with maximum $\bar R^2$, equivalently minimum $MS_{Res}(p)=SS_{Res}(p)/(n-p)$.
+3.  **Mallows' $C_p$** [@Mallows1973]: an estimate of the standardized total mean squared error of prediction,
+
+    $$C_p=\frac{SS_{Res}(p)}{\hat\sigma^2}-(n-2p),$$ {#eq-sel-cp}
+
+    where $\hat\sigma^2$ is $MS_{Res}$ from the model with all candidate variables. For a model with negligible bias, $E(C_p)\approx p$. Good subsets have small $C_p$ close to $p$; a plot of $C_p$ against $p$ with the line $C_p=p$ is helpful.
+4.  **Akaike and Bayesian information criteria** [@Akaike1974]:
+
+    $$AIC=n\ln\left(\frac{SS_{Res}}n\right)+2p,\qquad BIC=n\ln\left(\frac{SS_{Res}}n\right)+p\ln n,$$ {#eq-sel-aic}
+
+    (up to additive constants). Smaller is better. BIC penalizes extra parameters more heavily and tends to choose smaller models.
+5.  **PRESS** (@sec-res-press): leave-one-out prediction error. Choose the subset with small PRESS, i.e. large $R^2_{\text{prediction}}$.
+
+## All possible regressions
+
+With $k$ candidate variables there are $2^k-1$ subset models (63 for $k=6$, over a million for $k=20$). For moderate $k$ all of them can be fitted and compared by the criteria above; efficient algorithms (such as branch-and-bound "leaps") find the best subsets of each size without fitting every model.
+
+::: {#exm-sel-all}
+The paddy data (`csv/paddy.csv`, $n=30$) contain six candidate regressors: N, P, K (kg/ha), soil organic carbon OC (%), seasonal rainfall (mm) and DTPA zinc (ppm). Find the best subset of each size by all possible regressions.
+
+**Solution**
+
+All $2^6-1=63$ models were fitted. @tbl-sel-best shows the model with smallest $C_p$ for each size, with $\hat\sigma^2=`r f3(s2full)`$ from the full model.
+
+```{r}
+#| echo: false
+#| label: tbl-sel-best
+#| tbl-cap: "Best subset of each size from all possible regressions"
+bt <- best; bt[, 3:9] <- lapply(bt[, 3:9], f3)
+names(bt) <- c("Variables", "$p$", "$R^2$", "$\\bar R^2$", "$MS_{Res}$", "$C_p$", "AIC", "BIC", "PRESS")
+kable(bt, align = "lcccccccc", escape = FALSE, row.names = FALSE)
+```
+
+```{r}
+#| echo: false
+ib <- best$vars[which.min(best$Cp)]; pb <- best$p[which.min(best$Cp)]
+```
+
+The criteria do not all point to the same model, which is common in practice. $C_p$ is smallest for {`r ib`} ($C_p=`r f3(min(best$Cp))`$, close to $p=`r pb`$), and BIC also prefers {`r allr$vars[which.min(allr$BIC)]`}. AIC is smallest for {`r allr$vars[which.min(allr$AIC)]`}, and $\bar R^2$ is largest for {`r allr$vars[which.max(allr$R2a)]`}, although the differences among the models with four to six parameters are small. PRESS is smallest for {`r allr$vars[which.min(allr$PRESS)]`}, a reminder that farm 17 (@sec-influence) makes prediction from N-heavy models unreliable. Rainfall and zinc contribute at most marginally (the gain in $\bar R^2$ from rainfall is in the third decimal), N and P appear in every good subset, and whether to keep K and OC is a matter of judgement and agronomic knowledge.
+:::
+
+## Stepwise-type procedures
+
+When $k$ is large, sequential methods examine only a small number of subsets. Each uses a partial $F$ statistic (@sec-inf-glh) for a single variable,
+
+$$F=\frac{SS_R(x_j\mid\text{other variables in the model})}{MS_{Res}},$$
+
+or equivalently $t^2$, compared with a cut-off $F_{IN}$ (to enter) or $F_{OUT}$ (to remove), often 4 (roughly 5% significance) or a chosen $\alpha$.
+
+### Forward selection
+
+1.  Start with no regressors (intercept only).
+2.  For each variable not in the model, compute the partial $F$ for adding it. The first variable chosen is the one with the largest simple correlation with $y$.
+3.  If the largest partial $F$ exceeds $F_{IN}$, add that variable; otherwise stop.
+4.  Repeat step 2–3 with the enlarged model.
+
+A variable once entered is never removed, even if it becomes redundant later.
+
+### Backward elimination
+
+1.  Start with all $k$ candidate variables.
+2.  Compute the partial $F$ (or $t^2$) for each variable as if it were the last to enter.
+3.  If the smallest partial $F$ is less than $F_{OUT}$, remove that variable; otherwise stop.
+4.  Refit the reduced model and repeat.
+
+Backward elimination considers each variable in the presence of all others, which is an advantage when variables act jointly, but it cannot be started if $k\ge n$.
+
+### Stepwise regression
+
+Stepwise regression (Efroymson's algorithm [@Efroymson1960]) is forward selection with a check at each step: after a variable is added, all variables already in the model are re-examined by their partial $F$ and any with $F<F_{OUT}$ is removed. A variable that entered early may thus be dropped when later variables make it redundant. $F_{IN}\ge F_{OUT}$ is required to prevent cycling.
+
+### Stagewise regression
+
+In **forward stagewise regression** the coefficients are not re-estimated jointly. At each stage:
+
+1.  Compute the residuals of the current model (initially $y_i-\bar y$).
+2.  Find the candidate variable most highly correlated with the current residuals.
+3.  Regress the residuals on that variable and add the fitted contribution to the model.
+4.  Repeat with the new residuals until no variable is significantly correlated with them.
+
+Each stage explains part of what is left unexplained. Because earlier coefficients are not adjusted when later variables enter, stagewise estimates are not least squares estimates (unless the regressors are orthogonal), and the method is mainly of historical interest; its modern small-step version underlies the lasso and boosting.
+
+::: {#exm-sel-step}
+Apply forward selection, backward elimination and stepwise regression to the paddy data, using AIC as the criterion.
+
+**Solution**
+
+-   Forward selection: `r paste(attr(terms(fwd), "term.labels"), collapse = ", ")`.
+-   Backward elimination: `r paste(attr(terms(bwd), "term.labels"), collapse = ", ")`.
+-   Stepwise: `r paste(attr(terms(stw), "term.labels"), collapse = ", ")`.
+
+The three AIC-based procedures arrive at the subset with the smallest AIC in @tbl-sel-best. With strongly correlated candidates they often do not agree, and none is guaranteed to find the best subset of any size.
+:::
+
+## Cautions in variable selection
+
+-   Automatic procedures are aids to judgement, not substitutes for it. Variables that subject-matter knowledge says must be present (for example, the treatment of interest) should be forced into the model.
+-   The $F$ and $t$ values, $p$-values and $R^2$ of the selected model are **optimistic**, because the same data were used to choose the model. Confidence intervals are too narrow.
+-   Selected models are unstable: a slightly different sample may select different variables, especially under multicollinearity.
+-   Different procedures and criteria may select different models; several "good" subsets usually exist, and all should be examined for residual patterns, influence and interpretability.
+-   Where possible, **validate** the chosen model on new data or by data splitting (fit on one part, evaluate prediction on the other).
+
+## R practical
+
+```{r}
+#| echo: true
+pd   <- read.csv("csv/paddy.csv")
+full <- lm(yield ~ N + P + K + OC + rain + Zn, data = pd)
+null <- lm(yield ~ 1, data = pd)
+
+# Partial F tests for adding / dropping single variables
+add1(null, scope = ~ N + P + K + OC + rain + Zn, test = "F")
+drop1(full, test = "F")
+
+# Forward, backward, stepwise (AIC criterion; use k = log(n) for BIC)
+step(null, scope = formula(full), direction = "forward",  trace = 0)
+step(full, direction = "backward", trace = 0)
+step(null, scope = formula(full), direction = "both",     trace = 0)
+
+# Mallows Cp for a chosen subset
+s2 <- sigma(full)^2; sub <- lm(yield ~ N + P + K + OC, data = pd)
+deviance(sub) / s2 - (nrow(pd) - 2 * length(coef(sub)))
+```
+
+```{r}
+#| echo: true
+# Forward stagewise regression (illustration)
+r <- pd$yield - mean(pd$yield); X <- pd[, c("N", "P", "K", "OC", "rain", "Zn")]
+for (stage in 1:4) {
+  cr <- sapply(X, function(x) cor(x, r))
+  j  <- names(which.max(abs(cr)))
+  f  <- lm(r ~ X[[j]])
+  cat("Stage", stage, ": enter", j, " slope =", round(coef(f)[2], 4), "\n")
+  r  <- resid(f)
+}
+```
+
+::: {.callout-caution title="Historical Insights"}
+**From hand computation to Cp**
+
+Before computers, adding a variable to a regression meant inverting a larger matrix by hand, so economists and agricultural statisticians developed sequential methods that added one variable at a time. M. A. Efroymson's stepwise algorithm (1960) was among the first statistical programs written for a digital computer [@Efroymson1960]. Colin Mallows introduced $C_p$ in a talk in 1964, publishing it only in 1973 [@Mallows1973], and Hirotugu Akaike's information criterion (1974) [@Akaike1974] gave model selection a foundation in information theory.
+:::
+
+::: {.callout-tip title="Quotes to Inspire"}
+**"Everything should be made as simple as possible, but not simpler."**\
+**- Attributed to Albert Einstein**
+:::
+
+## Chapter Summary
+
+### Fill in the blanks {.unnumbered}
+
+Answers are given at the end of the chapter.
+
+1. Omitting relevant variables makes the estimates __________.
+
+2. Including irrelevant variables increases the __________ of the estimates.
+
+3. Mallows' $C_p=$ __________.
+
+4. For a model with negligible bias, $C_p$ is close to __________.
+
+5. Maximizing adjusted $R^2$ is equivalent to minimizing __________.
+
+6. With $k$ candidate variables there are __________ possible subset models.
+
+7. In forward selection, a variable once entered is __________ removed.
+
+8. Stepwise regression is forward selection with a __________ step at each stage.
+
+9. In stagewise regression, each new variable is fitted to the current __________.
+
+10. __________ penalizes additional parameters more heavily than AIC.
+
+### Short-answer questions {.unnumbered}
+
+1. Discuss the consequences of omitting relevant variables and of including irrelevant ones.
+
+2. Describe the criteria used to compare subset regression models.
+
+3. Explain Mallows' $C_p$ and its use.
+
+4. Describe the method of all possible regressions.
+
+5. Explain forward selection with its stopping rule.
+
+6. Explain backward elimination.
+
+7. Explain stepwise regression and how it differs from forward selection.
+
+8. What is stagewise regression? How does it differ from stepwise regression?
+
+9. State the cautions to be observed in automatic variable selection.
+
+10. Why are $p$-values of a selected model optimistic?
+
+### Numerical and conceptual questions {.unnumbered}
+
+Answers are given at the end of the chapter.
+
+1. With $n=25$ and $\hat\sigma^2=4.0$ from the full model, a subset with $p=4$ has $SS_{Res}=92$. Find $C_p$ and comment.
+
+2. How many subset models are possible with 8 candidate variables?
+
+3. Two models have $SS_{Res}=120$ ($p=3$) and $SS_{Res}=112$ ($p=5$) with $n=40$. Compare them by AIC and BIC.
+
+4. In forward selection, the partial $F$ values for adding $x_3$, $x_4$, $x_5$ are 6.2, 2.1 and 3.5 with $F_{IN}=4$. What happens?
+
+5. In backward elimination, the partial $F$ values are 15.4, 3.2, 0.8 and 7.1 with $F_{OUT}=4$. Which variable is removed first?
+
+6. A subset has $R^2=0.80$ with $p=4$ and another $R^2=0.81$ with $p=7$; $n=20$. Compare their adjusted $R^2$.
+
+### Important formulae {.unnumbered}
+
+Mallows' $C_p$:
+
+$$
+C_p=\frac{SS_{Res}(p)}{\hat\sigma^2}-(n-2p)
+$$
+
+Information criteria:
+
+$$
+AIC=n\ln\frac{SS_{Res}}n+2p,\qquad BIC=n\ln\frac{SS_{Res}}n+p\ln n
+$$
+
+Partial $F$ for entry or removal:
+
+$$
+F=\frac{SS_R(x_j\mid\text{others})}{MS_{Res}}
+$$
+
+### Quick revision {.unnumbered}
+
+-   Too few variables → bias; too many → variance.
+-   Criteria → $\bar R^2$, $MS_{Res}$, $C_p\approx p$, AIC, BIC, PRESS.
+-   All possible regressions → $2^k-1$ models.
+-   Forward (add), backward (remove), stepwise (add and re-check), stagewise (fit residuals).
+-   Use judgement; validate; selected-model $p$-values are optimistic.
+
+### Answers to fill in the blanks {.unnumbered}
+
+::: {.answer-key}
+`1.` Biased `2.` Variance `3.` $SS_{Res}(p)/\hat\sigma^2-(n-2p)$ `4.` $p$ `5.` $MS_{Res}$ `6.` $2^k-1$ `7.` Never `8.` Removal (backward check) `9.` Residuals `10.` BIC
+:::
+
+### Solutions to numerical and conceptual questions {.unnumbered}
+
+1.  By @eq-sel-cp, $C_p=92/4-(25-8)=23-17=6>p=4$: the subset shows some bias.
+
+2.  $2^8-1=255$.
+
+3.  AIC: $40\ln3+6=49.94$ vs $40\ln2.8+10=51.18$; BIC: $40\ln3+3\ln40=55.01$ vs $40\ln2.8+5\ln40=59.63$. The smaller model is preferred by both.
+
+4.  $x_3$ ($F=6.2>4$) enters; then partial $F$ values are recomputed for $x_4$ and $x_5$.
+
+5.  The variable with $F=0.8$ (smallest and below 4) is removed first.
+
+6.  $\bar R^2=1-\frac{19}{16}(0.20)=0.7625$ vs $1-\frac{19}{13}(0.19)=0.7223$; the smaller model is better.

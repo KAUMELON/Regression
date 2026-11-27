@@ -1,0 +1,1613 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.6.42">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>4&nbsp; Multiple Linear Regression in Matrix Form – REGRESSION ANALYSIS</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./mleGaussMarkov.html" rel="next">
+<link href="./simpleReg.html" rel="prev">
+<link href="./images/cover.png" rel="icon" type="image/png">
+<script src="site_libs/quarto-html/quarto.js"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-2f5df379a58b258e96c21c0638c20c03.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-b53751a350365c71b6c909e95f209ed1.css" rel="prefetch" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-8f359c8961032c77232987adfa63b820.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-ebf8a89725ddd43957fe38c8055a2064.min.css" rel="prefetch" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>
+/* Natural column widths for short data tables; retain local mobile scrolling. */
+main table.compact-data-table {
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+  margin-inline: auto;
+  table-layout: auto;
+}
+main table.compact-data-table th,
+main table.compact-data-table td {
+  padding: 0.4em 1em;
+  vertical-align: middle;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+</style>
+<script>
+// kable HTML cells retain $...$ delimiters; Pandoc's normal prose uses \(...\).
+// Support both without changing the table data, markup, or print rendering.
+window.MathJax = {
+  tex: {
+    inlineMath: { "[+]": [["$", "$"]] },
+    processEscapes: true
+  }
+};
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<meta property="og:title" content="4&nbsp; Multiple Linear Regression in Matrix Form – REGRESSION ANALYSIS">
+<meta property="og:description" content="">
+<meta property="og:image" content="https://kaumelon.github.io/Regression/images/cover.png">
+<meta property="og:site_name" content="REGRESSION ANALYSIS">
+<meta property="og:image:alt" content="Regression Analysis">
+<meta property="og:image:height" content="1200">
+<meta property="og:image:width" content="900">
+<meta name="twitter:title" content="4&nbsp; Multiple Linear Regression in Matrix Form – REGRESSION ANALYSIS">
+<meta name="twitter:description" content="">
+<meta name="twitter:image" content="https://kaumelon.github.io/Regression/images/cover.png">
+<meta name="twitter:image:alt" content="Regression Analysis">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image-height" content="1200">
+<meta name="twitter:image-width" content="900">
+</head>
+
+<body class="nav-sidebar floating">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./multipleReg.html">The General Linear Model</a></li><li class="breadcrumb-item"><a href="./multipleReg.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Multiple Linear Regression in Matrix Form</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      <img src="./images/cover.png" alt="" class="sidebar-logo py-0 d-lg-inline d-none">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">REGRESSION ANALYSIS</a> 
+        <div class="sidebar-tools-main tools-wide">
+    <a href="https://github.com/KAUMELON/Regression" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./preface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Foundations</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction to Regression Analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./correlation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Correlation Analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./simpleReg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Simple Linear Regression</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">The General Linear Model</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./multipleReg.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Multiple Linear Regression in Matrix Form</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./mleGaussMarkov.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Maximum Likelihood Estimation and the Gauss–Markov Theorem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./standardized.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Standardized Regression Coefficients</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Hypothesis Testing, Confidence Regions and Goodness of Fit</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Diagnostics and Remedies</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./residuals.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Residual Analysis and Model Adequacy Checking</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./influence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Diagnostics for Leverage and Influence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./autocorrelation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Autocorrelated Errors</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./multicollinearity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Multicollinearity</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./wlsBoxcox.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Heteroscedasticity, Weighted Least Squares and Transformations</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Extending the Model</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./polynomial.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Polynomial Regression, Orthogonal Polynomials and Optimum Doses</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./dummy.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Indicator (Dummy) Variables</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./selection.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Selection of Variables and Model Building</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./robust.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Least Median of Squares and Robust Regression</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./nonlinear.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Nonlinear Regression</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix_matrix.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Matrix Results Used in Regression</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix_practicals.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">R Practicals</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix_syllabus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Syllabus Coverage</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#the-model-and-its-assumptions" id="toc-the-model-and-its-assumptions" class="nav-link active" data-scroll-target="#the-model-and-its-assumptions"><span class="header-section-number">4.1</span> The model and its assumptions</a></li>
+  <li><a href="#sec-mlr-ols" id="toc-sec-mlr-ols" class="nav-link" data-scroll-target="#sec-mlr-ols"><span class="header-section-number">4.2</span> Ordinary least squares estimation</a></li>
+  <li><a href="#sec-mlr-hat" id="toc-sec-mlr-hat" class="nav-link" data-scroll-target="#sec-mlr-hat"><span class="header-section-number">4.3</span> Fitted values and the hat matrix</a></li>
+  <li><a href="#sec-mlr-residuals" id="toc-sec-mlr-residuals" class="nav-link" data-scroll-target="#sec-mlr-residuals"><span class="header-section-number">4.4</span> Residuals</a></li>
+  <li><a href="#sec-mlr-props" id="toc-sec-mlr-props" class="nav-link" data-scroll-target="#sec-mlr-props"><span class="header-section-number">4.5</span> Properties of the least squares estimator</a></li>
+  <li><a href="#sec-mlr-sigma" id="toc-sec-mlr-sigma" class="nav-link" data-scroll-target="#sec-mlr-sigma"><span class="header-section-number">4.6</span> Estimation of <span class="math inline">\(\sigma^2\)</span></a></li>
+  <li><a href="#sec-mlr-example" id="toc-sec-mlr-example" class="nav-link" data-scroll-target="#sec-mlr-example"><span class="header-section-number">4.7</span> Example for illustration</a></li>
+  <li><a href="#r-practical" id="toc-r-practical" class="nav-link" data-scroll-target="#r-practical"><span class="header-section-number">4.8</span> R practical</a></li>
+  <li><a href="#chapter-summary" id="toc-chapter-summary" class="nav-link" data-scroll-target="#chapter-summary"><span class="header-section-number">4.9</span> Chapter Summary</a>
+  <ul class="collapse">
+  <li><a href="#fill-in-the-blanks" id="toc-fill-in-the-blanks" class="nav-link" data-scroll-target="#fill-in-the-blanks">Fill in the blanks</a></li>
+  <li><a href="#short-answer-questions" id="toc-short-answer-questions" class="nav-link" data-scroll-target="#short-answer-questions">Short-answer questions</a></li>
+  <li><a href="#numerical-and-conceptual-questions" id="toc-numerical-and-conceptual-questions" class="nav-link" data-scroll-target="#numerical-and-conceptual-questions">Numerical and conceptual questions</a></li>
+  <li><a href="#important-formulae" id="toc-important-formulae" class="nav-link" data-scroll-target="#important-formulae">Important formulae</a></li>
+  <li><a href="#quick-revision" id="toc-quick-revision" class="nav-link" data-scroll-target="#quick-revision">Quick revision</a></li>
+  <li><a href="#answers-to-fill-in-the-blanks" id="toc-answers-to-fill-in-the-blanks" class="nav-link" data-scroll-target="#answers-to-fill-in-the-blanks">Answers to fill in the blanks</a></li>
+  <li><a href="#solutions-to-numerical-and-conceptual-questions" id="toc-solutions-to-numerical-and-conceptual-questions" class="nav-link" data-scroll-target="#solutions-to-numerical-and-conceptual-questions">Solutions to numerical and conceptual questions</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./multipleReg.html">The General Linear Model</a></li><li class="breadcrumb-item"><a href="./multipleReg.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Multiple Linear Regression in Matrix Form</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-multiple" class="quarto-section-identifier"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Multiple Linear Regression in Matrix Form</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>When the response depends on several regressors, the scalar formulae of <a href="simpleReg.html" class="quarto-xref"><span>Chapter 3</span></a> become unwieldy. Matrix notation expresses the whole theory of linear regression in a few compact results that hold for any number of regressors <span class="citation" data-cites="Draper1998 Montgomery2021 Rao1973">(<a href="references.html#ref-Draper1998" role="doc-biblioref">Draper and Smith 1998</a>; <a href="references.html#ref-Montgomery2021" role="doc-biblioref">Montgomery, Peck, and Vining 2021</a>; <a href="references.html#ref-Rao1973" role="doc-biblioref">Rao 1973</a>)</span>. This chapter derives the least squares estimator, introduces the <strong>hat matrix</strong>, studies the residuals, and obtains an unbiased estimator of <span class="math inline">\(\sigma^2\)</span>. The results are illustrated on a small data set with twelve observations and two regressors that is used throughout the book.</p>
+<section id="the-model-and-its-assumptions" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="the-model-and-its-assumptions"><span class="header-section-number">4.1</span> The model and its assumptions</h2>
+<p><span id="eq-mlr-model"><span class="math display">\[\mathbf y=\mathbf X\boldsymbol\beta+\boldsymbol\varepsilon,\qquad E(\boldsymbol\varepsilon)=\mathbf 0,\qquad D(\boldsymbol\varepsilon)=E(\boldsymbol\varepsilon\boldsymbol\varepsilon')=\sigma^2\mathbf I_n \tag{4.1}\]</span></span></p>
+<p>where <span class="math inline">\(\mathbf y\)</span> is <span class="math inline">\(n\times1\)</span>, <span class="math inline">\(\mathbf X\)</span> is <span class="math inline">\(n\times p\)</span> of full column rank <span class="math inline">\(p\)</span>, <span class="math inline">\(\boldsymbol\beta\)</span> is <span class="math inline">\(p\times1\)</span> and <span class="math inline">\(\boldsymbol\varepsilon\)</span> is <span class="math inline">\(n\times1\)</span>. Consequently <span class="math inline">\(E(\mathbf y)=\mathbf X\boldsymbol\beta\)</span> and <span class="math inline">\(D(\mathbf y)=\sigma^2\mathbf I_n\)</span>.</p>
+</section>
+<section id="sec-mlr-ols" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="sec-mlr-ols"><span class="header-section-number">4.2</span> Ordinary least squares estimation</h2>
+<p>The error vector is <span class="math inline">\(\boldsymbol\varepsilon=\mathbf y-\mathbf X\boldsymbol\beta\)</span>. The method of least squares chooses <span class="math inline">\(\boldsymbol\beta\)</span> to minimize the error sum of squares</p>
+<p><span class="math display">\[S(\boldsymbol\beta)=\boldsymbol\varepsilon'\boldsymbol\varepsilon=\sum_{i=1}^n\varepsilon_i^2=(\mathbf y-\mathbf X\boldsymbol\beta)'(\mathbf y-\mathbf X\boldsymbol\beta).\]</span></p>
+<p>Expanding,</p>
+<p><span class="math display">\[\boldsymbol\varepsilon'\boldsymbol\varepsilon=\mathbf y'\mathbf y-\underset{1\times n}{\mathbf y'}\,\underset{n\times p}{\mathbf X}\,\underset{p\times1}{\boldsymbol\beta}-\boldsymbol\beta'\mathbf X'\mathbf y+\boldsymbol\beta'\mathbf X'\mathbf X\boldsymbol\beta.\]</span></p>
+<p>Each of the two middle terms is a scalar (<span class="math inline">\(1\times1\)</span>), and a scalar equals its own transpose, so <span class="math inline">\(\mathbf y'\mathbf X\boldsymbol\beta=(\mathbf y'\mathbf X\boldsymbol\beta)'=\boldsymbol\beta'\mathbf X'\mathbf y\)</span>. Hence</p>
+<p><span id="eq-mlr-sse"><span class="math display">\[\boldsymbol\varepsilon'\boldsymbol\varepsilon=\mathbf y'\mathbf y-2\boldsymbol\beta'\mathbf X'\mathbf y+\boldsymbol\beta'\mathbf X'\mathbf X\boldsymbol\beta. \tag{4.2}\]</span></span></p>
+<p>Using the rules of vector differentiation <span class="math inline">\(\partial(\boldsymbol\beta'\mathbf a)/\partial\boldsymbol\beta=\mathbf a\)</span> and <span class="math inline">\(\partial(\boldsymbol\beta'\mathbf A\boldsymbol\beta)/\partial\boldsymbol\beta=2\mathbf A\boldsymbol\beta\)</span> for symmetric <span class="math inline">\(\mathbf A\)</span> (<a href="appendix_matrix.html" class="quarto-xref"><span>Appendix A</span></a>), differentiate <a href="#eq-mlr-sse" class="quarto-xref">Equation&nbsp;<span>4.2</span></a> with respect to <span class="math inline">\(\boldsymbol\beta\)</span> and equate to zero:</p>
+<p><span class="math display">\[\frac{\partial\,\boldsymbol\varepsilon'\boldsymbol\varepsilon}{\partial\boldsymbol\beta}=-2\mathbf X'\mathbf y+2\mathbf X'\mathbf X\boldsymbol\beta=\mathbf 0.\]</span></p>
+<p>This gives the <strong>normal equations</strong></p>
+<p><span id="eq-mlr-normal"><span class="math display">\[\mathbf X'\mathbf X\hat{\boldsymbol\beta}=\mathbf X'\mathbf y \tag{4.3}\]</span></span></p>
+<p>and, since <span class="math inline">\(\mathbf X\)</span> has full column rank so that <span class="math inline">\(\mathbf X'\mathbf X\)</span> is non-singular, the <strong>ordinary least squares estimator (OLSE)</strong></p>
+<p><span id="eq-mlr-ols"><span class="math display">\[\boxed{\hat{\boldsymbol\beta}=(\mathbf X'\mathbf X)^{-1}\mathbf X'\mathbf y} \tag{4.4}\]</span></span></p>
+<p><u><strong>The solution is a minimum</strong></u></p>
+<p>The matrix of second derivatives is</p>
+<p><span class="math display">\[\frac{\partial^2\,\boldsymbol\varepsilon'\boldsymbol\varepsilon}{\partial\boldsymbol\beta\,\partial\boldsymbol\beta'}=2\mathbf X'\mathbf X.\]</span></p>
+<p>Since <span class="math inline">\(\mathbf X\)</span> is of full rank, <span class="math inline">\(\mathbf X'\mathbf X\)</span> is a <strong>positive definite</strong> matrix: it is symmetric and all its eigenvalues are positive (for any <span class="math inline">\(\mathbf c\neq\mathbf 0\)</span>, <span class="math inline">\(\mathbf c'\mathbf X'\mathbf X\mathbf c=\|\mathbf X\mathbf c\|^2&gt;0\)</span>). Hence <span class="math inline">\(\hat{\boldsymbol\beta}\)</span> minimizes <span class="math inline">\(\boldsymbol\varepsilon'\boldsymbol\varepsilon\)</span>.</p>
+<div class="callout callout-style-default callout-important callout-titled" title="Note">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>For the simple linear regression model, <span class="math inline">\(\mathbf X=[\mathbf 1\ \ \mathbf x]\)</span> and</p>
+<p><span class="math display">\[\mathbf X'\mathbf X=\begin{bmatrix}n&amp;\sum x_i\\\sum x_i&amp;\sum x_i^2\end{bmatrix},\qquad \mathbf X'\mathbf y=\begin{bmatrix}\sum y_i\\\sum x_iy_i\end{bmatrix},\]</span></p>
+<p>so <a href="#eq-mlr-normal" class="quarto-xref">Equation&nbsp;<span>4.3</span></a> reproduces the scalar normal equations <a href="simpleReg.html#eq-slr-normal" class="quarto-xref">Equation&nbsp;<span>3.2</span></a>, and <a href="#eq-mlr-ols" class="quarto-xref">Equation&nbsp;<span>4.4</span></a> reproduces <a href="simpleReg.html#eq-slr-est" class="quarto-xref">Equation&nbsp;<span>3.3</span></a>.</p>
+</div>
+</div>
+</section>
+<section id="sec-mlr-hat" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="sec-mlr-hat"><span class="header-section-number">4.3</span> Fitted values and the hat matrix</h2>
+<p>If <span class="math inline">\(\hat{\boldsymbol\beta}\)</span> is the estimator of <span class="math inline">\(\boldsymbol\beta\)</span> for the model <span class="math inline">\(\mathbf y=\mathbf X\boldsymbol\beta+\boldsymbol\varepsilon\)</span>, the vector of fitted values is</p>
+<p><span id="eq-mlr-fitted"><span class="math display">\[\hat{\mathbf y}=\mathbf X\hat{\boldsymbol\beta}=\mathbf X(\mathbf X'\mathbf X)^{-1}\mathbf X'\mathbf y=\mathbf H\mathbf y, \tag{4.5}\]</span></span></p>
+<p>where</p>
+<p><span id="eq-mlr-hat"><span class="math display">\[\underset{n\times n}{\mathbf H}=\underset{n\times p}{\mathbf X}\ \underset{p\times p}{(\mathbf X'\mathbf X)^{-1}}\ \underset{p\times n}{\mathbf X'} \tag{4.6}\]</span></span></p>
+<p>is called the <strong>hat matrix</strong>, because it “puts the hat on <span class="math inline">\(\mathbf y\)</span>” <span class="citation" data-cites="Hoaglin1978">(<a href="references.html#ref-Hoaglin1978" role="doc-biblioref">Hoaglin and Welsch 1978</a>)</span>. Geometrically, <span class="math inline">\(\mathbf H\)</span> is the orthogonal projection onto the column space of <span class="math inline">\(\mathbf X\)</span>: <span class="math inline">\(\hat{\mathbf y}\)</span> is the point in that space closest to <span class="math inline">\(\mathbf y\)</span>.</p>
+<p><u><strong>Properties of the hat matrix</strong></u></p>
+<ol type="1">
+<li><p><strong>Symmetric:</strong> <span class="math inline">\(\mathbf H'=\left[\mathbf X(\mathbf X'\mathbf X)^{-1}\mathbf X'\right]'=\mathbf X(\mathbf X'\mathbf X)^{-1}\mathbf X'=\mathbf H\)</span>, because <span class="math inline">\((\mathbf X'\mathbf X)^{-1}\)</span> is symmetric.</p></li>
+<li><p><strong>Idempotent:</strong> <span class="math inline">\(\mathbf H\mathbf H=\mathbf X(\mathbf X'\mathbf X)^{-1}\mathbf X'\mathbf X(\mathbf X'\mathbf X)^{-1}\mathbf X'=\mathbf X(\mathbf X'\mathbf X)^{-1}\mathbf X'=\mathbf H\)</span>.</p></li>
+<li><p><strong>Trace equals rank:</strong> using <span class="math inline">\(\operatorname{tr}(\mathbf A\mathbf B)=\operatorname{tr}(\mathbf B\mathbf A)\)</span>, <span class="math display">\[\operatorname{tr}(\mathbf H)=\operatorname{tr}\left[\mathbf X(\mathbf X'\mathbf X)^{-1}\mathbf X'\right]=\operatorname{tr}\left[\underset{p\times n}{\mathbf X'}\underset{n\times p}{\mathbf X}(\mathbf X'\mathbf X)^{-1}\right]=\operatorname{tr}(\mathbf I_p)=p=\operatorname{rank}(\mathbf X).\]</span></p></li>
+<li><p><span class="math inline">\(\mathbf H\mathbf X=\mathbf X\)</span>: projecting a vector already in the column space leaves it unchanged.</p></li>
+<li><p>The diagonal elements satisfy <span class="math inline">\(0\le h_{ii}\le1\)</span> (and <span class="math inline">\(1/n\le h_{ii}\)</span> when the model has an intercept), with <span class="math inline">\(\sum h_{ii}=p\)</span>.</p></li>
+</ol>
+<div class="callout callout-style-default callout-important callout-titled" title="Note">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The <strong>trace</strong> of a square matrix is the sum of its main diagonal elements; it is defined only for square matrices. The trace of a matrix also equals the sum of its eigenvalues. An idempotent matrix has eigenvalues 0 or 1 only, so its trace equals its rank.</p>
+</div>
+</div>
+</section>
+<section id="sec-mlr-residuals" class="level2" data-number="4.4">
+<h2 data-number="4.4" class="anchored" data-anchor-id="sec-mlr-residuals"><span class="header-section-number">4.4</span> Residuals</h2>
+<p>The <strong>residual</strong> is the difference between the observed and fitted values of the study variable:</p>
+<p><span id="eq-mlr-resid"><span class="math display">\[\mathbf e=\mathbf y-\hat{\mathbf y}=\mathbf y-\mathbf X\hat{\boldsymbol\beta}=\mathbf y-\mathbf H\mathbf y=(\mathbf I-\mathbf H)\mathbf y=\bar{\mathbf H}\mathbf y,\qquad \bar{\mathbf H}=\mathbf I-\mathbf H. \tag{4.7}\]</span></span></p>
+<p><u><strong>Properties of <span class="math inline">\(\mathbf I-\mathbf H\)</span></strong></u></p>
+<ol type="1">
+<li><span class="math inline">\(\mathbf I-\mathbf H\)</span> is symmetric.</li>
+<li><span class="math inline">\((\mathbf I-\mathbf H)(\mathbf I-\mathbf H)=\mathbf I-2\mathbf H+\mathbf H\mathbf H=\mathbf I-\mathbf H\)</span>: it is idempotent.</li>
+<li><span class="math inline">\(\operatorname{tr}(\mathbf I-\mathbf H)=\operatorname{tr}(\mathbf I_n)-\operatorname{tr}(\mathbf H)=n-p\)</span>.</li>
+<li><span class="math inline">\((\mathbf I-\mathbf H)\mathbf X=\mathbf X-\mathbf X=\mathbf 0\)</span>, and therefore <span class="math inline">\(\mathbf X'(\mathbf I-\mathbf H)=\mathbf 0\)</span>.</li>
+</ol>
+<p>Property 4 gives <span class="math inline">\(\mathbf X'\mathbf e=\mathbf 0\)</span>: the residuals are orthogonal to every column of <span class="math inline">\(\mathbf X\)</span>. With an intercept, the first column is <span class="math inline">\(\mathbf 1\)</span>, so <span class="math inline">\(\sum e_i=0\)</span>. It also gives a useful expression of the residuals in terms of the unobservable errors:</p>
+<p><span id="eq-mlr-eeps"><span class="math display">\[\mathbf e=(\mathbf I-\mathbf H)\mathbf y=(\mathbf I-\mathbf H)(\mathbf X\boldsymbol\beta+\boldsymbol\varepsilon)=(\mathbf I-\mathbf H)\boldsymbol\varepsilon. \tag{4.8}\]</span></span></p>
+</section>
+<section id="sec-mlr-props" class="level2" data-number="4.5">
+<h2 data-number="4.5" class="anchored" data-anchor-id="sec-mlr-props"><span class="header-section-number">4.5</span> Properties of the least squares estimator</h2>
+<p><u><strong>(i) Estimation error</strong></u></p>
+<p><span id="eq-mlr-error"><span class="math display">\[\begin{aligned}
+\hat{\boldsymbol\beta}-\boldsymbol\beta&amp;=(\mathbf X'\mathbf X)^{-1}\mathbf X'\mathbf y-\boldsymbol\beta\\
+&amp;=(\mathbf X'\mathbf X)^{-1}\mathbf X'(\mathbf X\boldsymbol\beta+\boldsymbol\varepsilon)-\boldsymbol\beta\\
+&amp;=(\mathbf X'\mathbf X)^{-1}\mathbf X'\mathbf X\boldsymbol\beta+(\mathbf X'\mathbf X)^{-1}\mathbf X'\boldsymbol\varepsilon-\boldsymbol\beta\\
+&amp;=(\mathbf X'\mathbf X)^{-1}\mathbf X'\boldsymbol\varepsilon.
+\end{aligned} \tag{4.9}\]</span></span></p>
+<p><u><strong>(ii) Bias</strong></u></p>
+<p><span class="math display">\[E(\hat{\boldsymbol\beta}-\boldsymbol\beta)=(\mathbf X'\mathbf X)^{-1}\mathbf X'E(\boldsymbol\varepsilon)=\mathbf 0.\]</span></p>
+<p>So <span class="math inline">\(\hat{\boldsymbol\beta}\)</span> is an <strong>unbiased</strong> estimator of <span class="math inline">\(\boldsymbol\beta\)</span>. Equivalently, <span class="math inline">\(E(\hat{\boldsymbol\beta})=(\mathbf X'\mathbf X)^{-1}\mathbf X'E(\mathbf y)=(\mathbf X'\mathbf X)^{-1}\mathbf X'\mathbf X\boldsymbol\beta=\boldsymbol\beta\)</span>.</p>
+<p><u><strong>(iii) Covariance matrix</strong></u></p>
+<p><span id="eq-mlr-varb"><span class="math display">\[\begin{aligned}
+V(\hat{\boldsymbol\beta})&amp;=E\left[(\hat{\boldsymbol\beta}-E(\hat{\boldsymbol\beta}))(\hat{\boldsymbol\beta}-E(\hat{\boldsymbol\beta}))'\right]=E\left[(\hat{\boldsymbol\beta}-\boldsymbol\beta)(\hat{\boldsymbol\beta}-\boldsymbol\beta)'\right]\\
+&amp;=E\left[(\mathbf X'\mathbf X)^{-1}\mathbf X'\boldsymbol\varepsilon\boldsymbol\varepsilon'\mathbf X(\mathbf X'\mathbf X)^{-1}\right]\\
+&amp;=(\mathbf X'\mathbf X)^{-1}\mathbf X'E(\boldsymbol\varepsilon\boldsymbol\varepsilon')\mathbf X(\mathbf X'\mathbf X)^{-1}\\
+&amp;=\sigma^2(\mathbf X'\mathbf X)^{-1}\mathbf X'\mathbf I\mathbf X(\mathbf X'\mathbf X)^{-1}\\
+&amp;=\sigma^2(\mathbf X'\mathbf X)^{-1}.
+\end{aligned} \tag{4.10}\]</span></span></p>
+<p>The diagonal elements <span class="math inline">\(\sigma^2C_{jj}\)</span> are the variances of the individual estimates <span class="math inline">\(\hat\beta_j\)</span>, and the off-diagonal elements <span class="math inline">\(\sigma^2C_{ij}\)</span> are their covariances.</p>
+<p><u><strong>(iv) Variance of fitted values and residuals</strong></u></p>
+<p><span id="eq-mlr-vyhat"><span class="math display">\[V(\hat{\mathbf y})=V(\mathbf X\hat{\boldsymbol\beta})=\mathbf XV(\hat{\boldsymbol\beta})\mathbf X'=\sigma^2\mathbf X(\mathbf X'\mathbf X)^{-1}\mathbf X'=\sigma^2\mathbf H, \tag{4.11}\]</span></span></p>
+<p><span id="eq-mlr-ve"><span class="math display">\[V(\mathbf e)=(\mathbf I-\mathbf H)V(\mathbf y)(\mathbf I-\mathbf H)'=\sigma^2(\mathbf I-\mathbf H). \tag{4.12}\]</span></span></p>
+<p>So <span class="math inline">\(V(\hat y_i)=\sigma^2h_{ii}\)</span> and <span class="math inline">\(V(e_i)=\sigma^2(1-h_{ii})\)</span>: residuals do <strong>not</strong> have equal variance even when the errors do, a fact used in <a href="residuals.html" class="quarto-xref"><span>Chapter 8</span></a>.</p>
+</section>
+<section id="sec-mlr-sigma" class="level2" data-number="4.6">
+<h2 data-number="4.6" class="anchored" data-anchor-id="sec-mlr-sigma"><span class="header-section-number">4.6</span> Estimation of <span class="math inline">\(\sigma^2\)</span></h2>
+<p>The principle of least squares cannot be used to estimate <span class="math inline">\(\sigma^2\)</span>, because <span class="math inline">\(\sigma^2\)</span> does not appear in <span class="math inline">\(\boldsymbol\varepsilon'\boldsymbol\varepsilon\)</span>. Since <span class="math inline">\(E(\varepsilon_i^2)=\sigma^2\)</span>, we attempt to estimate <span class="math inline">\(\sigma^2\)</span> from the residuals <span class="math inline">\(e_i\)</span>, which are the observable counterparts of the <span class="math inline">\(\varepsilon_i\)</span>.</p>
+<p>From <a href="#eq-mlr-resid" class="quarto-xref">Equation&nbsp;<span>4.7</span></a>, and because <span class="math inline">\(\mathbf I-\mathbf H\)</span> is symmetric and idempotent,</p>
+<p><span id="eq-mlr-ssres"><span class="math display">\[SS_{Res}=\mathbf e'\mathbf e=\mathbf y'(\mathbf I-\mathbf H)'(\mathbf I-\mathbf H)\mathbf y=\mathbf y'(\mathbf I-\mathbf H)\mathbf y. \tag{4.13}\]</span></span></p>
+<p>Substituting <span class="math inline">\(\mathbf y=\mathbf X\boldsymbol\beta+\boldsymbol\varepsilon\)</span> and using <span class="math inline">\((\mathbf I-\mathbf H)\mathbf X=\mathbf 0\)</span>,</p>
+<p><span class="math display">\[\mathbf e'\mathbf e=(\mathbf X\boldsymbol\beta+\boldsymbol\varepsilon)'(\mathbf I-\mathbf H)(\mathbf X\boldsymbol\beta+\boldsymbol\varepsilon)=\boldsymbol\varepsilon'(\mathbf I-\mathbf H)\boldsymbol\varepsilon.\]</span></p>
+<p>For any symmetric matrix <span class="math inline">\(\mathbf A\)</span>, <span class="math inline">\(E(\boldsymbol\varepsilon'\mathbf A\boldsymbol\varepsilon)=\operatorname{tr}[\mathbf A\,E(\boldsymbol\varepsilon\boldsymbol\varepsilon')]=\sigma^2\operatorname{tr}(\mathbf A)\)</span> when <span class="math inline">\(E(\boldsymbol\varepsilon)=\mathbf 0\)</span>. Therefore</p>
+<p><span class="math display">\[E(SS_{Res})=\sigma^2\operatorname{tr}(\mathbf I-\mathbf H)=\sigma^2(n-p),\qquad\text{i.e.}\qquad E\left[\frac{\mathbf y'(\mathbf I-\mathbf H)\mathbf y}{n-p}\right]=E\left[\frac{SS_{Res}}{n-p}\right]=\sigma^2.\]</span></p>
+<p>Further, if <span class="math inline">\(\boldsymbol\varepsilon\sim N(\mathbf 0,\sigma^2\mathbf I)\)</span>, so that <span class="math inline">\(\mathbf y\sim N(\mathbf X\boldsymbol\beta,\sigma^2\mathbf I)\)</span>, a quadratic form in an idempotent matrix of rank <span class="math inline">\(n-p\)</span> gives</p>
+<p><span id="eq-mlr-chisq"><span class="math display">\[\frac{\mathbf y'(\mathbf I-\mathbf H)\mathbf y}{\sigma^2}\sim\chi^2_{n-p}. \tag{4.14}\]</span></span></p>
+<p>Hence</p>
+<p><span id="eq-mlr-msres"><span class="math display">\[\boxed{\hat\sigma^2=MS_{Res}=\frac{SS_{Res}}{n-p}=s^2} \tag{4.15}\]</span></span></p>
+<p>the <strong>mean sum of squares due to residual</strong>, is the unbiased estimator of <span class="math inline">\(\sigma^2\)</span>. A convenient computing formula is</p>
+<p><span id="eq-mlr-sscomp"><span class="math display">\[SS_{Res}=\mathbf y'\mathbf y-\mathbf y'\mathbf H\mathbf y=\mathbf y'\mathbf y-\mathbf y'\mathbf X(\mathbf X'\mathbf X)^{-1}\mathbf X'\mathbf y=\mathbf y'\mathbf y-\hat{\boldsymbol\beta}'\mathbf X'\mathbf y. \tag{4.16}\]</span></span></p>
+<p>The estimated covariance matrix of <span class="math inline">\(\hat{\boldsymbol\beta}\)</span> is then</p>
+<p><span id="eq-mlr-vhat"><span class="math display">\[\hat V(\hat{\boldsymbol\beta})=s^2(\mathbf X'\mathbf X)^{-1}. \tag{4.17}\]</span></span></p>
+</section>
+<section id="sec-mlr-example" class="level2" data-number="4.7">
+<h2 data-number="4.7" class="anchored" data-anchor-id="sec-mlr-example"><span class="header-section-number">4.7</span> Example for illustration</h2>
+<div id="exm-mlr12" class="theorem example">
+<p><span class="theorem-title"><strong>Example 4.1</strong></span> The data in <a href="#tbl-mlr-data" class="quarto-xref">Table&nbsp;<span>4.1</span></a> (<code>csv/notes12.csv</code>) give a response <span class="math inline">\(y\)</span> and two regressors <span class="math inline">\(x_1\)</span> and <span class="math inline">\(x_2\)</span> for twelve units. Fit the model <span class="math inline">\(y=\beta_0+\beta_1x_1+\beta_2x_2+\varepsilon\)</span> using matrices, and estimate <span class="math inline">\(\sigma^2\)</span> and the covariance matrix of <span class="math inline">\(\hat{\boldsymbol\beta}\)</span>.</p>
+<div class="cell" data-layout-align="center">
+<div id="tbl-mlr-data" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-layout-align="center">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mlr-data-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;4.1: Data for the illustrative example
+</figcaption>
+<div aria-describedby="tbl-mlr-data-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Sl No.</th>
+<th style="text-align: center;">y</th>
+<th style="text-align: center;"><span class="math inline">\(x_1\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(x_2\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">7</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">9</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">8</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">7</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">10</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">9</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">11</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">12</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">11</td>
+<td style="text-align: center;">11</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">15</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">12</td>
+<td style="text-align: center;">14</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">13</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p><strong>Solution</strong></p>
+<p>Step 1: Form <span class="math inline">\(\mathbf y\)</span> and <span class="math inline">\(\mathbf X\)</span>. The first column of <span class="math inline">\(\mathbf X\)</span> is a column of ones for the intercept.</p>
+<p><span class="math display">\[\mathbf y=\begin{bmatrix}2 \\ 3 \\ 2 \\ 7 \\ 6 \\ 8 \\ 10 \\ 7 \\ 8 \\ 12 \\ 11 \\ 14\end{bmatrix},\qquad \mathbf X=\begin{bmatrix}1 &amp; 0 &amp; 2 \\ 1 &amp; 2 &amp; 6 \\ 1 &amp; 2 &amp; 7 \\ 1 &amp; 2 &amp; 5 \\ 1 &amp; 4 &amp; 9 \\ 1 &amp; 4 &amp; 8 \\ 1 &amp; 4 &amp; 7 \\ 1 &amp; 6 &amp; 10 \\ 1 &amp; 6 &amp; 11 \\ 1 &amp; 6 &amp; 9 \\ 1 &amp; 8 &amp; 15 \\ 1 &amp; 8 &amp; 13\end{bmatrix}\]</span></p>
+<p>Step 2: Compute <span class="math inline">\(\mathbf X'\mathbf X\)</span> and <span class="math inline">\(\mathbf X'\mathbf y\)</span>.</p>
+<p><span class="math display">\[\mathbf X'\mathbf X=\begin{bmatrix}n&amp;\sum x_1&amp;\sum x_2\\\sum x_1&amp;\sum x_1^2&amp;\sum x_1x_2\\\sum x_2&amp;\sum x_1x_2&amp;\sum x_2^2\end{bmatrix}=\begin{bmatrix}12 &amp; 52 &amp; 102 \\ 52 &amp; 296 &amp; 536 \\ 102 &amp; 536 &amp; 1004\end{bmatrix},\qquad \mathbf X'\mathbf y=\begin{bmatrix}\sum y\\\sum x_1y\\\sum x_2y\end{bmatrix}=\begin{bmatrix}90 \\ 482 \\ 872\end{bmatrix}\]</span></p>
+<p>Step 3: Invert <span class="math inline">\(\mathbf X'\mathbf X\)</span> (<span class="math inline">\(|\mathbf X'\mathbf X|=10144\)</span>):</p>
+<p><span class="math display">\[(\mathbf X'\mathbf X)^{-1}=\begin{bmatrix}0.9748 &amp; 0.2429 &amp; -0.2287 \\ 0.2429 &amp; 0.1621 &amp; -0.1112 \\ -0.2287 &amp; -0.1112 &amp; 0.0836\end{bmatrix}\]</span></p>
+<p>Step 4: The least squares estimates, by <a href="#eq-mlr-ols" class="quarto-xref">Equation&nbsp;<span>4.4</span></a>:</p>
+<p><span class="math display">\[\hat{\boldsymbol\beta}=(\mathbf X'\mathbf X)^{-1}\mathbf X'\mathbf y=\begin{bmatrix}0.9748 &amp; 0.2429 &amp; -0.2287 \\ 0.2429 &amp; 0.1621 &amp; -0.1112 \\ -0.2287 &amp; -0.1112 &amp; 0.0836\end{bmatrix}\begin{bmatrix}90 \\ 482 \\ 872\end{bmatrix}=\begin{bmatrix}5.375 \\ 3.012 \\ -1.285\end{bmatrix}\]</span></p>
+<p>The fitted equation is <span class="math inline">\(\hat y=5.375+3.012x_1-1.285x_2\)</span>.</p>
+<p>Step 5: Residual sum of squares, by <a href="#eq-mlr-sscomp" class="quarto-xref">Equation&nbsp;<span>4.16</span></a>, with <span class="math inline">\(\mathbf y'\mathbf y=\sum y_i^2=840\)</span>:</p>
+<p><span class="math display">\[SS_{Res}=\mathbf y'\mathbf y-\hat{\boldsymbol\beta}'\mathbf X'\mathbf y=840-\begin{bmatrix}5.375&amp;3.012&amp;-1.285\end{bmatrix}\begin{bmatrix}90 \\ 482 \\ 872\end{bmatrix}=840-814.541=25.459.\]</span></p>
+<p>Step 6: Estimate of <span class="math inline">\(\sigma^2\)</span>, by <a href="#eq-mlr-msres" class="quarto-xref">Equation&nbsp;<span>4.15</span></a>:</p>
+<p><span class="math display">\[s^2=\frac{SS_{Res}}{n-p}=\frac{25.459}{12-3}=2.829.\]</span></p>
+<p>Step 7: Estimated covariance matrix of <span class="math inline">\(\hat{\boldsymbol\beta}\)</span>, by <a href="#eq-mlr-vhat" class="quarto-xref">Equation&nbsp;<span>4.17</span></a>:</p>
+<p><span class="math display">\[\hat V(\hat{\boldsymbol\beta})=s^2(\mathbf X'\mathbf X)^{-1}=2.829\begin{bmatrix}0.9748 &amp; 0.2429 &amp; -0.2287 \\ 0.2429 &amp; 0.1621 &amp; -0.1112 \\ -0.2287 &amp; -0.1112 &amp; 0.0836\end{bmatrix}=\begin{bmatrix}2.7574 &amp; 0.6871 &amp; -0.6470 \\ 0.6871 &amp; 0.4584 &amp; -0.3146 \\ -0.6470 &amp; -0.3146 &amp; 0.2365\end{bmatrix}\]</span></p>
+<p>The standard errors are the square roots of the diagonal: <span class="math inline">\(SE(\hat\beta_0)=1.6605\)</span>, <span class="math inline">\(SE(\hat\beta_1)=0.6771\)</span> and <span class="math inline">\(SE(\hat\beta_2)=0.4863\)</span>.</p>
+<p>As a check, the hat matrix has trace <span class="math inline">\(\operatorname{tr}(\mathbf H)=3.000=p\)</span>, and the residuals <span class="math inline">\(\mathbf e=(\mathbf I-\mathbf H)\mathbf y\)</span> sum to 0.000.</p>
+</div>
+<div class="callout callout-style-default callout-important callout-titled" title="Note">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>In the regression of <span class="math inline">\(y\)</span> on <span class="math inline">\(x_1\)</span> alone, <span class="math inline">\(x_1\)</span> has a positive effect, and <span class="math inline">\(x_2\)</span> is also positively correlated with <span class="math inline">\(y\)</span> (0.712). Yet in the joint model the coefficient of <span class="math inline">\(x_2\)</span> is negative. Each coefficient in a multiple regression is a <strong>partial</strong> effect: the change in mean <span class="math inline">\(y\)</span> per unit change in <span class="math inline">\(x_j\)</span> <em>when the other regressors are held fixed</em>. Because <span class="math inline">\(x_1\)</span> and <span class="math inline">\(x_2\)</span> are strongly correlated (0.955), the partial and simple effects can differ even in sign.</p>
+</div>
+</div>
+</section>
+<section id="r-practical" class="level2" data-number="4.8">
+<h2 data-number="4.8" class="anchored" data-anchor-id="r-practical"><span class="header-section-number">4.8</span> R practical</h2>
+<p><u><strong>Fitting with <code>lm()</code></strong></u></p>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>d12 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"csv/notes12.csv"</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>rlg <span class="ot">&lt;-</span> <span class="fu">lm</span>(y <span class="sc">~</span> x1 <span class="sc">+</span> x2, <span class="at">data =</span> d12)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(rlg)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; 
+#&gt; Call:
+#&gt; lm(formula = y ~ x1 + x2, data = d12)
+#&gt; 
+#&gt; Residuals:
+#&gt;     Min      1Q  Median      3Q     Max 
+#&gt; -3.5915 -0.7157  0.1349  0.9562  2.0284 
+#&gt; 
+#&gt; Coefficients:
+#&gt;             Estimate Std. Error t value Pr(&gt;|t|)   
+#&gt; (Intercept)   5.3754     1.6605   3.237   0.0102 * 
+#&gt; x1            3.0118     0.6771   4.448   0.0016 **
+#&gt; x2           -1.2855     0.4863  -2.643   0.0268 * 
+#&gt; ---
+#&gt; Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+#&gt; 
+#&gt; Residual standard error: 1.682 on 9 degrees of freedom
+#&gt; Multiple R-squared:  0.8457, Adjusted R-squared:  0.8114 
+#&gt; F-statistic: 24.66 on 2 and 9 DF,  p-value: 0.0002226</code></pre>
+</div>
+</div>
+<p><u><strong>Scatter plots</strong></u></p>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(d12<span class="sc">$</span>x1, d12<span class="sc">$</span>y, <span class="at">xlab =</span> <span class="st">"x1"</span>, <span class="at">ylab =</span> <span class="st">"y"</span>, <span class="at">pch =</span> <span class="dv">19</span>)   <span class="co"># one pair</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">pairs</span>(d12, <span class="at">pch =</span> <span class="dv">19</span>, <span class="at">col =</span> <span class="st">"darkgreen"</span>)                    <span class="co"># all pairs</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div id="fig-mlr-scatter-1" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-mlr-scatter-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="multipleReg_files/figure-html/fig-mlr-scatter-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mlr-scatter-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4.1: Scatter plot matrix of the illustrative data
+</figcaption>
+</figure>
+</div>
+</div>
+<div class="cell-output-display">
+<div id="fig-mlr-scatter-2" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-mlr-scatter-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="multipleReg_files/figure-html/fig-mlr-scatter-2.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mlr-scatter-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4.2: Scatter plot matrix of the illustrative data
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p><u><strong>The same results by matrix algebra</strong></u></p>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>y <span class="ot">&lt;-</span> d12<span class="sc">$</span>y</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>X <span class="ot">&lt;-</span> <span class="fu">cbind</span>(<span class="dv">1</span>, d12<span class="sc">$</span>x1, d12<span class="sc">$</span>x2)            <span class="co"># or model.matrix(rlg)</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>XtX  <span class="ot">&lt;-</span> <span class="fu">t</span>(X) <span class="sc">%*%</span> X</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>XtXi <span class="ot">&lt;-</span> <span class="fu">solve</span>(XtX)</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>b    <span class="ot">&lt;-</span> XtXi <span class="sc">%*%</span> <span class="fu">t</span>(X) <span class="sc">%*%</span> y              <span class="co"># beta-hat</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>H    <span class="ot">&lt;-</span> X <span class="sc">%*%</span> XtXi <span class="sc">%*%</span> <span class="fu">t</span>(X)              <span class="co"># hat matrix</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>e    <span class="ot">&lt;-</span> (<span class="fu">diag</span>(<span class="dv">12</span>) <span class="sc">-</span> H) <span class="sc">%*%</span> y             <span class="co"># residuals</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>SSres <span class="ot">&lt;-</span> <span class="fu">sum</span>(e<span class="sc">^</span><span class="dv">2</span>); s2 <span class="ot">&lt;-</span> SSres <span class="sc">/</span> (<span class="dv">12</span> <span class="sc">-</span> <span class="dv">3</span>)</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(b, <span class="dv">4</span>); SSres; s2</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt;         [,1]
+#&gt; [1,]  5.3754
+#&gt; [2,]  3.0118
+#&gt; [3,] -1.2855</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; [1] 25.45899</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; [1] 2.828777</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(s2 <span class="sc">*</span> XtXi, <span class="dv">4</span>)                      <span class="co"># same as vcov(rlg)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt;         [,1]    [,2]    [,3]
+#&gt; [1,]  2.7574  0.6871 -0.6470
+#&gt; [2,]  0.6871  0.4584 -0.3146
+#&gt; [3,] -0.6470 -0.3146  0.2365</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(<span class="fu">diag</span>(H))                             <span class="co"># trace = p = 3</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; [1] 3</code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled" title="Exercise">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Exercise
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Write the nitrogen–yield data of <a href="simpleReg.html#exm-slr" class="quarto-xref">Example&nbsp;<span>3.1</span></a> in matrix–vector form (<span class="math inline">\(\mathbf y\)</span>, <span class="math inline">\(\mathbf X\)</span> with a column of ones), compute <span class="math inline">\(\mathbf X'\mathbf X\)</span>, <span class="math inline">\(\mathbf X'\mathbf y\)</span>, <span class="math inline">\((\mathbf X'\mathbf X)^{-1}\)</span>, <span class="math inline">\(\hat{\boldsymbol\beta}\)</span>, <span class="math inline">\(SS_{Res}\)</span>, <span class="math inline">\(s^2\)</span> and <span class="math inline">\(\hat V(\hat{\boldsymbol\beta})\)</span>, and verify that they agree with the scalar results of <a href="simpleReg.html" class="quarto-xref"><span>Chapter 3</span></a>. (Solution: Question 10 of the chapter summary.)</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-caution callout-titled" title="Historical Insights">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Historical Insights
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Matrices enter statistics</strong></p>
+<p>Although Gauss solved his normal equations by systematic elimination in 1809, matrix notation was not used in regression until the 1930s. A. C. Aitken, a New Zealand mathematician famous for his prodigious mental arithmetic, wrote the least squares problem as <span class="math inline">\(\mathbf y=\mathbf X\boldsymbol\beta+\boldsymbol\varepsilon\)</span> and derived the generalized least squares estimator <span class="math inline">\((\mathbf X'\mathbf V^{-1}\mathbf X)^{-1}\mathbf X'\mathbf V^{-1}\mathbf y\)</span> in 1935 <span class="citation" data-cites="Aitken1935">(<a href="references.html#ref-Aitken1935" role="doc-biblioref">Aitken 1935</a>)</span>. The compact notation made it possible to state results such as <span class="math inline">\(V(\hat{\boldsymbol\beta})=\sigma^2(\mathbf X'\mathbf X)^{-1}\)</span> once for any number of regressors, and later made regression ideally suited to the digital computer.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled" title="Quotes to Inspire">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Quotes to Inspire
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>“The purpose of computing is insight, not numbers.”</strong><br>
+<strong>- Richard Hamming</strong></p>
+</div>
+</div>
+</section>
+<section id="chapter-summary" class="level2" data-number="4.9">
+<h2 data-number="4.9" class="anchored" data-anchor-id="chapter-summary"><span class="header-section-number">4.9</span> Chapter Summary</h2>
+<section id="fill-in-the-blanks" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="fill-in-the-blanks">Fill in the blanks</h3>
+<p>Answers are given at the end of the chapter.</p>
+<ol type="1">
+<li><p>The normal equations in matrix form are __________.</p></li>
+<li><p>The ordinary least squares estimator is <span class="math inline">\(\hat{\boldsymbol\beta}=\)</span> __________.</p></li>
+<li><p>The matrix of second derivatives of <span class="math inline">\(\boldsymbol\varepsilon'\boldsymbol\varepsilon\)</span> is <span class="math inline">\(2\mathbf X'\mathbf X\)</span>, which is positive __________.</p></li>
+<li><p>The hat matrix is <span class="math inline">\(\mathbf H=\)</span> __________.</p></li>
+<li><p>A matrix <span class="math inline">\(\mathbf A\)</span> with <span class="math inline">\(\mathbf A\mathbf A=\mathbf A\)</span> is called __________.</p></li>
+<li><p><span class="math inline">\(\operatorname{tr}(\mathbf H)=\)</span> __________ and <span class="math inline">\(\operatorname{tr}(\mathbf I-\mathbf H)=\)</span> __________.</p></li>
+<li><p>The covariance matrix of <span class="math inline">\(\hat{\boldsymbol\beta}\)</span> is __________.</p></li>
+<li><p><span class="math inline">\(V(\hat{\mathbf y})=\)</span> __________ and <span class="math inline">\(V(\mathbf e)=\)</span> __________.</p></li>
+<li><p>Under normality, <span class="math inline">\(SS_{Res}/\sigma^2\)</span> follows a __________ distribution with __________ degrees of freedom.</p></li>
+<li><p>In <a href="#exm-mlr12" class="quarto-xref">Example&nbsp;<span>4.1</span></a>, <span class="math inline">\(s^2=\)</span> __________.</p></li>
+</ol>
+</section>
+<section id="short-answer-questions" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="short-answer-questions">Short-answer questions</h3>
+<ol type="1">
+<li><p>Derive the normal equations of multiple regression in matrix form.</p></li>
+<li><p>Why is <span class="math inline">\(\mathbf y'\mathbf X\boldsymbol\beta=\boldsymbol\beta'\mathbf X'\mathbf y\)</span>?</p></li>
+<li><p>Show that the least squares solution minimizes <span class="math inline">\(\boldsymbol\varepsilon'\boldsymbol\varepsilon\)</span>.</p></li>
+<li><p>Define the hat matrix and prove that it is symmetric and idempotent.</p></li>
+<li><p>Prove that <span class="math inline">\(\operatorname{tr}(\mathbf H)=p\)</span>.</p></li>
+<li><p>Show that <span class="math inline">\(\mathbf e=(\mathbf I-\mathbf H)\boldsymbol\varepsilon\)</span>.</p></li>
+<li><p>Prove that <span class="math inline">\(\hat{\boldsymbol\beta}\)</span> is unbiased and find its covariance matrix.</p></li>
+<li><p>Why can least squares not be used to estimate <span class="math inline">\(\sigma^2\)</span>?</p></li>
+<li><p>Prove that <span class="math inline">\(MS_{Res}\)</span> is an unbiased estimator of <span class="math inline">\(\sigma^2\)</span>.</p></li>
+<li><p>Explain why a coefficient in multiple regression may differ in sign from the corresponding simple correlation.</p></li>
+</ol>
+</section>
+<section id="numerical-and-conceptual-questions" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="numerical-and-conceptual-questions">Numerical and conceptual questions</h3>
+<p>Answers are given at the end of the chapter.</p>
+<ol type="1">
+<li><p>A model with intercept and three regressors is fitted to 25 observations. Give the orders of <span class="math inline">\(\mathbf X\)</span>, <span class="math inline">\(\mathbf X'\mathbf X\)</span>, <span class="math inline">\(\mathbf H\)</span> and <span class="math inline">\(\hat{\boldsymbol\beta}\)</span>.</p></li>
+<li><p>For Question 1, find <span class="math inline">\(\operatorname{tr}(\mathbf H)\)</span> and the average hat value.</p></li>
+<li><p>Given <span class="math inline">\(\mathbf X'\mathbf X=\begin{bmatrix}4&amp;8\\8&amp;20\end{bmatrix}\)</span> and <span class="math inline">\(\mathbf X'\mathbf y=\begin{bmatrix}12\\28\end{bmatrix}\)</span>, find <span class="math inline">\(\hat{\boldsymbol\beta}\)</span>.</p></li>
+<li><p>For Question 3, if <span class="math inline">\(\mathbf y'\mathbf y=40\)</span> and <span class="math inline">\(n=4\)</span>, find <span class="math inline">\(SS_{Res}\)</span> and <span class="math inline">\(s^2\)</span>.</p></li>
+<li><p>For Questions 3 and 4, find <span class="math inline">\(\hat V(\hat{\boldsymbol\beta})\)</span>.</p></li>
+<li><p>Show that <span class="math inline">\(\mathbf H\mathbf 1=\mathbf 1\)</span> when the model contains an intercept.</p></li>
+<li><p>If <span class="math inline">\(\mathbf A\)</span> is idempotent, show that <span class="math inline">\(\mathbf I-\mathbf A\)</span> is idempotent.</p></li>
+<li><p>A <span class="math inline">\(3\times3\)</span> idempotent matrix has trace 2. What is its rank?</p></li>
+<li><p>Using <a href="#exm-mlr12" class="quarto-xref">Example&nbsp;<span>4.1</span></a>, predict <span class="math inline">\(y\)</span> at <span class="math inline">\(x_1=5\)</span>, <span class="math inline">\(x_2=8\)</span>.</p></li>
+<li><p>Solve the exercise: express the nitrogen data of <a href="simpleReg.html#exm-slr" class="quarto-xref">Example&nbsp;<span>3.1</span></a> in matrix form and fit the line.</p></li>
+</ol>
+</section>
+<section id="important-formulae" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="important-formulae">Important formulae</h3>
+<p>Normal equations and OLS estimator:</p>
+<p><span class="math display">\[
+\mathbf X'\mathbf X\hat{\boldsymbol\beta}=\mathbf X'\mathbf y,\qquad\hat{\boldsymbol\beta}=(\mathbf X'\mathbf X)^{-1}\mathbf X'\mathbf y
+\]</span></p>
+<p>Hat matrix and fitted values:</p>
+<p><span class="math display">\[
+\mathbf H=\mathbf X(\mathbf X'\mathbf X)^{-1}\mathbf X',\qquad\hat{\mathbf y}=\mathbf H\mathbf y
+\]</span></p>
+<p>Residuals:</p>
+<p><span class="math display">\[
+\mathbf e=(\mathbf I-\mathbf H)\mathbf y=(\mathbf I-\mathbf H)\boldsymbol\varepsilon
+\]</span></p>
+<p>Moments of the estimator:</p>
+<p><span class="math display">\[
+E(\hat{\boldsymbol\beta})=\boldsymbol\beta,\qquad V(\hat{\boldsymbol\beta})=\sigma^2(\mathbf X'\mathbf X)^{-1}
+\]</span></p>
+<p>Variances of fitted values and residuals:</p>
+<p><span class="math display">\[
+V(\hat{\mathbf y})=\sigma^2\mathbf H,\qquad V(\mathbf e)=\sigma^2(\mathbf I-\mathbf H)
+\]</span></p>
+<p>Residual sum of squares and estimate of <span class="math inline">\(\sigma^2\)</span>:</p>
+<p><span class="math display">\[
+SS_{Res}=\mathbf y'\mathbf y-\hat{\boldsymbol\beta}'\mathbf X'\mathbf y,\qquad s^2=\frac{SS_{Res}}{n-p}
+\]</span></p>
+</section>
+<section id="quick-revision" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="quick-revision">Quick revision</h3>
+<ul>
+<li>Minimize <span class="math inline">\((\mathbf y-\mathbf X\boldsymbol\beta)'(\mathbf y-\mathbf X\boldsymbol\beta)\)</span> → <span class="math inline">\(\hat{\boldsymbol\beta}=(\mathbf X'\mathbf X)^{-1}\mathbf X'\mathbf y\)</span>.</li>
+<li><span class="math inline">\(2\mathbf X'\mathbf X\)</span> positive definite → the solution is a minimum.</li>
+<li><span class="math inline">\(\mathbf H\)</span> → symmetric, idempotent, trace <span class="math inline">\(p\)</span>, projects <span class="math inline">\(\mathbf y\)</span> onto the column space of <span class="math inline">\(\mathbf X\)</span>.</li>
+<li><span class="math inline">\(\mathbf I-\mathbf H\)</span> → symmetric, idempotent, trace <span class="math inline">\(n-p\)</span>, <span class="math inline">\((\mathbf I-\mathbf H)\mathbf X=\mathbf 0\)</span>.</li>
+<li><span class="math inline">\(\hat{\boldsymbol\beta}-\boldsymbol\beta=(\mathbf X'\mathbf X)^{-1}\mathbf X'\boldsymbol\varepsilon\)</span> → unbiased, covariance <span class="math inline">\(\sigma^2(\mathbf X'\mathbf X)^{-1}\)</span>.</li>
+<li><span class="math inline">\(E(\mathbf e'\mathbf e)=(n-p)\sigma^2\)</span> → <span class="math inline">\(s^2=SS_{Res}/(n-p)\)</span> is unbiased.</li>
+<li>Residuals have unequal variances <span class="math inline">\(\sigma^2(1-h_{ii})\)</span>.</li>
+</ul>
+</section>
+<section id="answers-to-fill-in-the-blanks" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="answers-to-fill-in-the-blanks">Answers to fill in the blanks</h3>
+<div class="answer-key">
+<p><code>1.</code> <span class="math inline">\(\mathbf X'\mathbf X\hat{\boldsymbol\beta}=\mathbf X'\mathbf y\)</span> <code>2.</code> <span class="math inline">\((\mathbf X'\mathbf X)^{-1}\mathbf X'\mathbf y\)</span> <code>3.</code> Definite <code>4.</code> <span class="math inline">\(\mathbf X(\mathbf X'\mathbf X)^{-1}\mathbf X'\)</span> <code>5.</code> Idempotent <code>6.</code> <span class="math inline">\(p\)</span>; <span class="math inline">\(n-p\)</span> <code>7.</code> <span class="math inline">\(\sigma^2(\mathbf X'\mathbf X)^{-1}\)</span> <code>8.</code> <span class="math inline">\(\sigma^2\mathbf H\)</span>; <span class="math inline">\(\sigma^2(\mathbf I-\mathbf H)\)</span> <code>9.</code> Chi-square; <span class="math inline">\(n-p\)</span> <code>10.</code> 2.829</p>
+</div>
+</section>
+<section id="solutions-to-numerical-and-conceptual-questions" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="solutions-to-numerical-and-conceptual-questions">Solutions to numerical and conceptual questions</h3>
+<ol type="1">
+<li><p><span class="math inline">\(\mathbf X\)</span>: <span class="math inline">\(25\times4\)</span>; <span class="math inline">\(\mathbf X'\mathbf X\)</span>: <span class="math inline">\(4\times4\)</span>; <span class="math inline">\(\mathbf H\)</span>: <span class="math inline">\(25\times25\)</span>; <span class="math inline">\(\hat{\boldsymbol\beta}\)</span>: <span class="math inline">\(4\times1\)</span>.</p></li>
+<li><p><span class="math inline">\(\operatorname{tr}(\mathbf H)=p=4\)</span>; average hat value <span class="math inline">\(=4/25=0.16\)</span>.</p></li>
+<li><p><span class="math inline">\(|\mathbf X'\mathbf X|=16\)</span>, <span class="math inline">\((\mathbf X'\mathbf X)^{-1}=\frac1{16}\begin{bmatrix}20&amp;-8\\-8&amp;4\end{bmatrix}\)</span>; by <a href="#eq-mlr-ols" class="quarto-xref">Equation&nbsp;<span>4.4</span></a>, <span class="math inline">\(\hat{\boldsymbol\beta}=\frac1{16}\begin{bmatrix}240-224\\-96+112\end{bmatrix}=\begin{bmatrix}1\\1\end{bmatrix}\)</span>.</p></li>
+<li><p>By <a href="#eq-mlr-sscomp" class="quarto-xref">Equation&nbsp;<span>4.16</span></a>, <span class="math inline">\(SS_{Res}=40-(1\times12+1\times28)=0\)</span>, so <span class="math inline">\(s^2=0\)</span>: the fit is exact.</p></li>
+<li><p><span class="math inline">\(\hat V(\hat{\boldsymbol\beta})=s^2(\mathbf X'\mathbf X)^{-1}=\mathbf 0\)</span> since <span class="math inline">\(s^2=0\)</span>.</p></li>
+<li><p><span class="math inline">\(\mathbf 1\)</span> is the first column of <span class="math inline">\(\mathbf X\)</span>, and <span class="math inline">\(\mathbf H\mathbf X=\mathbf X\)</span>, so <span class="math inline">\(\mathbf H\mathbf 1=\mathbf 1\)</span>.</p></li>
+<li><p><span class="math inline">\((\mathbf I-\mathbf A)^2=\mathbf I-2\mathbf A+\mathbf A^2=\mathbf I-2\mathbf A+\mathbf A=\mathbf I-\mathbf A\)</span>.</p></li>
+<li><p>Rank <span class="math inline">\(=\)</span> trace <span class="math inline">\(=2\)</span>.</p></li>
+<li><p><span class="math inline">\(\hat y=5.375+3.012(5)-1.285(8)=10.151\)</span>.</p></li>
+<li><p><span class="math inline">\(\mathbf X'\mathbf X=\begin{bmatrix}10 &amp; 900 \\ 900 &amp; 114000\end{bmatrix}\)</span>, <span class="math inline">\(\mathbf X'\mathbf y=\begin{bmatrix}43.9 \\ 4520.0\end{bmatrix}\)</span>, <span class="math inline">\((\mathbf X'\mathbf X)^{-1}=\begin{bmatrix}0.345455 &amp; -0.002727 \\ -0.002727 &amp; 0.000030\end{bmatrix}\)</span>, <span class="math inline">\(\hat{\boldsymbol\beta}=\begin{bmatrix}2.83818 \\ 0.01724\end{bmatrix}\)</span>, <span class="math inline">\(SS_{Res}=202.57-202.5319=0.0381\)</span>, <span class="math inline">\(s^2=0.00476\)</span> and <span class="math inline">\(\hat V(\hat{\boldsymbol\beta})=\begin{bmatrix}0.0016435 &amp; -0.0000130 \\ -0.0000130 &amp; 0.0000001\end{bmatrix}\)</span>, the same as <a href="simpleReg.html#exm-slr" class="quarto-xref">Example&nbsp;<span>3.1</span></a>.</p></li>
+</ol>
+
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list" style="display: none">
+<div id="ref-Aitken1935" class="csl-entry" role="listitem">
+Aitken, A. C. 1935. <span>“On Least Squares and Linear Combination of Observations.”</span> <em>Proceedings of the Royal Society of Edinburgh</em> 55: 42–48. <a href="https://doi.org/10.1017/S0370164600014346">https://doi.org/10.1017/S0370164600014346</a>.
+</div>
+<div id="ref-Draper1998" class="csl-entry" role="listitem">
+Draper, Norman R., and Harry Smith. 1998. <em>Applied Regression Analysis</em>. 3rd ed. New York: John Wiley &amp; Sons.
+</div>
+<div id="ref-Hoaglin1978" class="csl-entry" role="listitem">
+Hoaglin, David C., and Roy E. Welsch. 1978. <span>“The Hat Matrix in Regression and ANOVA.”</span> <em>The American Statistician</em> 32 (1): 17–22. <a href="https://doi.org/10.1080/00031305.1978.10479237">https://doi.org/10.1080/00031305.1978.10479237</a>.
+</div>
+<div id="ref-Montgomery2021" class="csl-entry" role="listitem">
+Montgomery, Douglas C., Elizabeth A. Peck, and G. Geoffrey Vining. 2021. <em>Introduction to Linear Regression Analysis</em>. 6th ed. Hoboken, NJ: John Wiley &amp; Sons.
+</div>
+<div id="ref-Rao1973" class="csl-entry" role="listitem">
+Rao, C. Radhakrishna. 1973. <em>Linear Statistical Inference and Its Applications</em>. 2nd ed. New York: John Wiley &amp; Sons.
+</div>
+</div>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const disableStylesheet = (stylesheets) => {
+    for (let i=0; i < stylesheets.length; i++) {
+      const stylesheet = stylesheets[i];
+      stylesheet.rel = 'prefetch';
+    }
+  }
+  const enableStylesheet = (stylesheets) => {
+    for (let i=0; i < stylesheets.length; i++) {
+      const stylesheet = stylesheets[i];
+      stylesheet.rel = 'stylesheet';
+    }
+  }
+  const manageTransitions = (selector, allowTransitions) => {
+    const els = window.document.querySelectorAll(selector);
+    for (let i=0; i < els.length; i++) {
+      const el = els[i];
+      if (allowTransitions) {
+        el.classList.remove('notransition');
+      } else {
+        el.classList.add('notransition');
+      }
+    }
+  }
+  const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+    const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+    const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+    let newTheme = '';
+    if(darkModeDefault) {
+      newTheme = isAlternate ? baseTheme : alternateTheme;
+    } else {
+      newTheme = isAlternate ? alternateTheme : baseTheme;
+    }
+    const changeGiscusTheme = () => {
+      // From: https://github.com/giscus/giscus/issues/336
+      const sendMessage = (message) => {
+        const iframe = document.querySelector('iframe.giscus-frame');
+        if (!iframe) return;
+        iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+      }
+      sendMessage({
+        setConfig: {
+          theme: newTheme
+        }
+      });
+    }
+    const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+    if (isGiscussLoaded) {
+      changeGiscusTheme();
+    }
+  }
+  const toggleColorMode = (alternate) => {
+    // Switch the stylesheets
+    const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+    manageTransitions('#quarto-margin-sidebar .nav-link', false);
+    if (alternate) {
+      enableStylesheet(alternateStylesheets);
+      for (const sheetNode of alternateStylesheets) {
+        if (sheetNode.id === "quarto-bootstrap") {
+          toggleBodyColorMode(sheetNode);
+        }
+      }
+    } else {
+      disableStylesheet(alternateStylesheets);
+      toggleBodyColorPrimary();
+    }
+    manageTransitions('#quarto-margin-sidebar .nav-link', true);
+    // Switch the toggles
+    const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+    for (let i=0; i < toggles.length; i++) {
+      const toggle = toggles[i];
+      if (toggle) {
+        if (alternate) {
+          toggle.classList.add("alternate");     
+        } else {
+          toggle.classList.remove("alternate");
+        }
+      }
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455)
+    if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+      manageTransitions("body", false);
+      window.scrollTo(0, 1);
+      setTimeout(() => {
+        window.scrollTo(0, 0);
+        manageTransitions("body", true);
+      }, 40);  
+    }
+  }
+  const isFileUrl = () => { 
+    return window.location.protocol === 'file:';
+  }
+  const hasAlternateSentinel = () => {  
+    let styleSentinel = getColorSchemeSentinel();
+    if (styleSentinel !== null) {
+      return styleSentinel === "alternate";
+    } else {
+      return false;
+    }
+  }
+  const setStyleSentinel = (alternate) => {
+    const value = alternate ? "alternate" : "default";
+    if (!isFileUrl()) {
+      window.localStorage.setItem("quarto-color-scheme", value);
+    } else {
+      localAlternateSentinel = value;
+    }
+  }
+  const getColorSchemeSentinel = () => {
+    if (!isFileUrl()) {
+      const storageValue = window.localStorage.getItem("quarto-color-scheme");
+      return storageValue != null ? storageValue : localAlternateSentinel;
+    } else {
+      return localAlternateSentinel;
+    }
+  }
+  const darkModeDefault = false;
+  let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+  // Dark / light mode switch
+  window.quartoToggleColorScheme = () => {
+    // Read the current dark / light value 
+    let toAlternate = !hasAlternateSentinel();
+    toggleColorMode(toAlternate);
+    setStyleSentinel(toAlternate);
+    toggleGiscusIfUsed(toAlternate, darkModeDefault);
+  };
+  // Ensure there is a toggle, if there isn't float one in the top right
+  if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+    const a = window.document.createElement('a');
+    a.classList.add('top-right');
+    a.classList.add('quarto-color-scheme-toggle');
+    a.href = "";
+    a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+    const i = window.document.createElement("i");
+    i.classList.add('bi');
+    a.appendChild(i);
+    window.document.body.appendChild(a);
+  }
+  // Switch to dark mode if need be
+  if (hasAlternateSentinel()) {
+    toggleColorMode(true);
+  } else {
+    toggleColorMode(false);
+  }
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp("https:\/\/kaumelon\.github\.io\/Regression\/");
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./simpleReg.html" class="pagination-link" aria-label="Simple Linear Regression">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Simple Linear Regression</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./mleGaussMarkov.html" class="pagination-link" aria-label="Maximum Likelihood Estimation and the Gauss–Markov Theorem">
+        <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Maximum Likelihood Estimation and the Gauss–Markov Theorem</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Published by PAPAYA publishing division of <a href="https://www.statoberry.com/papaya"><img src="./images/statoberry.png" class="img-fluid" style="width: auto; height: 35px; padding-left: 10px; padding-right: 10px; margin-bottom:5px;"></a></p>
+</div>   
+    <div class="nav-footer-center">
+<p><a href="https://www.statoberry.com/papaya"><img src="./images/papayalogo.png" class="img-fluid" style="width: auto; height: 90px; padding-left: 10px; padding-right: 10px; margin-bottom:5px;"></a></p>
+</div>
+    <div class="nav-footer-right">
+<p>Licenced under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC-BY-NC-ND 4.0 Int License</a> <a href="http://creativecommons.org/licenses/by-nc-nd/4.0/"><img src="./images/cclogo.png" class="img-fluid" style="width: auto; height: 35px; padding-left: 10px; padding-right: 10px; margin-bottom:5px;"></a> Built with <a href="https://quarto.org/">Quarto</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

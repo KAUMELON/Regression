@@ -1,0 +1,350 @@
+# Autocorrelated Errors {#sec-autocorrelation}
+
+```{r}
+#| include: false
+library(knitr)
+f3 <- function(x, d = 3) formatC(x, format = "f", digits = d)
+cc <- read.csv("csv/coconut.csv")
+f0 <- lm(nuts ~ rainfall, data = cc)
+e <- resid(f0); n <- length(e)
+dw <- sum(diff(e)^2) / sum(e^2)
+rho1 <- sum(e[-1] * e[-n]) / sum(e^2)
+# Cochrane-Orcutt iterations
+co <- function(rho) {
+  ys <- cc$nuts[-1] - rho * cc$nuts[-n]; xs <- cc$rainfall[-1] - rho * cc$rainfall[-n]
+  lm(ys ~ xs)
+}
+rho <- rho1; hist <- c()
+for (it in 1:20) {
+  ft <- co(rho); b0 <- coef(ft)[1] / (1 - rho); b1 <- coef(ft)[2]
+  u <- cc$nuts - b0 - b1 * cc$rainfall
+  rnew <- sum(u[-1] * u[-n]) / sum(u[-n]^2)
+  hist <- rbind(hist, c(it, rho, b0, b1))
+  if (abs(rnew - rho) < 1e-5) break
+  rho <- rnew
+}
+fco <- co(rho); eco <- resid(fco); dwco <- sum(diff(eco)^2) / sum(eco^2)
+```
+
+One of the assumptions of @sec-intro-assumptions is that the errors are uncorrelated, $Cov(\varepsilon_i,\varepsilon_j)=0$ for $i\neq j$. This assumption is often violated when the data are collected in sequence over time (**time series** data: annual yields, monthly prices, daily weather) or over space (adjacent field plots). Correlation between errors in successive observations is called **autocorrelation** or **serial correlation** [@Montgomery2021; @Gujarati2009; @Koutsoyiannis1977].
+
+## Sources of autocorrelation
+
+-   **Omitted variables** that themselves change slowly over time, such as technology, irrigation development or price trends. Their effect enters the error and makes successive errors similar. This is the most common cause in agricultural time series.
+-   **Wrong functional form**, such as fitting a straight line to a curved trend, which produces runs of residuals of the same sign.
+-   **Inertia** in economic and biological systems: a good year for coconut palms affects the nut set of the next year.
+-   **Spatial correlation**: neighbouring plots share soil fertility, so plot errors are correlated in the direction of the fertility gradient.
+-   **Data manipulation**: interpolation, smoothing or averaging of time series.
+
+## The first order autoregressive error model
+
+The simplest and most widely used model for autocorrelated errors is
+
+$$y_t=\beta_0+\beta_1x_t+\varepsilon_t,\qquad \varepsilon_t=\rho\,\varepsilon_{t-1}+a_t,\qquad |\rho|<1,$$ {#eq-ac-ar1}
+
+where $a_t\sim\text{iid }N(0,\sigma_a^2)$ and $\rho$ is the **autocorrelation coefficient**. Then
+
+$$E(\varepsilon_t)=0,\qquad V(\varepsilon_t)=\frac{\sigma_a^2}{1-\rho^2},\qquad Cov(\varepsilon_t,\varepsilon_{t-s})=\rho^s\frac{\sigma_a^2}{1-\rho^2},\qquad Corr(\varepsilon_t,\varepsilon_{t-s})=\rho^s.$$
+
+The covariance matrix of $\boldsymbol\varepsilon$ is $\sigma^2\mathbf V$ with $V_{ts}=\rho^{|t-s|}$, not $\sigma^2\mathbf I$.
+
+## Consequences of autocorrelation for OLS
+
+1.  The OLS estimators remain **unbiased** (unbiasedness needs only $E(\boldsymbol\varepsilon)=\mathbf 0$), but they are **no longer BLUE**: the Gauss–Markov conditions fail.
+2.  The true covariance matrix is $V(\hat{\boldsymbol\beta})=\sigma^2(\mathbf X'\mathbf X)^{-1}\mathbf X'\mathbf V\mathbf X(\mathbf X'\mathbf X)^{-1}$, not $\sigma^2(\mathbf X'\mathbf X)^{-1}$. With positive autocorrelation and a trending regressor, the usual formula **underestimates** the standard errors.
+3.  $MS_{Res}$ underestimates $\sigma^2$, so $t$ and $F$ statistics are inflated, confidence intervals are too narrow, and regressors appear significant when they are not (**spurious regression**).
+4.  $R^2$ is often misleadingly high.
+
+## Detecting autocorrelation
+
+[**Graphical methods**]{.underline}
+
+Plot the residuals $e_t$ against time $t$. With positive autocorrelation, residuals tend to be followed by residuals of the same sign, producing long runs above and below zero. With negative autocorrelation, residuals alternate in sign. A plot of $e_t$ against $e_{t-1}$ shows a positive or negative trend.
+
+[**Runs test**]{.underline}
+
+Count the number of runs (sequences of residuals of the same sign). Too few runs indicate positive autocorrelation; too many indicate negative autocorrelation. For $n_1$ positive and $n_2$ negative residuals, the number of runs $R$ has mean $\frac{2n_1n_2}{n_1+n_2}+1$ under randomness.
+
+### The Durbin–Watson test {#sec-ac-dw}
+
+Durbin and Watson [@Durbin1950] proposed the statistic
+
+$$d=\frac{\sum_{t=2}^n(e_t-e_{t-1})^2}{\sum_{t=1}^ne_t^2}$$ {#eq-ac-dw}
+
+for testing $H_0:\rho=0$ against $H_1:\rho>0$ in the model @eq-ac-ar1. Expanding the numerator,
+
+$$d=\frac{\sum e_t^2+\sum e_{t-1}^2-2\sum e_te_{t-1}}{\sum e_t^2}\approx2(1-\hat\rho),\qquad \hat\rho=\frac{\sum_{t=2}^ne_te_{t-1}}{\sum_{t=1}^ne_t^2}.$$ {#eq-ac-dwrho}
+
+Since $-1\le\hat\rho\le1$, $0\le d\le4$:
+
+-   $d\approx2$: no autocorrelation ($\hat\rho\approx0$);
+-   $d\to0$: strong positive autocorrelation ($\hat\rho\to1$);
+-   $d\to4$: strong negative autocorrelation ($\hat\rho\to-1$).
+
+The exact distribution of $d$ depends on $\mathbf X$, but Durbin and Watson showed that it lies between two bounding distributions with critical values $d_L$ and $d_U$ that depend only on $n$, the number of regressors $k$ and $\alpha$. The decision rule is:
+
+: Durbin–Watson decision rule {#tbl-ac-dwrule .bordered}
+
+| Value of $d$ | Decision |
+|:---|:---|
+| $0<d<d_L$ | Reject $H_0$: positive autocorrelation |
+| $d_L\le d\le d_U$ | Inconclusive |
+| $d_U<d<4-d_U$ | Do not reject $H_0$: no autocorrelation |
+| $4-d_U\le d\le4-d_L$ | Inconclusive |
+| $4-d_L<d<4$ | Reject $H_0$: negative autocorrelation |
+
+: Selected 5% critical values of the Durbin–Watson statistic {#tbl-ac-dwtab .bordered}
+
+| $n$ | $k=1$: $d_L$ | $k=1$: $d_U$ | $k=2$: $d_L$ | $k=2$: $d_U$ | $k=3$: $d_L$ | $k=3$: $d_U$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| 15 | 1.08 | 1.36 | 0.95 | 1.54 | 0.82 | 1.75 |
+| 20 | 1.20 | 1.41 | 1.10 | 1.54 | 1.00 | 1.68 |
+| 25 | 1.29 | 1.45 | 1.21 | 1.55 | 1.12 | 1.66 |
+| 30 | 1.35 | 1.49 | 1.28 | 1.57 | 1.21 | 1.65 |
+| 40 | 1.44 | 1.54 | 1.39 | 1.60 | 1.34 | 1.66 |
+| 50 | 1.50 | 1.59 | 1.46 | 1.63 | 1.42 | 1.67 |
+
+[**Limitations of the Durbin–Watson test**]{.underline}
+
+-   It has an inconclusive region (modern software computes exact $p$-values, removing this problem).
+-   It tests only first order autocorrelation.
+-   The model must contain an intercept, and it is invalid when a lagged dependent variable ($y_{t-1}$) is a regressor; Durbin's $h$ test or the **Breusch–Godfrey** LM test is then used.
+
+::: {#exm-ac-dw}
+Annual coconut yield (nuts/palm) and rainfall (mm) at a research station for 1995–2024 are in `csv/coconut.csv`. Fit the regression of yield on rainfall and test for autocorrelation.
+
+**Solution**
+
+The OLS fit is $\widehat{\text{nuts}}=`r f3(coef(f0)[1])`+`r f3(coef(f0)[2],5)`\,\text{rainfall}$ with $R^2=`r f3(summary(f0)$r.squared)`$. From the residuals, $\sum(e_t-e_{t-1})^2=`r f3(sum(diff(e)^2))`$ and $\sum e_t^2=`r f3(sum(e^2))`$, so by @eq-ac-dw
+
+$$d=\frac{`r f3(sum(diff(e)^2))`}{`r f3(sum(e^2))`}=`r f3(dw)`,\qquad \hat\rho=`r f3(rho1)`.$$
+
+With $n=30$, $k=1$, $d_L=1.35$ and $d_U=1.49$ at 5%. Since $d=`r f3(dw)`<d_L$, $H_0$ is rejected: the errors are positively autocorrelated. The time plot of residuals (@fig-ac-plot) shows long runs of positive and negative residuals.
+:::
+
+```{r}
+#| echo: false
+#| label: fig-ac-plot
+#| fig-cap: "OLS residuals of coconut yield on rainfall: (a) against year, (b) against the previous residual"
+#| fig-width: 9
+#| fig-height: 4
+op <- par(mfrow = c(1, 2), mar = c(4, 4, 2, 1))
+plot(cc$year, e, type = "b", pch = 19, col = "darkgreen", xlab = "Year", ylab = "Residual", main = "(a)")
+abline(h = 0, lty = 2)
+plot(e[-n], e[-1], pch = 19, col = "darkgreen", xlab = expression(e[t-1]), ylab = expression(e[t]), main = "(b)")
+abline(h = 0, v = 0, lty = 2)
+par(op)
+```
+
+## Removing autocorrelation by transformation
+
+If $\rho$ were known, the model @eq-ac-ar1 could be transformed to one with uncorrelated errors. Lag the model by one period and multiply by $\rho$:
+
+$$\rho y_{t-1}=\rho\beta_0+\rho\beta_1x_{t-1}+\rho\varepsilon_{t-1}.$$
+
+Subtracting from $y_t=\beta_0+\beta_1x_t+\varepsilon_t$:
+
+$$\underbrace{y_t-\rho y_{t-1}}_{y_t'}=\underbrace{\beta_0(1-\rho)}_{\beta_0'}+\beta_1\underbrace{(x_t-\rho x_{t-1})}_{x_t'}+\underbrace{\varepsilon_t-\rho\varepsilon_{t-1}}_{a_t}.$$ {#eq-ac-gd}
+
+The transformed model $y_t'=\beta_0'+\beta_1x_t'+a_t$ has uncorrelated errors, so OLS on the transformed variables (**generalized differencing**) gives BLUE. The original intercept is recovered as $\hat\beta_0=\hat\beta_0'/(1-\rho)$, and $SE(\hat\beta_0)=SE(\hat\beta_0')/(1-\rho)$. One observation is lost; the **Prais–Winsten** transformation keeps it by using $y_1'=\sqrt{1-\rho^2}\,y_1$, $x_1'=\sqrt{1-\rho^2}\,x_1$. This is a special case of generalized least squares (@sec-wls).
+
+If $\rho\approx1$ (for example $d$ close to 0), the **first difference** model $y_t-y_{t-1}=\beta_1(x_t-x_{t-1})+a_t$ (through the origin) is used.
+
+### The Cochrane–Orcutt iterative procedure
+
+Since $\rho$ is unknown, it is estimated [@Cochrane1949]:
+
+1.  Fit the model by OLS and obtain the residuals $e_t$.
+2.  Estimate $\rho$ by $\hat\rho=\sum e_te_{t-1}/\sum e_{t-1}^2$ (or from $d$: $\hat\rho\approx1-d/2$).
+3.  Form $y_t'=y_t-\hat\rho y_{t-1}$, $x_t'=x_t-\hat\rho x_{t-1}$ and fit $y_t'=\beta_0'+\beta_1x_t'+a_t$ by OLS.
+4.  Compute new residuals from the original model $e_t=y_t-\hat\beta_0-\hat\beta_1x_t$ with $\hat\beta_0=\hat\beta_0'/(1-\hat\rho)$, re-estimate $\rho$, and repeat steps 3–4 until $\hat\rho$ converges.
+5.  Apply the Durbin–Watson test to the residuals of the final transformed model.
+
+::: {#exm-ac-co}
+Apply the Cochrane–Orcutt procedure to the coconut data of @exm-ac-dw.
+
+**Solution**
+
+Starting from $\hat\rho=`r f3(rho1)`$, the iterations are shown in @tbl-ac-iter.
+
+```{r}
+#| echo: false
+#| label: tbl-ac-iter
+#| tbl-cap: "Cochrane–Orcutt iterations"
+kable(data.frame(Iteration = hist[, 1], rho = f3(hist[, 2], 4), b0 = f3(hist[, 3], 3), b1 = f3(hist[, 4], 5)),
+      col.names = c("Iteration", "$\\hat\\rho$", "$\\hat\\beta_0$", "$\\hat\\beta_1$"), align = "c", escape = FALSE)
+```
+
+At convergence $\hat\rho=`r f3(rho,4)`$ and the model is
+
+$$\widehat{\text{nuts}}=`r f3(coef(fco)[1]/(1-rho))`+`r f3(coef(fco)[2],5)`\,\text{rainfall}.$$
+
+The Durbin–Watson statistic of the transformed model is $d=`r f3(dwco)`$, which now exceeds $d_U=1.49$ ($n=29$), so the autocorrelation has been removed. The standard error of the rainfall coefficient is `r f3(summary(fco)$coef[2,2],5)` in the transformed model against `r f3(summary(f0)$coef[2,2],5)` from OLS. The OLS value rests on the false assumption of independent errors and cannot be trusted; the Cochrane–Orcutt estimate is the efficient one. (Here rainfall itself shows no trend, so the OLS standard error happens to be conservative; with a trending regressor it would usually be too small.)
+:::
+
+::: {.callout-important title="Note"}
+Before transforming, ask *why* the errors are autocorrelated. Very often autocorrelation is a symptom of an omitted variable (such as a time trend reflecting new varieties and management) or of a wrong functional form. Adding the missing regressor removes the autocorrelation and gives a more meaningful model than a mechanical transformation.
+:::
+
+## R practical
+
+```{r}
+#| echo: true
+cc  <- read.csv("csv/coconut.csv")
+fit <- lm(nuts ~ rainfall, data = cc)
+
+lmtest::dwtest(fit)                       # Durbin-Watson test with p-value
+lmtest::bgtest(fit, order = 2)            # Breusch-Godfrey test up to lag 2
+acf(resid(fit), main = "ACF of OLS residuals")
+
+# Cochrane-Orcutt by hand
+n <- nrow(cc); e <- resid(fit)
+rho <- sum(e[-1] * e[-n]) / sum(e[-n]^2)
+for (i in 1:50) {
+  ys <- cc$nuts[-1] - rho * cc$nuts[-n]
+  xs <- cc$rainfall[-1] - rho * cc$rainfall[-n]
+  ft <- lm(ys ~ xs)
+  b0 <- coef(ft)[1] / (1 - rho); b1 <- coef(ft)[2]
+  u  <- cc$nuts - b0 - b1 * cc$rainfall
+  rnew <- sum(u[-1] * u[-n]) / sum(u[-n]^2)
+  if (abs(rnew - rho) < 1e-6) break
+  rho <- rnew
+}
+c(rho = rho, b0 = unname(b0), b1 = unname(b1))
+lmtest::dwtest(ft)
+
+# Generalized least squares with AR(1) errors (maximum likelihood)
+library(nlme)
+summary(gls(nuts ~ rainfall, data = cc, correlation = corAR1(form = ~ year)))$tTable
+```
+
+::: {.callout-caution title="Historical Insights"}
+**Durbin, Watson and the bounds test**
+
+James Durbin and Geoffrey Watson developed their test at the Department of Applied Economics in Cambridge in 1950–51 [@Durbin1950]. The exact distribution of $d$ depends on the regressors, which made tabulation impossible with the computing power of the time, so they derived upper and lower bounds that hold for every $\mathbf X$, accepting an inconclusive zone as the price of a usable table. Donald Cochrane and Guy Orcutt, also at Cambridge, had shown in 1949 that autocorrelated errors were common in economic relationships and proposed the transformation that bears their names [@Cochrane1949].
+:::
+
+::: {.callout-tip title="Quotes to Inspire"}
+**"Prediction is very difficult, especially about the future."**\
+**- Niels Bohr**
+:::
+
+## Chapter Summary
+
+### Fill in the blanks {.unnumbered}
+
+Answers are given at the end of the chapter.
+
+1. Correlation between successive errors is called __________.
+
+2. In the AR(1) model, $\varepsilon_t=$ __________.
+
+3. With autocorrelated errors, OLS estimators remain __________ but are no longer __________.
+
+4. With positive autocorrelation, the usual standard errors are usually __________.
+
+5. The Durbin–Watson statistic is approximately $d\approx$ __________.
+
+6. A value of $d$ close to 2 indicates __________.
+
+7. If $d<d_L$, we conclude that there is __________ autocorrelation.
+
+8. The Durbin–Watson test is not valid when a __________ is included as a regressor.
+
+9. In generalized differencing, $y_t'=$ __________.
+
+10. The intercept of the original model is recovered as $\hat\beta_0=$ __________.
+
+### Short-answer questions {.unnumbered}
+
+1. What is autocorrelation? List its sources in agricultural data.
+
+2. State the AR(1) error model and its properties.
+
+3. What are the consequences of autocorrelation for OLS?
+
+4. Describe graphical methods of detecting autocorrelation.
+
+5. Explain the Durbin–Watson test and its decision rule.
+
+6. Show that $d\approx2(1-\hat\rho)$.
+
+7. State the limitations of the Durbin–Watson test.
+
+8. Derive the generalized difference transformation.
+
+9. Describe the Cochrane–Orcutt procedure.
+
+10. When is first differencing appropriate?
+
+### Numerical and conceptual questions {.unnumbered}
+
+Answers are given at the end of the chapter.
+
+1. $\sum(e_t-e_{t-1})^2=18.6$ and $\sum e_t^2=24.0$ with $n=25$, $k=2$. Compute $d$ and test at 5%.
+
+2. Estimate $\rho$ from $d=0.8$.
+
+3. If $d=3.1$ with $n=30$ and $k=1$, what do you conclude?
+
+4. If $\hat\rho=0.6$, write the transformed variables for $y_t$ and $x_t$.
+
+5. The transformed model gives $\hat\beta_0'=8$ with $\hat\rho=0.6$. Find $\hat\beta_0$.
+
+6. For an AR(1) process with $\rho=0.5$ and $\sigma_a^2=3$, find $V(\varepsilon_t)$ and $Corr(\varepsilon_t,\varepsilon_{t-2})$.
+
+7. Why is the Durbin–Watson test not meaningful for cross-sectional data arranged in random order?
+
+8. $d=1.45$, $n=40$, $k=2$. What is the decision?
+
+### Important formulae {.unnumbered}
+
+AR(1) error model:
+
+$$
+\varepsilon_t=\rho\varepsilon_{t-1}+a_t,\qquad V(\varepsilon_t)=\frac{\sigma_a^2}{1-\rho^2},\qquad Corr(\varepsilon_t,\varepsilon_{t-s})=\rho^s
+$$
+
+Durbin–Watson statistic:
+
+$$
+d=\frac{\sum_{t=2}^n(e_t-e_{t-1})^2}{\sum_{t=1}^ne_t^2}\approx2(1-\hat\rho)
+$$
+
+Generalized differencing:
+
+$$
+y_t-\rho y_{t-1}=\beta_0(1-\rho)+\beta_1(x_t-\rho x_{t-1})+a_t
+$$
+
+### Quick revision {.unnumbered}
+
+-   Autocorrelation → common in time series and adjacent plots.
+-   Consequences → OLS unbiased but not BLUE; SEs understated; spurious significance.
+-   Detect → residual time plot, runs test, Durbin–Watson $d$.
+-   $d\approx2$ none; $d<d_L$ positive; $d>4-d_L$ negative.
+-   Remedy → look for omitted variables first; then generalized differencing, Cochrane–Orcutt, GLS.
+
+### Answers to fill in the blanks {.unnumbered}
+
+::: {.answer-key}
+`1.` Autocorrelation (serial correlation) `2.` $\rho\varepsilon_{t-1}+a_t$ `3.` Unbiased; BLUE (efficient) `4.` Underestimated `5.` $2(1-\hat\rho)$ `6.` No autocorrelation `7.` Positive `8.` Lagged dependent variable `9.` $y_t-\rho y_{t-1}$ `10.` $\hat\beta_0'/(1-\hat\rho)$
+:::
+
+### Solutions to numerical and conceptual questions {.unnumbered}
+
+1.  $d=18.6/24.0=0.775<d_L=1.21$ (@tbl-ac-dwtab); positive autocorrelation.
+
+2.  $\hat\rho\approx1-0.8/2=0.6$ (@eq-ac-dwrho).
+
+3.  $4-d_L=2.65$; $d=3.1>2.65$, so there is negative autocorrelation.
+
+4.  $y_t'=y_t-0.6y_{t-1}$, $x_t'=x_t-0.6x_{t-1}$ (@eq-ac-gd).
+
+5.  $\hat\beta_0=8/(1-0.6)=20$.
+
+6.  $V(\varepsilon_t)=3/(1-0.25)=4$; $Corr=0.5^2=0.25$.
+
+7.  The ordering is arbitrary, so "successive" observations have no natural relationship; $d$ would change with any reordering of the data.
+
+8.  $d_L=1.39\le1.45\le d_U=1.60$: the test is inconclusive; compute the exact $p$-value or use the Breusch–Godfrey test.

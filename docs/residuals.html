@@ -1,0 +1,1745 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.6.42">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>8&nbsp; Residual Analysis and Model Adequacy Checking – REGRESSION ANALYSIS</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./influence.html" rel="next">
+<link href="./inference.html" rel="prev">
+<link href="./images/cover.png" rel="icon" type="image/png">
+<script src="site_libs/quarto-html/quarto.js"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-2f5df379a58b258e96c21c0638c20c03.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-b53751a350365c71b6c909e95f209ed1.css" rel="prefetch" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-8f359c8961032c77232987adfa63b820.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-ebf8a89725ddd43957fe38c8055a2064.min.css" rel="prefetch" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>
+/* Natural column widths for short data tables; retain local mobile scrolling. */
+main table.compact-data-table {
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+  margin-inline: auto;
+  table-layout: auto;
+}
+main table.compact-data-table th,
+main table.compact-data-table td {
+  padding: 0.4em 1em;
+  vertical-align: middle;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+</style>
+<script>
+// kable HTML cells retain $...$ delimiters; Pandoc's normal prose uses \(...\).
+// Support both without changing the table data, markup, or print rendering.
+window.MathJax = {
+  tex: {
+    inlineMath: { "[+]": [["$", "$"]] },
+    processEscapes: true
+  }
+};
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<meta property="og:title" content="8&nbsp; Residual Analysis and Model Adequacy Checking – REGRESSION ANALYSIS">
+<meta property="og:description" content="">
+<meta property="og:image" content="https://kaumelon.github.io/Regression/images/cover.png">
+<meta property="og:site_name" content="REGRESSION ANALYSIS">
+<meta property="og:image:alt" content="Regression Analysis">
+<meta property="og:image:height" content="1200">
+<meta property="og:image:width" content="900">
+<meta name="twitter:title" content="8&nbsp; Residual Analysis and Model Adequacy Checking – REGRESSION ANALYSIS">
+<meta name="twitter:description" content="">
+<meta name="twitter:image" content="https://kaumelon.github.io/Regression/images/cover.png">
+<meta name="twitter:image:alt" content="Regression Analysis">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image-height" content="1200">
+<meta name="twitter:image-width" content="900">
+</head>
+
+<body class="nav-sidebar floating">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./residuals.html">Diagnostics and Remedies</a></li><li class="breadcrumb-item"><a href="./residuals.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Residual Analysis and Model Adequacy Checking</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      <img src="./images/cover.png" alt="" class="sidebar-logo py-0 d-lg-inline d-none">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">REGRESSION ANALYSIS</a> 
+        <div class="sidebar-tools-main tools-wide">
+    <a href="https://github.com/KAUMELON/Regression" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./preface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Foundations</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction to Regression Analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./correlation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Correlation Analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./simpleReg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Simple Linear Regression</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">The General Linear Model</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./multipleReg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Multiple Linear Regression in Matrix Form</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./mleGaussMarkov.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Maximum Likelihood Estimation and the Gauss–Markov Theorem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./standardized.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Standardized Regression Coefficients</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Hypothesis Testing, Confidence Regions and Goodness of Fit</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Diagnostics and Remedies</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./residuals.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Residual Analysis and Model Adequacy Checking</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./influence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Diagnostics for Leverage and Influence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./autocorrelation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Autocorrelated Errors</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./multicollinearity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Multicollinearity</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./wlsBoxcox.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Heteroscedasticity, Weighted Least Squares and Transformations</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Extending the Model</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./polynomial.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Polynomial Regression, Orthogonal Polynomials and Optimum Doses</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./dummy.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Indicator (Dummy) Variables</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./selection.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Selection of Variables and Model Building</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./robust.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Least Median of Squares and Robust Regression</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./nonlinear.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Nonlinear Regression</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix_matrix.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Matrix Results Used in Regression</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix_practicals.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">R Practicals</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix_syllabus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Syllabus Coverage</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#properties-of-residuals" id="toc-properties-of-residuals" class="nav-link active" data-scroll-target="#properties-of-residuals"><span class="header-section-number">8.1</span> Properties of residuals</a></li>
+  <li><a href="#sec-res-scaling" id="toc-sec-res-scaling" class="nav-link" data-scroll-target="#sec-res-scaling"><span class="header-section-number">8.2</span> Methods for scaling residuals</a>
+  <ul class="collapse">
+  <li><a href="#standardized-residuals" id="toc-standardized-residuals" class="nav-link" data-scroll-target="#standardized-residuals"><span class="header-section-number">8.2.1</span> Standardized residuals</a></li>
+  <li><a href="#studentized-residuals" id="toc-studentized-residuals" class="nav-link" data-scroll-target="#studentized-residuals"><span class="header-section-number">8.2.2</span> Studentized residuals</a></li>
+  <li><a href="#sec-res-press" id="toc-sec-res-press" class="nav-link" data-scroll-target="#sec-res-press"><span class="header-section-number">8.2.3</span> PRESS residuals</a></li>
+  <li><a href="#r-student-externally-studentized-residual" id="toc-r-student-externally-studentized-residual" class="nav-link" data-scroll-target="#r-student-externally-studentized-residual"><span class="header-section-number">8.2.4</span> R-student (externally studentized residual)</a></li>
+  </ul></li>
+  <li><a href="#residual-plots" id="toc-residual-plots" class="nav-link" data-scroll-target="#residual-plots"><span class="header-section-number">8.3</span> Residual plots</a></li>
+  <li><a href="#testing-normality-of-errors" id="toc-testing-normality-of-errors" class="nav-link" data-scroll-target="#testing-normality-of-errors"><span class="header-section-number">8.4</span> Testing normality of errors</a></li>
+  <li><a href="#testing-homoscedasticity" id="toc-testing-homoscedasticity" class="nav-link" data-scroll-target="#testing-homoscedasticity"><span class="header-section-number">8.5</span> Testing homoscedasticity</a></li>
+  <li><a href="#sec-res-lof" id="toc-sec-res-lof" class="nav-link" data-scroll-target="#sec-res-lof"><span class="header-section-number">8.6</span> Lack of fit and pure error</a></li>
+  <li><a href="#r-practical" id="toc-r-practical" class="nav-link" data-scroll-target="#r-practical"><span class="header-section-number">8.7</span> R practical</a></li>
+  <li><a href="#chapter-summary" id="toc-chapter-summary" class="nav-link" data-scroll-target="#chapter-summary"><span class="header-section-number">8.8</span> Chapter Summary</a>
+  <ul class="collapse">
+  <li><a href="#fill-in-the-blanks" id="toc-fill-in-the-blanks" class="nav-link" data-scroll-target="#fill-in-the-blanks">Fill in the blanks</a></li>
+  <li><a href="#short-answer-questions" id="toc-short-answer-questions" class="nav-link" data-scroll-target="#short-answer-questions">Short-answer questions</a></li>
+  <li><a href="#numerical-and-conceptual-questions" id="toc-numerical-and-conceptual-questions" class="nav-link" data-scroll-target="#numerical-and-conceptual-questions">Numerical and conceptual questions</a></li>
+  <li><a href="#important-formulae" id="toc-important-formulae" class="nav-link" data-scroll-target="#important-formulae">Important formulae</a></li>
+  <li><a href="#quick-revision" id="toc-quick-revision" class="nav-link" data-scroll-target="#quick-revision">Quick revision</a></li>
+  <li><a href="#answers-to-fill-in-the-blanks" id="toc-answers-to-fill-in-the-blanks" class="nav-link" data-scroll-target="#answers-to-fill-in-the-blanks">Answers to fill in the blanks</a></li>
+  <li><a href="#solutions-to-numerical-and-conceptual-questions" id="toc-solutions-to-numerical-and-conceptual-questions" class="nav-link" data-scroll-target="#solutions-to-numerical-and-conceptual-questions">Solutions to numerical and conceptual questions</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./residuals.html">Diagnostics and Remedies</a></li><li class="breadcrumb-item"><a href="./residuals.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Residual Analysis and Model Adequacy Checking</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-residuals" class="quarto-section-identifier"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Residual Analysis and Model Adequacy Checking</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>The tests and intervals of <a href="inference.html" class="quarto-xref"><span>Chapter 7</span></a> are valid only if the assumptions of <a href="intro.html#sec-intro-assumptions" class="quarto-xref"><span>Section 1.5</span></a> hold: the model has the correct form, the errors have zero mean, constant variance, are uncorrelated and normally distributed. Gross violations can make the fitted model unstable, so that a different sample gives a totally different model with opposite conclusions. Summary statistics such as <span class="math inline">\(R^2\)</span>, <span class="math inline">\(t\)</span> and <span class="math inline">\(F\)</span> are <em>global</em> properties of the model and cannot reveal such violations. The principal tool for checking assumptions is the set of <strong>residuals</strong> <span class="math inline">\(e_i=y_i-\hat y_i\)</span>, which are the observable counterparts of the errors <span class="citation" data-cites="Montgomery2021 Draper1998 Chatterjee2012">(<a href="references.html#ref-Montgomery2021" role="doc-biblioref">Montgomery, Peck, and Vining 2021</a>; <a href="references.html#ref-Draper1998" role="doc-biblioref">Draper and Smith 1998</a>; <a href="references.html#ref-Chatterjee2012" role="doc-biblioref">Chatterjee and Hadi 2012</a>)</span>.</p>
+<section id="properties-of-residuals" class="level2" data-number="8.1">
+<h2 data-number="8.1" class="anchored" data-anchor-id="properties-of-residuals"><span class="header-section-number">8.1</span> Properties of residuals</h2>
+<p>From <a href="multipleReg.html#sec-mlr-residuals" class="quarto-xref"><span>Section 4.4</span></a>, <span class="math inline">\(\mathbf e=(\mathbf I-\mathbf H)\mathbf y=(\mathbf I-\mathbf H)\boldsymbol\varepsilon\)</span>, so</p>
+<p><span class="math display">\[E(\mathbf e)=\mathbf 0,\qquad V(\mathbf e)=\sigma^2(\mathbf I-\mathbf H),\qquad V(e_i)=\sigma^2(1-h_{ii}),\qquad Cov(e_i,e_j)=-\sigma^2h_{ij}.\]</span></p>
+<p>The residuals have mean zero, but unlike the errors they are <strong>correlated</strong> and have <strong>unequal variances</strong>. Residuals at points remote in <span class="math inline">\(x\)</span>-space (large <span class="math inline">\(h_{ii}\)</span>) have small variance: the fitted surface is pulled towards such points. The residuals also satisfy <span class="math inline">\(p\)</span> linear constraints (<span class="math inline">\(\mathbf X'\mathbf e=\mathbf 0\)</span>), so only <span class="math inline">\(n-p\)</span> of them are free. Their average variance is</p>
+<p><span class="math display">\[\frac1n\sum_{i=1}^nV(e_i)=\frac{\sigma^2}n\operatorname{tr}(\mathbf I-\mathbf H)=\frac{n-p}n\sigma^2,\]</span></p>
+<p>which is estimated by <span class="math inline">\(SS_{Res}/n\)</span>; for this reason <span class="math inline">\(MS_{Res}\)</span> is the natural scale for residuals.</p>
+</section>
+<section id="sec-res-scaling" class="level2" data-number="8.2">
+<h2 data-number="8.2" class="anchored" data-anchor-id="sec-res-scaling"><span class="header-section-number">8.2</span> Methods for scaling residuals</h2>
+<p>Raw residuals are in the units of <span class="math inline">\(y\)</span>, so their size is hard to judge. Several scaled versions are used.</p>
+<section id="standardized-residuals" class="level3" data-number="8.2.1">
+<h3 data-number="8.2.1" class="anchored" data-anchor-id="standardized-residuals"><span class="header-section-number">8.2.1</span> Standardized residuals</h3>
+<p><span id="eq-res-std"><span class="math display">\[d_i=\frac{e_i}{\sqrt{MS_{Res}}},\qquad i=1,2,\ldots,n. \tag{8.1}\]</span></span></p>
+<p>The standardized residuals have mean zero, <span class="math inline">\(E(d_i)=0\)</span>, and approximately unit variance, <span class="math inline">\(V(d_i)\approx1\)</span>. A large standardized residual, <span class="math inline">\(|d_i|&gt;3\)</span>, potentially indicates an <strong>outlier</strong>.</p>
+</section>
+<section id="studentized-residuals" class="level3" data-number="8.2.2">
+<h3 data-number="8.2.2" class="anchored" data-anchor-id="studentized-residuals"><span class="header-section-number">8.2.2</span> Studentized residuals</h3>
+<p>Since <span class="math inline">\(V(e_i)=\sigma^2(1-h_{ii})\)</span>, a better scaling divides each residual by its own estimated standard deviation:</p>
+<p><span id="eq-res-stud"><span class="math display">\[r_i=\frac{e_i}{\sqrt{MS_{Res}(1-h_{ii})}},\qquad i=1,2,\ldots,n. \tag{8.2}\]</span></span></p>
+<p>The studentized residuals have <span class="math inline">\(E(r_i)=0\)</span> and <span class="math inline">\(V(r_i)=1\)</span> (exactly constant variance when <span class="math inline">\(\sigma^2\)</span> is known), regardless of the location of <span class="math inline">\(\mathbf x_i\)</span>. If there is only one explanatory variable, <span class="math inline">\(h_{ii}=\frac1n+\frac{(x_i-\bar x)^2}{S_{xx}}\)</span> and</p>
+<p><span id="eq-res-studslr"><span class="math display">\[r_i=\frac{e_i}{\sqrt{MS_{Res}\left[1-\left(\frac1n+\frac{(x_i-\bar x)^2}{S_{xx}}\right)\right]}},\qquad i=1,2,\ldots,n. \tag{8.3}\]</span></span></p>
+<p>In big data sets <span class="math inline">\(h_{ii}\)</span> is small for most points, so <span class="math inline">\(r_i\)</span> and <span class="math inline">\(d_i\)</span> do not differ much. They differ most for points remote from the centre of the data, which is exactly where a raw residual is misleadingly small. (R calls <span class="math inline">\(r_i\)</span> the <em>standardized</em> residual: <code>rstandard()</code>.)</p>
+</section>
+<section id="sec-res-press" class="level3" data-number="8.2.3">
+<h3 data-number="8.2.3" class="anchored" data-anchor-id="sec-res-press"><span class="header-section-number">8.2.3</span> PRESS residuals</h3>
+<p>Consider deleting the <span class="math inline">\(i\)</span>th observation, fitting the regression to the remaining <span class="math inline">\(n-1\)</span> observations, and predicting <span class="math inline">\(y_i\)</span> from that fit:</p>
+<ul>
+<li>Delete the <span class="math inline">\(i\)</span>th observation <span class="math inline">\((y_i,\mathbf x_i')\)</span>.</li>
+<li>Fit the regression to the remaining <span class="math inline">\((n-1)\)</span> observations.</li>
+<li>Calculate the predicted value <span class="math inline">\(\hat y_{(i)}\)</span> of <span class="math inline">\(y_i\)</span> corresponding to the deleted observation.</li>
+<li>Compute the prediction error <span class="math inline">\(e_{(i)}=y_i-\hat y_{(i)}\)</span>.</li>
+<li>Calculate <span class="math inline">\(e_{(i)}\)</span> for all <span class="math inline">\(i=1,2,\ldots,n\)</span> in a similar way.</li>
+</ul>
+<p>Here <span class="math inline">\(\hat y_{(i)}\)</span> is the fitted value of the <span class="math inline">\(i\)</span>th response based on all observations except the <span class="math inline">\(i\)</span>th one. The prediction errors <span class="math inline">\(e_{(i)}=y_i-\hat y_{(i)}\)</span> are called <strong>PRESS residuals</strong>, because they are used in computing the <strong>prediction error sum of squares</strong> <span class="citation" data-cites="Allen1974">(<a href="references.html#ref-Allen1974" role="doc-biblioref">Allen 1974</a>)</span>. They are also called <strong>deleted residuals</strong>.</p>
+<p>At first sight <span class="math inline">\(n\)</span> separate regressions are needed. Fortunately there is a simple relation between <span class="math inline">\(e_i\)</span> and <span class="math inline">\(e_{(i)}\)</span>:</p>
+<p><span id="eq-res-press"><span class="math display">\[\boxed{e_{(i)}=\frac{e_i}{1-h_{ii}}} \tag{8.4}\]</span></span></p>
+<p>The proof uses the following result on the inverse of a matrix after deleting one row of <span class="math inline">\(\mathbf X\)</span>.</p>
+<div class="callout callout-style-default callout-important callout-titled" title="Result (Sherman–Morrison)">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Result (Sherman–Morrison)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Let <span class="math inline">\(\mathbf X'\mathbf X\)</span> be a <span class="math inline">\(p\times p\)</span> matrix and let <span class="math inline">\(\mathbf x_i'\)</span> be the <span class="math inline">\(i\)</span>th row vector that is removed from <span class="math inline">\(\mathbf X\)</span>. Then <span class="citation" data-cites="Sherman1950">(<a href="references.html#ref-Sherman1950" role="doc-biblioref">Sherman and Morrison 1950</a>)</span></p>
+<p><span class="math display">\[\left[\mathbf X'\mathbf X-\mathbf x_i\mathbf x_i'\right]^{-1}=(\mathbf X'\mathbf X)^{-1}+\frac{(\mathbf X'\mathbf X)^{-1}\mathbf x_i\mathbf x_i'(\mathbf X'\mathbf X)^{-1}}{1-\mathbf x_i'(\mathbf X'\mathbf X)^{-1}\mathbf x_i}.\]</span></p>
+</div>
+</div>
+<p><strong>Proof of <a href="#eq-res-press" class="quarto-xref">Equation&nbsp;<span>8.4</span></a>.</strong> Let <span class="math inline">\(\mathbf X_{(i)}\)</span> be the <span class="math inline">\(\mathbf X\)</span> matrix without the <span class="math inline">\(i\)</span>th row vector <span class="math inline">\(\mathbf x_i'\)</span> and <span class="math inline">\(\mathbf y_{(i)}\)</span> the response vector without <span class="math inline">\(y_i\)</span>. Then <span class="math inline">\(\mathbf X_{(i)}'\mathbf X_{(i)}=\mathbf X'\mathbf X-\mathbf x_i\mathbf x_i'\)</span> and, using the result with <span class="math inline">\(h_{ii}=\mathbf x_i'(\mathbf X'\mathbf X)^{-1}\mathbf x_i\)</span>,</p>
+<p><span class="math display">\[\left[\mathbf X_{(i)}'\mathbf X_{(i)}\right]^{-1}=(\mathbf X'\mathbf X)^{-1}+\frac{(\mathbf X'\mathbf X)^{-1}\mathbf x_i\mathbf x_i'(\mathbf X'\mathbf X)^{-1}}{1-h_{ii}}.\]</span></p>
+<p>The estimate without the <span class="math inline">\(i\)</span>th observation is <span class="math inline">\(\hat{\boldsymbol\beta}_{(i)}=\left(\mathbf X_{(i)}'\mathbf X_{(i)}\right)^{-1}\mathbf X_{(i)}'\mathbf y_{(i)}\)</span>, and</p>
+<p><span class="math display">\[\begin{aligned}
+e_{(i)}&amp;=y_i-\hat y_{(i)}=y_i-\mathbf x_i'\hat{\boldsymbol\beta}_{(i)}=y_i-\mathbf x_i'\left(\mathbf X_{(i)}'\mathbf X_{(i)}\right)^{-1}\mathbf X_{(i)}'\mathbf y_{(i)}\\
+&amp;=y_i-\mathbf x_i'\left[(\mathbf X'\mathbf X)^{-1}+\frac{(\mathbf X'\mathbf X)^{-1}\mathbf x_i\mathbf x_i'(\mathbf X'\mathbf X)^{-1}}{1-h_{ii}}\right]\mathbf X_{(i)}'\mathbf y_{(i)}\\
+&amp;=y_i-\mathbf x_i'(\mathbf X'\mathbf X)^{-1}\mathbf X_{(i)}'\mathbf y_{(i)}-\frac{h_{ii}\,\mathbf x_i'(\mathbf X'\mathbf X)^{-1}\mathbf X_{(i)}'\mathbf y_{(i)}}{1-h_{ii}}\\
+&amp;=\frac{(1-h_{ii})y_i-(1-h_{ii})\mathbf x_i'(\mathbf X'\mathbf X)^{-1}\mathbf X_{(i)}'\mathbf y_{(i)}-h_{ii}\mathbf x_i'(\mathbf X'\mathbf X)^{-1}\mathbf X_{(i)}'\mathbf y_{(i)}}{1-h_{ii}}\\
+&amp;=\frac{(1-h_{ii})y_i-\mathbf x_i'(\mathbf X'\mathbf X)^{-1}\mathbf X_{(i)}'\mathbf y_{(i)}}{1-h_{ii}}.
+\end{aligned}\]</span></p>
+<p>Now use <span class="math inline">\(\mathbf X'\mathbf y=\mathbf X_{(i)}'\mathbf y_{(i)}+\mathbf x_iy_i\)</span>, i.e.&nbsp;<span class="math inline">\(\mathbf X_{(i)}'\mathbf y_{(i)}=\mathbf X'\mathbf y-\mathbf x_iy_i\)</span>:</p>
+<p><span class="math display">\[e_{(i)}=\frac{(1-h_{ii})y_i-\mathbf x_i'(\mathbf X'\mathbf X)^{-1}(\mathbf X'\mathbf y-\mathbf x_iy_i)}{1-h_{ii}}=\frac{(1-h_{ii})y_i-\mathbf x_i'\hat{\boldsymbol\beta}+h_{ii}y_i}{1-h_{ii}}=\frac{y_i-\hat y_i}{1-h_{ii}}=\frac{e_i}{1-h_{ii}}.\qquad\blacksquare\]</span></p>
+<p><u><strong>Interpretation</strong></u></p>
+<ul>
+<li>Large PRESS residuals identify highly influential points.</li>
+<li>A large difference between <span class="math inline">\(e_i\)</span> and <span class="math inline">\(e_{(i)}\)</span> indicates a point where the model fits the data well but a model built without that point predicts poorly: the point is pulling the fit towards itself (it has a large <span class="math inline">\(h_{ii}\)</span>).</li>
+</ul>
+<p><u><strong>Standardized PRESS residual</strong></u></p>
+<p>Since <span class="math inline">\(V(e_{(i)})=V(e_i)/(1-h_{ii})^2=\sigma^2/(1-h_{ii})\)</span>,</p>
+<p><span class="math display">\[\frac{e_{(i)}}{\sqrt{V(e_{(i)})}}=\frac{e_i/(1-h_{ii})}{\sqrt{\sigma^2/(1-h_{ii})}}=\frac{e_i}{\sqrt{\sigma^2(1-h_{ii})}},\]</span></p>
+<p>which, with <span class="math inline">\(\sigma^2\)</span> estimated by <span class="math inline">\(MS_{Res}\)</span>, is the same as the studentized residual <a href="#eq-res-stud" class="quarto-xref">Equation&nbsp;<span>8.2</span></a>.</p>
+<p><u><strong>The PRESS statistic and prediction <span class="math inline">\(R^2\)</span></strong></u></p>
+<p><span id="eq-res-pressstat"><span class="math display">\[PRESS=\sum_{i=1}^ne_{(i)}^2=\sum_{i=1}^n\left(\frac{e_i}{1-h_{ii}}\right)^2,\qquad R^2_{\text{prediction}}=1-\frac{PRESS}{SS_T}. \tag{8.5}\]</span></span></p>
+<p>PRESS measures how well the model predicts new observations (it is leave-one-out cross-validation) and is used to compare models (<a href="selection.html" class="quarto-xref"><span>Chapter 15</span></a>).</p>
+</section>
+<section id="r-student-externally-studentized-residual" class="level3" data-number="8.2.4">
+<h3 data-number="8.2.4" class="anchored" data-anchor-id="r-student-externally-studentized-residual"><span class="header-section-number">8.2.4</span> R-student (externally studentized residual)</h3>
+<p>In <a href="#eq-res-stud" class="quarto-xref">Equation&nbsp;<span>8.2</span></a> the estimate <span class="math inline">\(MS_{Res}\)</span> uses all observations, including the <span class="math inline">\(i\)</span>th. If the <span class="math inline">\(i\)</span>th point is an outlier it inflates <span class="math inline">\(MS_{Res}\)</span> and masks itself. Using instead the estimate of <span class="math inline">\(\sigma^2\)</span> obtained without the <span class="math inline">\(i\)</span>th observation,</p>
+<p><span id="eq-res-si"><span class="math display">\[S_{(i)}^2=\frac{(n-p)MS_{Res}-e_i^2/(1-h_{ii})}{n-p-1}, \tag{8.6}\]</span></span></p>
+<p>gives the <strong>R-student</strong> (externally studentized) residual</p>
+<p><span id="eq-res-rstudent"><span class="math display">\[t_i=\frac{e_i}{\sqrt{S_{(i)}^2(1-h_{ii})}},\qquad i=1,2,\ldots,n. \tag{8.7}\]</span></span></p>
+<p>Under the model, <span class="math inline">\(t_i\sim t_{n-p-1}\)</span> exactly, which provides a formal test for a single outlier. Because <span class="math inline">\(n\)</span> such tests are made, the <strong>Bonferroni</strong> critical value <span class="math inline">\(t_{\alpha/(2n),\,n-p-1}\)</span> is used.</p>
+<div id="exm-res-scaled" class="theorem example">
+<p><span class="theorem-title"><strong>Example 8.1</strong></span> Compute the scaled residuals and PRESS for the illustrative model of <a href="multipleReg.html#exm-mlr12" class="quarto-xref">Example&nbsp;<span>4.1</span></a>.</p>
+<div class="cell" data-layout-align="center">
+<div id="tbl-res-scaled" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-layout-align="center">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-res-scaled-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;8.1: Residuals, hat values and scaled residuals for the illustrative example
+</figcaption>
+<div aria-describedby="tbl-res-scaled-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 6%">
+<col style="width: 9%">
+<col style="width: 15%">
+<col style="width: 10%">
+<col style="width: 12%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">\(i\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(y_i\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(\hat y_i\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(e_i\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(h_{ii}\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(d_i\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(r_i\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(t_i\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(e_{(i)}\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">2.804</td>
+<td style="text-align: center;">-0.804</td>
+<td style="text-align: center;">0.394</td>
+<td style="text-align: center;">-0.478</td>
+<td style="text-align: center;">-0.615</td>
+<td style="text-align: center;">-0.592</td>
+<td style="text-align: center;">-1.328</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">3.686</td>
+<td style="text-align: center;">-0.686</td>
+<td style="text-align: center;">0.191</td>
+<td style="text-align: center;">-0.408</td>
+<td style="text-align: center;">-0.454</td>
+<td style="text-align: center;">-0.433</td>
+<td style="text-align: center;">-0.848</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">2.401</td>
+<td style="text-align: center;">-0.401</td>
+<td style="text-align: center;">0.375</td>
+<td style="text-align: center;">-0.238</td>
+<td style="text-align: center;">-0.301</td>
+<td style="text-align: center;">-0.286</td>
+<td style="text-align: center;">-0.641</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">4.972</td>
+<td style="text-align: center;">2.028</td>
+<td style="text-align: center;">0.174</td>
+<td style="text-align: center;">1.206</td>
+<td style="text-align: center;">1.327</td>
+<td style="text-align: center;">1.394</td>
+<td style="text-align: center;">2.454</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">5.853</td>
+<td style="text-align: center;">0.147</td>
+<td style="text-align: center;">0.159</td>
+<td style="text-align: center;">0.087</td>
+<td style="text-align: center;">0.095</td>
+<td style="text-align: center;">0.090</td>
+<td style="text-align: center;">0.174</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">7.139</td>
+<td style="text-align: center;">0.861</td>
+<td style="text-align: center;">0.085</td>
+<td style="text-align: center;">0.512</td>
+<td style="text-align: center;">0.535</td>
+<td style="text-align: center;">0.513</td>
+<td style="text-align: center;">0.941</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">8.424</td>
+<td style="text-align: center;">1.576</td>
+<td style="text-align: center;">0.178</td>
+<td style="text-align: center;">0.937</td>
+<td style="text-align: center;">1.033</td>
+<td style="text-align: center;">1.038</td>
+<td style="text-align: center;">1.917</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">10.591</td>
+<td style="text-align: center;">-3.591</td>
+<td style="text-align: center;">0.166</td>
+<td style="text-align: center;">-2.135</td>
+<td style="text-align: center;">-2.338</td>
+<td style="text-align: center;">-3.517</td>
+<td style="text-align: center;">-4.304</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">9</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">9.306</td>
+<td style="text-align: center;">-1.306</td>
+<td style="text-align: center;">0.129</td>
+<td style="text-align: center;">-0.777</td>
+<td style="text-align: center;">-0.832</td>
+<td style="text-align: center;">-0.817</td>
+<td style="text-align: center;">-1.500</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">12</td>
+<td style="text-align: center;">11.877</td>
+<td style="text-align: center;">0.123</td>
+<td style="text-align: center;">0.369</td>
+<td style="text-align: center;">0.073</td>
+<td style="text-align: center;">0.092</td>
+<td style="text-align: center;">0.087</td>
+<td style="text-align: center;">0.195</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">11</td>
+<td style="text-align: center;">11</td>
+<td style="text-align: center;">10.188</td>
+<td style="text-align: center;">0.812</td>
+<td style="text-align: center;">0.494</td>
+<td style="text-align: center;">0.483</td>
+<td style="text-align: center;">0.679</td>
+<td style="text-align: center;">0.657</td>
+<td style="text-align: center;">1.604</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">12</td>
+<td style="text-align: center;">14</td>
+<td style="text-align: center;">12.759</td>
+<td style="text-align: center;">1.241</td>
+<td style="text-align: center;">0.285</td>
+<td style="text-align: center;">0.738</td>
+<td style="text-align: center;">0.873</td>
+<td style="text-align: center;">0.860</td>
+<td style="text-align: center;">1.737</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p><strong>Solution</strong></p>
+<p>With <span class="math inline">\(MS_{Res}=2.829\)</span>, the standardized, studentized and R-student residuals and PRESS residuals are given in <a href="#tbl-res-scaled" class="quarto-xref">Table&nbsp;<span>8.1</span></a>. For observation 8, the largest residual <span class="math inline">\(e=-3.591\)</span> has <span class="math inline">\(h=0.166\)</span>, so <span class="math inline">\(r=-3.591/\sqrt{2.829(1-0.166)}=-2.338\)</span> and the PRESS residual is <span class="math inline">\(-3.591/(1-0.166)=-4.304\)</span>. No <span class="math inline">\(|t_i|\)</span> exceeds the Bonferroni critical value <span class="math inline">\(t_{0.05/24,\,8}=3.962\)</span>, so there is no outlier.</p>
+<p><span class="math inline">\(PRESS=\sum e_{(i)}^2=39.918\)</span>, compared with <span class="math inline">\(SS_{Res}=25.459\)</span>, and <span class="math inline">\(R^2_{\text{prediction}}=1-39.918/165.000=0.758\)</span>: the model is expected to explain about 76% of the variability in predicting new observations, against <span class="math inline">\(R^2=0.846\)</span> for the data used to fit it.</p>
+</div>
+</section>
+</section>
+<section id="residual-plots" class="level2" data-number="8.3">
+<h2 data-number="8.3" class="anchored" data-anchor-id="residual-plots"><span class="header-section-number">8.3</span> Residual plots</h2>
+<p>Graphical analysis of residuals is the most effective way to investigate model adequacy.</p>
+<ol type="1">
+<li><strong>Normal probability (Q–Q) plot</strong> of <span class="math inline">\(r_i\)</span> or <span class="math inline">\(t_i\)</span>: points should lie near a straight line. A curve that bends up at both ends indicates heavy tails; an S-shape indicates light tails; a curve at one end indicates skewness; isolated points far off the line are outliers.</li>
+<li><strong>Residuals versus fitted values</strong> <span class="math inline">\(\hat y_i\)</span>: should be a horizontal band around zero. A <strong>funnel</strong> (spread increasing with <span class="math inline">\(\hat y\)</span>) indicates non-constant variance; a <strong>curve</strong> indicates a missing quadratic term or a wrong functional form.</li>
+<li><strong>Residuals versus each regressor</strong> <span class="math inline">\(x_j\)</span>: patterns indicate that <span class="math inline">\(x_j\)</span> should enter the model non-linearly (for example <span class="math inline">\(x_j^2\)</span> or <span class="math inline">\(\log x_j\)</span>).</li>
+<li><strong>Residuals versus regressors not in the model</strong>: a pattern indicates that the omitted variable should be included.</li>
+<li><strong>Residuals in time (or field) order</strong>: runs of positive and negative residuals indicate autocorrelation (<a href="autocorrelation.html" class="quarto-xref"><span>Chapter 10</span></a>) or spatial trend in the field.</li>
+<li><strong>Partial residual (component-plus-residual) plots</strong>, <span class="math inline">\(e_i+\hat\beta_jx_{ij}\)</span> against <span class="math inline">\(x_{ij}\)</span>, and <strong>added variable plots</strong> (<a href="inference.html" class="quarto-xref"><span>Chapter 7</span></a>): show the form of the partial relation with <span class="math inline">\(x_j\)</span>.</li>
+</ol>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-res-plots" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-res-plots-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="residuals_files/figure-html/fig-res-plots-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-res-plots-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.1: Residual plots for the paddy model yield ~ N + P + K (farm 17 labelled)
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>The diagnostic plots of the paddy model (<a href="#fig-res-plots" class="quarto-xref">Figure&nbsp;<span>8.1</span></a>) single out farm 17: it has the largest negative residual, deviates from the normal line, and lies at the edge of the leverage plot. It is investigated in <a href="influence.html" class="quarto-xref"><span>Chapter 9</span></a>.</p>
+</section>
+<section id="testing-normality-of-errors" class="level2" data-number="8.4">
+<h2 data-number="8.4" class="anchored" data-anchor-id="testing-normality-of-errors"><span class="header-section-number">8.4</span> Testing normality of errors</h2>
+<p>Formal tests supplement the normal probability plot.</p>
+<ul>
+<li><strong>Shapiro–Wilk test</strong> <span class="citation" data-cites="Shapiro1965">(<a href="references.html#ref-Shapiro1965" role="doc-biblioref">Shapiro and Wilk 1965</a>)</span>: <span class="math inline">\(W=\left(\sum a_ie_{(i)}\right)^2/\sum(e_i-\bar e)^2\)</span>, where <span class="math inline">\(e_{(i)}\)</span> are the ordered residuals and <span class="math inline">\(a_i\)</span> are constants from the expected values of normal order statistics. Small <span class="math inline">\(W\)</span> indicates non-normality. It is the most powerful of the common tests for small and moderate <span class="math inline">\(n\)</span>.</li>
+<li><strong>Kolmogorov–Smirnov (Lilliefors)</strong> and <strong>Anderson–Darling</strong> tests compare the empirical distribution of the standardized residuals with the normal distribution.</li>
+<li><strong>Jarque–Bera</strong> test (common in econometrics): <span class="math inline">\(JB=\frac n6\left[S^2+\frac{(K-3)^2}4\right]\sim\chi^2_2\)</span>, where <span class="math inline">\(S\)</span> and <span class="math inline">\(K\)</span> are the skewness and kurtosis of the residuals.</li>
+</ul>
+<p>For the paddy model, the Shapiro–Wilk test on the studentized residuals gives <span class="math inline">\(W=0.9747\)</span> with <span class="math inline">\(p=0.6741\)</span>.</p>
+<div class="callout callout-style-default callout-important callout-titled" title="Note">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Moderate departures from normality matter little for estimation and, by the central limit theorem, little for tests in large samples. Heavy tails and outliers matter more, because least squares gives them too much weight; robust methods (<a href="robust.html" class="quarto-xref"><span>Chapter 16</span></a>) are then preferable. A non-significant normality test in a small sample does not prove normality.</p>
+</div>
+</div>
+</section>
+<section id="testing-homoscedasticity" class="level2" data-number="8.5">
+<h2 data-number="8.5" class="anchored" data-anchor-id="testing-homoscedasticity"><span class="header-section-number">8.5</span> Testing homoscedasticity</h2>
+<ul>
+<li><strong>Breusch–Pagan test</strong> <span class="citation" data-cites="Breusch1979">(<a href="references.html#ref-Breusch1979" role="doc-biblioref">Breusch and Pagan 1979</a>)</span>: regress the squared residuals <span class="math inline">\(e_i^2\)</span> (scaled by <span class="math inline">\(SS_{Res}/n\)</span>) on the regressors (or on any variables suspected to drive the variance). Under <span class="math inline">\(H_0\)</span> of constant variance, <span class="math inline">\(\tfrac12SS_R\)</span> of this auxiliary regression (or <span class="math inline">\(nR^2_{aux}\)</span> in the studentized version of Koenker) is approximately <span class="math inline">\(\chi^2_k\)</span>.</li>
+<li><strong>White’s test</strong>: as Breusch–Pagan, but the auxiliary regression includes the regressors, their squares and cross products.</li>
+<li><strong>Goldfeld–Quandt test</strong> <span class="citation" data-cites="Goldfeld1965">(<a href="references.html#ref-Goldfeld1965" role="doc-biblioref">Goldfeld and Quandt 1965</a>)</span>: order the observations by the variable suspected to be related to the variance, omit <span class="math inline">\(c\)</span> central observations, fit separate regressions to the first and last <span class="math inline">\((n-c)/2\)</span> observations, and compare <span class="math inline">\(F=SS_{Res,2}/SS_{Res,1}\)</span> with <span class="math inline">\(F_{(n-c-2p)/2,\,(n-c-2p)/2}\)</span>.</li>
+<li><strong>Bartlett’s or Levene’s test</strong>: when there are groups of observations (for example replicates at each <span class="math inline">\(x\)</span>), compare the within-group variances.</li>
+</ul>
+<p>For the paddy model, the Breusch–Pagan statistic is <span class="math inline">\(4.028\)</span> on 3 df (<span class="math inline">\(p=0.2585\)</span>), so constant variance is not rejected. Remedies for non-constant variance are discussed in <a href="wlsBoxcox.html" class="quarto-xref"><span>Chapter 12</span></a>.</p>
+</section>
+<section id="sec-res-lof" class="level2" data-number="8.6">
+<h2 data-number="8.6" class="anchored" data-anchor-id="sec-res-lof"><span class="header-section-number">8.6</span> Lack of fit and pure error</h2>
+<p>The residual sum of squares contains two kinds of variation: random error, and any systematic departure of the true mean function from the fitted model (<strong>lack of fit</strong>). When there are <strong>replicate observations</strong> (several <span class="math inline">\(y\)</span> values at the same <span class="math inline">\(x\)</span>), the two can be separated, giving a formal test of the adequacy of the model’s form.</p>
+<p>Suppose there are <span class="math inline">\(m\)</span> distinct levels <span class="math inline">\(x_1,\ldots,x_m\)</span>, with <span class="math inline">\(n_i\)</span> observations <span class="math inline">\(y_{ij}\)</span> at level <span class="math inline">\(x_i\)</span>, <span class="math inline">\(n=\sum n_i\)</span>. Then</p>
+<p><span id="eq-res-lof"><span class="math display">\[\underbrace{\sum_i\sum_j(y_{ij}-\hat y_i)^2}_{SS_{Res}}=\underbrace{\sum_i\sum_j(y_{ij}-\bar y_i)^2}_{SS_{PE}}+\underbrace{\sum_in_i(\bar y_i-\hat y_i)^2}_{SS_{LOF}}. \tag{8.8}\]</span></span></p>
+<p>The <strong>pure error</strong> sum of squares <span class="math inline">\(SS_{PE}\)</span>, with <span class="math inline">\(n-m\)</span> df, depends only on the variation among replicates and estimates <span class="math inline">\(\sigma^2\)</span> whatever the true mean function. The <strong>lack of fit</strong> sum of squares <span class="math inline">\(SS_{LOF}\)</span>, with <span class="math inline">\(m-p\)</span> df, measures how far the fitted values are from the level means. The test of <span class="math inline">\(H_0\)</span>: the model form is adequate is</p>
+<p><span id="eq-res-lofF"><span class="math display">\[F_0=\frac{SS_{LOF}/(m-p)}{SS_{PE}/(n-m)}=\frac{MS_{LOF}}{MS_{PE}}\sim F_{m-p,\,n-m}. \tag{8.9}\]</span></span></p>
+<p>If <span class="math inline">\(F_0\)</span> is significant, the model is inadequate and a different form should be tried. If not, <span class="math inline">\(MS_{LOF}\)</span> and <span class="math inline">\(MS_{PE}\)</span> may be pooled to estimate <span class="math inline">\(\sigma^2\)</span>.</p>
+<div id="exm-res-lof" class="theorem example">
+<p><span class="theorem-title"><strong>Example 8.2</strong></span> A replicated nitrogen trial with six doses (0 to 200 kg N/ha) and three replicates per dose (<code>csv/ndose.csv</code>) was analysed by fitting a straight line. Test for lack of fit.</p>
+<p><strong>Solution</strong></p>
+<p>The straight line gives <span class="math inline">\(SS_{Res}=2.8516\)</span> on 16 df. The pure error sum of squares, the variation of the replicates about their dose means, is <span class="math inline">\(SS_{PE}=0.1927\)</span> on <span class="math inline">\(18-6=12\)</span> df, so <span class="math inline">\(SS_{LOF}=2.8516-0.1927=2.6588\)</span> on <span class="math inline">\(6-2=4\)</span> df.</p>
+<div id="tbl-res-lof" class="bordered quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-res-lof-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;8.2: Lack of fit ANOVA for <a href="#exm-res-lof" class="quarto-xref">Example&nbsp;<span>8.2</span></a>
+</figcaption>
+<div aria-describedby="tbl-res-lof-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="table-bordered caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Source</th>
+<th style="text-align: center;">SS</th>
+<th style="text-align: center;">df</th>
+<th style="text-align: center;">MS</th>
+<th style="text-align: center;"><span class="math inline">\(F\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Regression</td>
+<td style="text-align: center;">15.7112</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Residual</td>
+<td style="text-align: center;">2.8516</td>
+<td style="text-align: center;">16</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">&nbsp;&nbsp;Lack of fit</td>
+<td style="text-align: center;">2.6588</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">0.6647</td>
+<td style="text-align: center;">41.39</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">&nbsp;&nbsp;Pure error</td>
+<td style="text-align: center;">0.1927</td>
+<td style="text-align: center;">12</td>
+<td style="text-align: center;">0.0161</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Total</td>
+<td style="text-align: center;">18.5628</td>
+<td style="text-align: center;">17</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p><span class="math inline">\(F_0=41.39\)</span> far exceeds <span class="math inline">\(F_{0.05}(4,12)=3.26\)</span>: the straight line is inadequate, even though its <span class="math inline">\(R^2=0.846\)</span> looks respectable. The yield response to N is curved (diminishing returns), and a quadratic model is fitted in <a href="polynomial.html" class="quarto-xref"><span>Chapter 13</span></a>.</p>
+</div>
+<div class="callout callout-style-default callout-important callout-titled" title="Note">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>When there are no exact replicates, <strong>near neighbours</strong> (observations with nearly the same <span class="math inline">\(\mathbf x\)</span>) can be grouped to give an approximate pure error estimate. In designed experiments the replicates of each treatment provide pure error naturally, which is one reason replication is a basic principle of experimental design.</p>
+</div>
+</div>
+</section>
+<section id="r-practical" class="level2" data-number="8.7">
+<h2 data-number="8.7" class="anchored" data-anchor-id="r-practical"><span class="header-section-number">8.7</span> R practical</h2>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>pd  <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"csv/paddy.csv"</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">lm</span>(yield <span class="sc">~</span> N <span class="sc">+</span> P <span class="sc">+</span> K, <span class="at">data =</span> pd)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>e  <span class="ot">&lt;-</span> <span class="fu">resid</span>(fit)                         <span class="co"># raw residuals</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>d  <span class="ot">&lt;-</span> e <span class="sc">/</span> <span class="fu">sigma</span>(fit)                     <span class="co"># standardized  d_i</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>r  <span class="ot">&lt;-</span> <span class="fu">rstandard</span>(fit)                     <span class="co"># studentized   r_i (internal)</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>t  <span class="ot">&lt;-</span> <span class="fu">rstudent</span>(fit)                      <span class="co"># R-student     t_i (external)</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>h  <span class="ot">&lt;-</span> <span class="fu">hatvalues</span>(fit)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>pe <span class="ot">&lt;-</span> e <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> h)                        <span class="co"># PRESS residuals</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>PRESS <span class="ot">&lt;-</span> <span class="fu">sum</span>(pe<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">PRESS =</span> PRESS, <span class="at">R2pred =</span> <span class="dv">1</span> <span class="sc">-</span> PRESS <span class="sc">/</span> <span class="fu">sum</span>((pd<span class="sc">$</span>yield <span class="sc">-</span> <span class="fu">mean</span>(pd<span class="sc">$</span>yield))<span class="sc">^</span><span class="dv">2</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt;       PRESS      R2pred 
+#&gt; 241.9882371   0.1551683</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">head</span>(<span class="fu">cbind</span>(e, d, r, t, h, pe)), <span class="dv">3</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt;        e      d      r      t     h     pe
+#&gt; 1  1.599  0.672  0.721  0.714 0.131  1.840
+#&gt; 2  5.433  2.285  2.457  2.749 0.135  6.282
+#&gt; 3  0.217  0.091  0.095  0.093 0.076  0.234
+#&gt; 4  0.502  0.211  0.227  0.222 0.132  0.579
+#&gt; 5 -2.261 -0.951 -0.978 -0.977 0.055 -2.392
+#&gt; 6 -2.512 -1.056 -1.161 -1.169 0.173 -3.036</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">shapiro.test</span>(r)                          <span class="co"># normality</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; 
+#&gt;  Shapiro-Wilk normality test
+#&gt; 
+#&gt; data:  r
+#&gt; W = 0.97471, p-value = 0.6741</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>lmtest<span class="sc">::</span><span class="fu">bptest</span>(fit)                      <span class="co"># Breusch-Pagan (studentized)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; 
+#&gt;  studentized Breusch-Pagan test
+#&gt; 
+#&gt; data:  fit
+#&gt; BP = 4.0276, df = 3, p-value = 0.2585</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>lmtest<span class="sc">::</span><span class="fu">gqtest</span>(fit, <span class="at">order.by =</span> <span class="sc">~</span> N, <span class="at">data =</span> pd)   <span class="co"># Goldfeld-Quandt</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; 
+#&gt;  Goldfeld-Quandt test
+#&gt; 
+#&gt; data:  fit
+#&gt; GQ = 1.9822, df1 = 11, df2 = 11, p-value = 0.1359
+#&gt; alternative hypothesis: variance increases from segment 1 to 2</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>car<span class="sc">::</span><span class="fu">outlierTest</span>(fit)                    <span class="co"># Bonferroni test on max |t_i|</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; No Studentized residuals with Bonferroni p &lt; 0.05
+#&gt; Largest |rstudent|:
+#&gt;     rstudent unadjusted p-value Bonferroni p
+#&gt; 17 -3.034943          0.0055511      0.16653</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>car<span class="sc">::</span><span class="fu">crPlots</span>(fit)                        <span class="co"># component + residual plots</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="residuals_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Lack of fit test with replicated data</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>nd   <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"csv/ndose.csv"</span>)</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>line <span class="ot">&lt;-</span> <span class="fu">lm</span>(yield <span class="sc">~</span> N, <span class="at">data =</span> nd)</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>sat  <span class="ot">&lt;-</span> <span class="fu">lm</span>(yield <span class="sc">~</span> <span class="fu">factor</span>(N), <span class="at">data =</span> nd)   <span class="co"># one mean per dose = pure error model</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(line, sat)                            <span class="co"># F for lack of fit</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; Analysis of Variance Table
+#&gt; 
+#&gt; Model 1: yield ~ N
+#&gt; Model 2: yield ~ factor(N)
+#&gt;   Res.Df     RSS Df Sum of Sq      F    Pr(&gt;F)    
+#&gt; 1     16 2.85157                                  
+#&gt; 2     12 0.19273  4    2.6588 41.386 6.287e-07 ***
+#&gt; ---
+#&gt; Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-caution callout-titled" title="Historical Insights">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Historical Insights
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Looking at residuals</strong></p>
+<p>Before electronic computers, residuals were rarely examined because each one required extra hand calculation. The systematic study of residuals began with F. J. Anscombe and J. W. Tukey in the early 1960s, who argued that “the residuals are the part of the data that the model has not explained, and must be examined”. Anscombe’s famous quartet (1973), four data sets with identical regression lines, correlations and <span class="math inline">\(R^2\)</span> but completely different scatter plots, remains the most persuasive argument that summary statistics alone can never establish the adequacy of a regression model. D. M. Allen’s PRESS statistic (1974) brought cross-validation into routine regression practice <span class="citation" data-cites="Allen1974">(<a href="references.html#ref-Allen1974" role="doc-biblioref">Allen 1974</a>)</span>.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled" title="Quotes to Inspire">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Quotes to Inspire
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>“The greatest value of a picture is when it forces us to notice what we never expected to see.”</strong><br>
+<strong>- John W. Tukey</strong></p>
+</div>
+</div>
+</section>
+<section id="chapter-summary" class="level2" data-number="8.8">
+<h2 data-number="8.8" class="anchored" data-anchor-id="chapter-summary"><span class="header-section-number">8.8</span> Chapter Summary</h2>
+<section id="fill-in-the-blanks" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="fill-in-the-blanks">Fill in the blanks</h3>
+<p>Answers are given at the end of the chapter.</p>
+<ol type="1">
+<li><p>The variance of the <span class="math inline">\(i\)</span>th residual is __________.</p></li>
+<li><p>The standardized residual is <span class="math inline">\(d_i=\)</span> __________.</p></li>
+<li><p>A standardized residual with <span class="math inline">\(|d_i|&gt;\)</span> __________ potentially indicates an outlier.</p></li>
+<li><p>The studentized residual divides <span class="math inline">\(e_i\)</span> by __________.</p></li>
+<li><p>The PRESS residual is related to the ordinary residual by <span class="math inline">\(e_{(i)}=\)</span> __________.</p></li>
+<li><p>The standardized PRESS residual is the same as the __________ residual.</p></li>
+<li><p>Under the model, the R-student residual follows a <span class="math inline">\(t\)</span> distribution with __________ degrees of freedom.</p></li>
+<li><p>A funnel shape in the plot of residuals against fitted values indicates __________.</p></li>
+<li><p>The pure error sum of squares has __________ degrees of freedom when there are <span class="math inline">\(m\)</span> distinct levels and <span class="math inline">\(n\)</span> observations.</p></li>
+<li><p>The lack of fit sum of squares has __________ degrees of freedom.</p></li>
+</ol>
+</section>
+<section id="short-answer-questions" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="short-answer-questions">Short-answer questions</h3>
+<ol type="1">
+<li><p>Why do residuals not have equal variances even when the errors do?</p></li>
+<li><p>Describe the methods for scaling residuals.</p></li>
+<li><p>Explain the procedure for computing PRESS residuals.</p></li>
+<li><p>State the Sherman–Morrison result and use it to prove <span class="math inline">\(e_{(i)}=e_i/(1-h_{ii})\)</span>.</p></li>
+<li><p>Show that the standardized PRESS residual equals the studentized residual.</p></li>
+<li><p>Why is R-student preferred to the studentized residual for detecting outliers?</p></li>
+<li><p>What does a large difference between <span class="math inline">\(e_i\)</span> and <span class="math inline">\(e_{(i)}\)</span> indicate?</p></li>
+<li><p>Describe the residual plots used to check model adequacy and what each reveals.</p></li>
+<li><p>Describe the Breusch–Pagan and Goldfeld–Quandt tests.</p></li>
+<li><p>Explain lack of fit and pure error. When can the lack of fit test be performed?</p></li>
+</ol>
+</section>
+<section id="numerical-and-conceptual-questions" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="numerical-and-conceptual-questions">Numerical and conceptual questions</h3>
+<p>Answers are given at the end of the chapter.</p>
+<ol type="1">
+<li><p><span class="math inline">\(e_i=2.4\)</span>, <span class="math inline">\(MS_{Res}=1.44\)</span>, <span class="math inline">\(h_{ii}=0.36\)</span>. Compute <span class="math inline">\(d_i\)</span>, <span class="math inline">\(r_i\)</span> and <span class="math inline">\(e_{(i)}\)</span>.</p></li>
+<li><p>For Question 1 with <span class="math inline">\(n=20\)</span>, <span class="math inline">\(p=4\)</span>, compute <span class="math inline">\(S^2_{(i)}\)</span> and <span class="math inline">\(t_i\)</span>.</p></li>
+<li><p>A model gives <span class="math inline">\(SS_{Res}=40\)</span>, <span class="math inline">\(PRESS=65\)</span>, <span class="math inline">\(SS_T=200\)</span>. Find <span class="math inline">\(R^2\)</span> and <span class="math inline">\(R^2_{\text{prediction}}\)</span>.</p></li>
+<li><p>In simple regression with <span class="math inline">\(n=10\)</span>, <span class="math inline">\(\bar x=5\)</span>, <span class="math inline">\(S_{xx}=40\)</span>, find <span class="math inline">\(h_{ii}\)</span> for <span class="math inline">\(x_i=9\)</span>.</p></li>
+<li><p>A data set has <span class="math inline">\(n=24\)</span> observations at 8 distinct <span class="math inline">\(x\)</span> levels; a straight line is fitted. Give the df for pure error and lack of fit.</p></li>
+<li><p>For Question 5, <span class="math inline">\(SS_{Res}=30\)</span> and <span class="math inline">\(SS_{PE}=18\)</span>. Test for lack of fit.</p></li>
+<li><p>If <span class="math inline">\(h_{ii}=1\)</span>, what happens to <span class="math inline">\(e_i\)</span> and <span class="math inline">\(e_{(i)}\)</span>?</p></li>
+<li><p>Two observations have the same <span class="math inline">\(e_i=1.5\)</span>, with <span class="math inline">\(h_{ii}=0.1\)</span> and <span class="math inline">\(0.6\)</span>. Which has the larger studentized residual?</p></li>
+</ol>
+</section>
+<section id="important-formulae" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="important-formulae">Important formulae</h3>
+<p>Scaled residuals:</p>
+<p><span class="math display">\[
+d_i=\frac{e_i}{\sqrt{MS_{Res}}},\qquad r_i=\frac{e_i}{\sqrt{MS_{Res}(1-h_{ii})}},\qquad t_i=\frac{e_i}{\sqrt{S^2_{(i)}(1-h_{ii})}}
+\]</span></p>
+<p>Deleted variance estimate:</p>
+<p><span class="math display">\[
+S^2_{(i)}=\frac{(n-p)MS_{Res}-e_i^2/(1-h_{ii})}{n-p-1}
+\]</span></p>
+<p>PRESS residual and statistic:</p>
+<p><span class="math display">\[
+e_{(i)}=\frac{e_i}{1-h_{ii}},\qquad PRESS=\sum\left(\frac{e_i}{1-h_{ii}}\right)^2,\qquad R^2_{pred}=1-\frac{PRESS}{SS_T}
+\]</span></p>
+<p>Lack of fit test:</p>
+<p><span class="math display">\[
+F_0=\frac{SS_{LOF}/(m-p)}{SS_{PE}/(n-m)}
+\]</span></p>
+</section>
+<section id="quick-revision" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="quick-revision">Quick revision</h3>
+<ul>
+<li><span class="math inline">\(V(e_i)=\sigma^2(1-h_{ii})\)</span> → residuals are correlated with unequal variances.</li>
+<li><span class="math inline">\(d_i\)</span> → divide by <span class="math inline">\(\sqrt{MS_{Res}}\)</span>; <span class="math inline">\(r_i\)</span> → also by <span class="math inline">\(\sqrt{1-h_{ii}}\)</span>; <span class="math inline">\(t_i\)</span> → use <span class="math inline">\(S_{(i)}\)</span>.</li>
+<li>PRESS residual <span class="math inline">\(=e_i/(1-h_{ii})\)</span> → leave-one-out prediction error without refitting.</li>
+<li>Plots: Q–Q (normality), residual vs fitted (variance, form), vs <span class="math inline">\(x_j\)</span> (form), vs order (autocorrelation).</li>
+<li>Tests: Shapiro–Wilk (normality), Breusch–Pagan, Goldfeld–Quandt (constant variance).</li>
+<li>Replicates → <span class="math inline">\(SS_{Res}=SS_{PE}+SS_{LOF}\)</span> → <span class="math inline">\(F\)</span> test of model form.</li>
+</ul>
+</section>
+<section id="answers-to-fill-in-the-blanks" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="answers-to-fill-in-the-blanks">Answers to fill in the blanks</h3>
+<div class="answer-key">
+<p><code>1.</code> <span class="math inline">\(\sigma^2(1-h_{ii})\)</span> <code>2.</code> <span class="math inline">\(e_i/\sqrt{MS_{Res}}\)</span> <code>3.</code> 3 <code>4.</code> <span class="math inline">\(\sqrt{MS_{Res}(1-h_{ii})}\)</span> <code>5.</code> <span class="math inline">\(e_i/(1-h_{ii})\)</span> <code>6.</code> Studentized <code>7.</code> <span class="math inline">\(n-p-1\)</span> <code>8.</code> Non-constant variance (heteroscedasticity) <code>9.</code> <span class="math inline">\(n-m\)</span> <code>10.</code> <span class="math inline">\(m-p\)</span></p>
+</div>
+</section>
+<section id="solutions-to-numerical-and-conceptual-questions" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="solutions-to-numerical-and-conceptual-questions">Solutions to numerical and conceptual questions</h3>
+<ol type="1">
+<li><p><span class="math inline">\(d_i=2.4/1.2=2.0\)</span>; <span class="math inline">\(r_i=2.4/\sqrt{1.44\times0.64}=2.5\)</span>; <span class="math inline">\(e_{(i)}=2.4/0.64=3.75\)</span> (<a href="#eq-res-std" class="quarto-xref">Equation&nbsp;<span>8.1</span></a>, <a href="#eq-res-stud" class="quarto-xref">Equation&nbsp;<span>8.2</span></a>, <a href="#eq-res-press" class="quarto-xref">Equation&nbsp;<span>8.4</span></a>).</p></li>
+<li><p>By <a href="#eq-res-si" class="quarto-xref">Equation&nbsp;<span>8.6</span></a>, <span class="math inline">\(S^2_{(i)}=\dfrac{16(1.44)-5.76/0.64}{15}=\dfrac{23.04-9}{15}=0.936\)</span>; <span class="math inline">\(t_i=2.4/\sqrt{0.936\times0.64}=3.10\)</span>.</p></li>
+<li><p><span class="math inline">\(R^2=1-40/200=0.80\)</span>; <span class="math inline">\(R^2_{pred}=1-65/200=0.675\)</span>.</p></li>
+<li><p><span class="math inline">\(h_{ii}=\frac1{10}+\frac{(9-5)^2}{40}=0.5\)</span>.</p></li>
+<li><p>Pure error: <span class="math inline">\(24-8=16\)</span> df; lack of fit: <span class="math inline">\(8-2=6\)</span> df.</p></li>
+<li><p><span class="math inline">\(SS_{LOF}=12\)</span>; by <a href="#eq-res-lofF" class="quarto-xref">Equation&nbsp;<span>8.9</span></a>, <span class="math inline">\(F_0=\dfrac{12/6}{18/16}=1.78&lt;F_{0.05}(6,16)=2.74\)</span>; no significant lack of fit.</p></li>
+<li><p><span class="math inline">\(V(e_i)=0\)</span>, so <span class="math inline">\(e_i=0\)</span>: the fit passes exactly through the point, and <span class="math inline">\(e_{(i)}\)</span> is undefined; the point alone determines one parameter.</p></li>
+<li><p>The one with <span class="math inline">\(h_{ii}=0.6\)</span>: <span class="math inline">\(r_i\propto1/\sqrt{1-h_{ii}}\)</span>, giving <span class="math inline">\(1.5/\sqrt{0.4}=2.37\)</span> vs <span class="math inline">\(1.5/\sqrt{0.9}=1.58\)</span> (in units of <span class="math inline">\(\sqrt{MS_{Res}}\)</span>).</p></li>
+</ol>
+
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list" style="display: none">
+<div id="ref-Allen1974" class="csl-entry" role="listitem">
+Allen, David M. 1974. <span>“The Relationship Between Variable Selection and Data Augmentation and a Method for Prediction.”</span> <em>Technometrics</em> 16 (1): 125–27. <a href="https://doi.org/10.1080/00401706.1974.10489157">https://doi.org/10.1080/00401706.1974.10489157</a>.
+</div>
+<div id="ref-Breusch1979" class="csl-entry" role="listitem">
+Breusch, T. S., and A. R. Pagan. 1979. <span>“A Simple Test for Heteroscedasticity and Random Coefficient Variation.”</span> <em>Econometrica</em> 47 (5): 1287–94. <a href="https://doi.org/10.2307/1911963">https://doi.org/10.2307/1911963</a>.
+</div>
+<div id="ref-Chatterjee2012" class="csl-entry" role="listitem">
+Chatterjee, Samprit, and Ali S. Hadi. 2012. <em>Regression Analysis by Example</em>. 5th ed. Hoboken, NJ: John Wiley &amp; Sons.
+</div>
+<div id="ref-Draper1998" class="csl-entry" role="listitem">
+Draper, Norman R., and Harry Smith. 1998. <em>Applied Regression Analysis</em>. 3rd ed. New York: John Wiley &amp; Sons.
+</div>
+<div id="ref-Goldfeld1965" class="csl-entry" role="listitem">
+Goldfeld, Stephen M., and Richard E. Quandt. 1965. <span>“Some Tests for Homoscedasticity.”</span> <em>Journal of the American Statistical Association</em> 60 (310): 539–47. <a href="https://doi.org/10.1080/01621459.1965.10480811">https://doi.org/10.1080/01621459.1965.10480811</a>.
+</div>
+<div id="ref-Montgomery2021" class="csl-entry" role="listitem">
+Montgomery, Douglas C., Elizabeth A. Peck, and G. Geoffrey Vining. 2021. <em>Introduction to Linear Regression Analysis</em>. 6th ed. Hoboken, NJ: John Wiley &amp; Sons.
+</div>
+<div id="ref-Shapiro1965" class="csl-entry" role="listitem">
+Shapiro, S. S., and M. B. Wilk. 1965. <span>“An Analysis of Variance Test for Normality (Complete Samples).”</span> <em>Biometrika</em> 52 (3/4): 591–611. <a href="https://doi.org/10.2307/2333709">https://doi.org/10.2307/2333709</a>.
+</div>
+<div id="ref-Sherman1950" class="csl-entry" role="listitem">
+Sherman, Jack, and Winifred J. Morrison. 1950. <span>“Adjustment of an Inverse Matrix Corresponding to a Change in One Element of a Given Matrix.”</span> <em>The Annals of Mathematical Statistics</em> 21 (1): 124–27. <a href="https://doi.org/10.1214/aoms/1177729893">https://doi.org/10.1214/aoms/1177729893</a>.
+</div>
+</div>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const disableStylesheet = (stylesheets) => {
+    for (let i=0; i < stylesheets.length; i++) {
+      const stylesheet = stylesheets[i];
+      stylesheet.rel = 'prefetch';
+    }
+  }
+  const enableStylesheet = (stylesheets) => {
+    for (let i=0; i < stylesheets.length; i++) {
+      const stylesheet = stylesheets[i];
+      stylesheet.rel = 'stylesheet';
+    }
+  }
+  const manageTransitions = (selector, allowTransitions) => {
+    const els = window.document.querySelectorAll(selector);
+    for (let i=0; i < els.length; i++) {
+      const el = els[i];
+      if (allowTransitions) {
+        el.classList.remove('notransition');
+      } else {
+        el.classList.add('notransition');
+      }
+    }
+  }
+  const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+    const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+    const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+    let newTheme = '';
+    if(darkModeDefault) {
+      newTheme = isAlternate ? baseTheme : alternateTheme;
+    } else {
+      newTheme = isAlternate ? alternateTheme : baseTheme;
+    }
+    const changeGiscusTheme = () => {
+      // From: https://github.com/giscus/giscus/issues/336
+      const sendMessage = (message) => {
+        const iframe = document.querySelector('iframe.giscus-frame');
+        if (!iframe) return;
+        iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+      }
+      sendMessage({
+        setConfig: {
+          theme: newTheme
+        }
+      });
+    }
+    const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+    if (isGiscussLoaded) {
+      changeGiscusTheme();
+    }
+  }
+  const toggleColorMode = (alternate) => {
+    // Switch the stylesheets
+    const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+    manageTransitions('#quarto-margin-sidebar .nav-link', false);
+    if (alternate) {
+      enableStylesheet(alternateStylesheets);
+      for (const sheetNode of alternateStylesheets) {
+        if (sheetNode.id === "quarto-bootstrap") {
+          toggleBodyColorMode(sheetNode);
+        }
+      }
+    } else {
+      disableStylesheet(alternateStylesheets);
+      toggleBodyColorPrimary();
+    }
+    manageTransitions('#quarto-margin-sidebar .nav-link', true);
+    // Switch the toggles
+    const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+    for (let i=0; i < toggles.length; i++) {
+      const toggle = toggles[i];
+      if (toggle) {
+        if (alternate) {
+          toggle.classList.add("alternate");     
+        } else {
+          toggle.classList.remove("alternate");
+        }
+      }
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455)
+    if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+      manageTransitions("body", false);
+      window.scrollTo(0, 1);
+      setTimeout(() => {
+        window.scrollTo(0, 0);
+        manageTransitions("body", true);
+      }, 40);  
+    }
+  }
+  const isFileUrl = () => { 
+    return window.location.protocol === 'file:';
+  }
+  const hasAlternateSentinel = () => {  
+    let styleSentinel = getColorSchemeSentinel();
+    if (styleSentinel !== null) {
+      return styleSentinel === "alternate";
+    } else {
+      return false;
+    }
+  }
+  const setStyleSentinel = (alternate) => {
+    const value = alternate ? "alternate" : "default";
+    if (!isFileUrl()) {
+      window.localStorage.setItem("quarto-color-scheme", value);
+    } else {
+      localAlternateSentinel = value;
+    }
+  }
+  const getColorSchemeSentinel = () => {
+    if (!isFileUrl()) {
+      const storageValue = window.localStorage.getItem("quarto-color-scheme");
+      return storageValue != null ? storageValue : localAlternateSentinel;
+    } else {
+      return localAlternateSentinel;
+    }
+  }
+  const darkModeDefault = false;
+  let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+  // Dark / light mode switch
+  window.quartoToggleColorScheme = () => {
+    // Read the current dark / light value 
+    let toAlternate = !hasAlternateSentinel();
+    toggleColorMode(toAlternate);
+    setStyleSentinel(toAlternate);
+    toggleGiscusIfUsed(toAlternate, darkModeDefault);
+  };
+  // Ensure there is a toggle, if there isn't float one in the top right
+  if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+    const a = window.document.createElement('a');
+    a.classList.add('top-right');
+    a.classList.add('quarto-color-scheme-toggle');
+    a.href = "";
+    a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+    const i = window.document.createElement("i");
+    i.classList.add('bi');
+    a.appendChild(i);
+    window.document.body.appendChild(a);
+  }
+  // Switch to dark mode if need be
+  if (hasAlternateSentinel()) {
+    toggleColorMode(true);
+  } else {
+    toggleColorMode(false);
+  }
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp("https:\/\/kaumelon\.github\.io\/Regression\/");
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./inference.html" class="pagination-link" aria-label="Hypothesis Testing, Confidence Regions and Goodness of Fit">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Hypothesis Testing, Confidence Regions and Goodness of Fit</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./influence.html" class="pagination-link" aria-label="Diagnostics for Leverage and Influence">
+        <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Diagnostics for Leverage and Influence</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Published by PAPAYA publishing division of <a href="https://www.statoberry.com/papaya"><img src="./images/statoberry.png" class="img-fluid" style="width: auto; height: 35px; padding-left: 10px; padding-right: 10px; margin-bottom:5px;"></a></p>
+</div>   
+    <div class="nav-footer-center">
+<p><a href="https://www.statoberry.com/papaya"><img src="./images/papayalogo.png" class="img-fluid" style="width: auto; height: 90px; padding-left: 10px; padding-right: 10px; margin-bottom:5px;"></a></p>
+</div>
+    <div class="nav-footer-right">
+<p>Licenced under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC-BY-NC-ND 4.0 Int License</a> <a href="http://creativecommons.org/licenses/by-nc-nd/4.0/"><img src="./images/cclogo.png" class="img-fluid" style="width: auto; height: 35px; padding-left: 10px; padding-right: 10px; margin-bottom:5px;"></a> Built with <a href="https://quarto.org/">Quarto</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

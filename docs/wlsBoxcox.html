@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.6.42">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>12&nbsp; Heteroscedasticity, Weighted Least Squares and Transformations – REGRESSION ANALYSIS</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./polynomial.html" rel="next">
+<link href="./multicollinearity.html" rel="prev">
+<link href="./images/cover.png" rel="icon" type="image/png">
+<script src="site_libs/quarto-html/quarto.js"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-2f5df379a58b258e96c21c0638c20c03.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-b53751a350365c71b6c909e95f209ed1.css" rel="prefetch" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-8f359c8961032c77232987adfa63b820.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-ebf8a89725ddd43957fe38c8055a2064.min.css" rel="prefetch" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>
+/* Natural column widths for short data tables; retain local mobile scrolling. */
+main table.compact-data-table {
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+  margin-inline: auto;
+  table-layout: auto;
+}
+main table.compact-data-table th,
+main table.compact-data-table td {
+  padding: 0.4em 1em;
+  vertical-align: middle;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+</style>
+<script>
+// kable HTML cells retain $...$ delimiters; Pandoc's normal prose uses \(...\).
+// Support both without changing the table data, markup, or print rendering.
+window.MathJax = {
+  tex: {
+    inlineMath: { "[+]": [["$", "$"]] },
+    processEscapes: true
+  }
+};
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<meta property="og:title" content="12&nbsp; Heteroscedasticity, Weighted Least Squares and Transformations – REGRESSION ANALYSIS">
+<meta property="og:description" content="">
+<meta property="og:image" content="https://kaumelon.github.io/Regression/images/cover.png">
+<meta property="og:site_name" content="REGRESSION ANALYSIS">
+<meta property="og:image:alt" content="Regression Analysis">
+<meta property="og:image:height" content="1200">
+<meta property="og:image:width" content="900">
+<meta name="twitter:title" content="12&nbsp; Heteroscedasticity, Weighted Least Squares and Transformations – REGRESSION ANALYSIS">
+<meta name="twitter:description" content="">
+<meta name="twitter:image" content="https://kaumelon.github.io/Regression/images/cover.png">
+<meta name="twitter:image:alt" content="Regression Analysis">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image-height" content="1200">
+<meta name="twitter:image-width" content="900">
+</head>
+
+<body class="nav-sidebar floating">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./residuals.html">Diagnostics and Remedies</a></li><li class="breadcrumb-item"><a href="./wlsBoxcox.html"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Heteroscedasticity, Weighted Least Squares and Transformations</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      <img src="./images/cover.png" alt="" class="sidebar-logo py-0 d-lg-inline d-none">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">REGRESSION ANALYSIS</a> 
+        <div class="sidebar-tools-main tools-wide">
+    <a href="https://github.com/KAUMELON/Regression" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./preface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Foundations</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction to Regression Analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./correlation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Correlation Analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./simpleReg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Simple Linear Regression</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">The General Linear Model</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./multipleReg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Multiple Linear Regression in Matrix Form</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./mleGaussMarkov.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Maximum Likelihood Estimation and the Gauss–Markov Theorem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./standardized.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Standardized Regression Coefficients</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Hypothesis Testing, Confidence Regions and Goodness of Fit</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Diagnostics and Remedies</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./residuals.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Residual Analysis and Model Adequacy Checking</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./influence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Diagnostics for Leverage and Influence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./autocorrelation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Autocorrelated Errors</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./multicollinearity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Multicollinearity</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./wlsBoxcox.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Heteroscedasticity, Weighted Least Squares and Transformations</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Extending the Model</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./polynomial.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Polynomial Regression, Orthogonal Polynomials and Optimum Doses</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./dummy.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Indicator (Dummy) Variables</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./selection.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Selection of Variables and Model Building</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./robust.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Least Median of Squares and Robust Regression</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./nonlinear.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Nonlinear Regression</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix_matrix.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Matrix Results Used in Regression</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix_practicals.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">R Practicals</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix_syllabus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Syllabus Coverage</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#consequences" id="toc-consequences" class="nav-link active" data-scroll-target="#consequences"><span class="header-section-number">12.1</span> Consequences</a></li>
+  <li><a href="#generalized-least-squares" id="toc-generalized-least-squares" class="nav-link" data-scroll-target="#generalized-least-squares"><span class="header-section-number">12.2</span> Generalized least squares</a></li>
+  <li><a href="#sec-wls-wls" id="toc-sec-wls-wls" class="nav-link" data-scroll-target="#sec-wls-wls"><span class="header-section-number">12.3</span> Weighted least squares</a></li>
+  <li><a href="#choosing-the-weights" id="toc-choosing-the-weights" class="nav-link" data-scroll-target="#choosing-the-weights"><span class="header-section-number">12.4</span> Choosing the weights</a></li>
+  <li><a href="#sec-wls-grouped" id="toc-sec-wls-grouped" class="nav-link" data-scroll-target="#sec-wls-grouped"><span class="header-section-number">12.5</span> Regression equation on grouped data</a></li>
+  <li><a href="#variance-stabilizing-transformations" id="toc-variance-stabilizing-transformations" class="nav-link" data-scroll-target="#variance-stabilizing-transformations"><span class="header-section-number">12.6</span> Variance-stabilizing transformations</a></li>
+  <li><a href="#sec-wls-boxcox" id="toc-sec-wls-boxcox" class="nav-link" data-scroll-target="#sec-wls-boxcox"><span class="header-section-number">12.7</span> The Box–Cox family of transformations</a></li>
+  <li><a href="#r-practical" id="toc-r-practical" class="nav-link" data-scroll-target="#r-practical"><span class="header-section-number">12.8</span> R practical</a></li>
+  <li><a href="#chapter-summary" id="toc-chapter-summary" class="nav-link" data-scroll-target="#chapter-summary"><span class="header-section-number">12.9</span> Chapter Summary</a>
+  <ul class="collapse">
+  <li><a href="#fill-in-the-blanks" id="toc-fill-in-the-blanks" class="nav-link" data-scroll-target="#fill-in-the-blanks">Fill in the blanks</a></li>
+  <li><a href="#short-answer-questions" id="toc-short-answer-questions" class="nav-link" data-scroll-target="#short-answer-questions">Short-answer questions</a></li>
+  <li><a href="#numerical-and-conceptual-questions" id="toc-numerical-and-conceptual-questions" class="nav-link" data-scroll-target="#numerical-and-conceptual-questions">Numerical and conceptual questions</a></li>
+  <li><a href="#important-formulae" id="toc-important-formulae" class="nav-link" data-scroll-target="#important-formulae">Important formulae</a></li>
+  <li><a href="#quick-revision" id="toc-quick-revision" class="nav-link" data-scroll-target="#quick-revision">Quick revision</a></li>
+  <li><a href="#answers-to-fill-in-the-blanks" id="toc-answers-to-fill-in-the-blanks" class="nav-link" data-scroll-target="#answers-to-fill-in-the-blanks">Answers to fill in the blanks</a></li>
+  <li><a href="#solutions-to-numerical-and-conceptual-questions" id="toc-solutions-to-numerical-and-conceptual-questions" class="nav-link" data-scroll-target="#solutions-to-numerical-and-conceptual-questions">Solutions to numerical and conceptual questions</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./residuals.html">Diagnostics and Remedies</a></li><li class="breadcrumb-item"><a href="./wlsBoxcox.html"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Heteroscedasticity, Weighted Least Squares and Transformations</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-wls" class="quarto-section-identifier"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Heteroscedasticity, Weighted Least Squares and Transformations</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>The assumption <span class="math inline">\(V(\varepsilon_i)=\sigma^2\)</span> for all <span class="math inline">\(i\)</span> is called <strong>homoscedasticity</strong>. When the error variance changes from observation to observation the errors are <strong>heteroscedastic</strong>. Heteroscedasticity is common in agricultural and economic data <span class="citation" data-cites="Montgomery2021 Draper1998 Gujarati2009">(<a href="references.html#ref-Montgomery2021" role="doc-biblioref">Montgomery, Peck, and Vining 2021</a>; <a href="references.html#ref-Draper1998" role="doc-biblioref">Draper and Smith 1998</a>; <a href="references.html#ref-Gujarati2009" role="doc-biblioref">Gujarati and Porter 2009</a>)</span>:</p>
+<ul>
+<li><strong>Size effects</strong>: expenditure, income and output vary more among large farms than among small farms.</li>
+<li><strong>Mean–variance relations</strong>: counts of insects or weeds follow Poisson-like distributions where the variance equals (or increases with) the mean; yields of high-yielding varieties vary more in absolute terms.</li>
+<li><strong>Grouped or averaged data</strong>: an observation that is the mean of <span class="math inline">\(n_i\)</span> units has variance <span class="math inline">\(\sigma^2/n_i\)</span>.</li>
+<li><strong>Proportions</strong>: the variance <span class="math inline">\(\pi(1-\pi)/m\)</span> of a proportion depends on its mean.</li>
+<li><strong>Outliers and misspecification</strong> can also produce apparent heteroscedasticity.</li>
+</ul>
+<section id="consequences" class="level2" data-number="12.1">
+<h2 data-number="12.1" class="anchored" data-anchor-id="consequences"><span class="header-section-number">12.1</span> Consequences</h2>
+<p>With <span class="math inline">\(V(\boldsymbol\varepsilon)=\sigma^2\mathbf V\)</span>, <span class="math inline">\(\mathbf V\)</span> diagonal but <span class="math inline">\(\neq\mathbf I\)</span>:</p>
+<ol type="1">
+<li>OLS estimates remain <strong>unbiased</strong> but are <strong>not BLUE</strong>: observations with large variance receive the same weight as precise ones.</li>
+<li>The true covariance matrix is <span class="math inline">\(\sigma^2(\mathbf X'\mathbf X)^{-1}\mathbf X'\mathbf V\mathbf X(\mathbf X'\mathbf X)^{-1}\)</span>, so the usual standard errors, <span class="math inline">\(t\)</span> and <span class="math inline">\(F\)</span> tests and confidence intervals are <strong>invalid</strong>.</li>
+<li>Prediction intervals have the wrong width: too wide where the variance is small and too narrow where it is large.</li>
+</ol>
+<p>Detection uses residual plots (a funnel in residuals against <span class="math inline">\(\hat y\)</span> or <span class="math inline">\(x_j\)</span>) and the Breusch–Pagan, White or Goldfeld–Quandt tests of <a href="residuals.html" class="quarto-xref"><span>Chapter 8</span></a>.</p>
+</section>
+<section id="generalized-least-squares" class="level2" data-number="12.2">
+<h2 data-number="12.2" class="anchored" data-anchor-id="generalized-least-squares"><span class="header-section-number">12.2</span> Generalized least squares</h2>
+<p>Suppose <span class="math inline">\(\mathbf y=\mathbf X\boldsymbol\beta+\boldsymbol\varepsilon\)</span> with <span class="math inline">\(E(\boldsymbol\varepsilon)=\mathbf 0\)</span> and <span class="math inline">\(V(\boldsymbol\varepsilon)=\sigma^2\mathbf V\)</span>, where <span class="math inline">\(\mathbf V\)</span> is a known positive definite matrix. Since <span class="math inline">\(\mathbf V\)</span> is positive definite, there is a non-singular matrix <span class="math inline">\(\mathbf K\)</span> with <span class="math inline">\(\mathbf V=\mathbf K\mathbf K'\)</span> (for example the Cholesky factor). Premultiplying the model by <span class="math inline">\(\mathbf K^{-1}\)</span>,</p>
+<p><span class="math display">\[\mathbf K^{-1}\mathbf y=\mathbf K^{-1}\mathbf X\boldsymbol\beta+\mathbf K^{-1}\boldsymbol\varepsilon,\qquad\text{i.e.}\qquad \mathbf z=\mathbf B\boldsymbol\beta+\mathbf g,\]</span></p>
+<p>where <span class="math inline">\(V(\mathbf g)=\mathbf K^{-1}\sigma^2\mathbf V\mathbf K'^{-1}=\sigma^2\mathbf I\)</span>. The transformed model satisfies the Gauss–Markov conditions, so OLS on it is BLUE:</p>
+<p><span id="eq-wls-gls"><span class="math display">\[\hat{\boldsymbol\beta}_{GLS}=(\mathbf B'\mathbf B)^{-1}\mathbf B'\mathbf z=(\mathbf X'\mathbf V^{-1}\mathbf X)^{-1}\mathbf X'\mathbf V^{-1}\mathbf y, \tag{12.1}\]</span></span></p>
+<p><span id="eq-wls-glsvar"><span class="math display">\[E(\hat{\boldsymbol\beta}_{GLS})=\boldsymbol\beta,\qquad V(\hat{\boldsymbol\beta}_{GLS})=\sigma^2(\mathbf X'\mathbf V^{-1}\mathbf X)^{-1}. \tag{12.2}\]</span></span></p>
+<p>This is <strong>generalized</strong> (Aitken) <strong>least squares</strong> <span class="citation" data-cites="Aitken1935">(<a href="references.html#ref-Aitken1935" role="doc-biblioref">Aitken 1935</a>)</span>. It minimizes <span class="math inline">\((\mathbf y-\mathbf X\boldsymbol\beta)'\mathbf V^{-1}(\mathbf y-\mathbf X\boldsymbol\beta)\)</span>. The Cochrane–Orcutt transformation of <a href="autocorrelation.html" class="quarto-xref"><span>Chapter 10</span></a> is a special case for AR(1) errors.</p>
+</section>
+<section id="sec-wls-wls" class="level2" data-number="12.3">
+<h2 data-number="12.3" class="anchored" data-anchor-id="sec-wls-wls"><span class="header-section-number">12.3</span> Weighted least squares</h2>
+<p>When the errors are uncorrelated but have unequal variances, <span class="math inline">\(\mathbf V\)</span> is diagonal:</p>
+<p><span class="math display">\[V(\varepsilon_i)=\frac{\sigma^2}{w_i},\qquad \mathbf V=\operatorname{diag}\left(\frac1{w_1},\ldots,\frac1{w_n}\right),\qquad \mathbf W=\mathbf V^{-1}=\operatorname{diag}(w_1,\ldots,w_n).\]</span></p>
+<p>The <strong>weights</strong> <span class="math inline">\(w_i\)</span> are inversely proportional to the error variances. The GLS estimator becomes the <strong>weighted least squares (WLS)</strong> estimator, which minimizes the weighted sum of squares <span class="math inline">\(S_W(\boldsymbol\beta)=\sum_{i=1}^nw_i(y_i-\mathbf x_i'\boldsymbol\beta)^2\)</span>:</p>
+<p><span id="eq-wls-est"><span class="math display">\[\hat{\boldsymbol\beta}_W=(\mathbf X'\mathbf W\mathbf X)^{-1}\mathbf X'\mathbf W\mathbf y. \tag{12.3}\]</span></span></p>
+<p>Equivalently, multiply each observation (including the column of ones) by <span class="math inline">\(\sqrt{w_i}\)</span> and apply OLS to the transformed data.</p>
+<p><u><strong>Properties of WLS estimators</strong></u></p>
+<ol type="1">
+<li>Unbiased: <span class="math inline">\(E(\hat{\boldsymbol\beta}_W)=(\mathbf X'\mathbf W\mathbf X)^{-1}\mathbf X'\mathbf W\mathbf X\boldsymbol\beta=\boldsymbol\beta\)</span>.</li>
+<li><span class="math inline">\(V(\hat{\boldsymbol\beta}_W)=\sigma^2(\mathbf X'\mathbf W\mathbf X)^{-1}\)</span>.</li>
+<li>BLUE among linear unbiased estimators when the weights are correct (Gauss–Markov theorem applied to the transformed model).</li>
+<li><span class="math inline">\(\sigma^2\)</span> is estimated by the weighted residual mean square <span class="math inline">\(MS_{Res,W}=\sum w_ie_i^2/(n-p)\)</span>.</li>
+<li>Observations with small variance (large weight) have more influence on the fit, as they should.</li>
+</ol>
+<p>For simple linear regression, WLS gives</p>
+<p><span id="eq-wls-slr"><span class="math display">\[\hat\beta_{1W}=\frac{\sum w_i(x_i-\bar x_w)(y_i-\bar y_w)}{\sum w_i(x_i-\bar x_w)^2},\qquad \hat\beta_{0W}=\bar y_w-\hat\beta_{1W}\bar x_w, \tag{12.4}\]</span></span></p>
+<p>where <span class="math inline">\(\bar x_w=\sum w_ix_i/\sum w_i\)</span> and <span class="math inline">\(\bar y_w=\sum w_iy_i/\sum w_i\)</span> are weighted means.</p>
+</section>
+<section id="choosing-the-weights" class="level2" data-number="12.4">
+<h2 data-number="12.4" class="anchored" data-anchor-id="choosing-the-weights"><span class="header-section-number">12.4</span> Choosing the weights</h2>
+<ol type="1">
+<li><strong>Known structure.</strong> If <span class="math inline">\(V(\varepsilon_i)\propto x_i\)</span> then <span class="math inline">\(w_i=1/x_i\)</span>; if the standard deviation is proportional to <span class="math inline">\(x_i\)</span>, <span class="math inline">\(V(\varepsilon_i)\propto x_i^2\)</span> and <span class="math inline">\(w_i=1/x_i^2\)</span>. In the latter case, dividing the model <span class="math inline">\(y_i=\beta_0+\beta_1x_i+\varepsilon_i\)</span> by <span class="math inline">\(x_i\)</span> gives <span class="math inline">\(y_i/x_i=\beta_1+\beta_0(1/x_i)+\varepsilon_i/x_i\)</span>, a homoscedastic model in which the roles of slope and intercept are exchanged.</li>
+<li><strong>Replicates.</strong> If there are replicate observations at each <span class="math inline">\(x\)</span> level, estimate the variance <span class="math inline">\(s_i^2\)</span> at each level and use <span class="math inline">\(w_i=1/s_i^2\)</span> (or smooth the <span class="math inline">\(s_i^2\)</span> against <span class="math inline">\(\bar x_i\)</span> first).</li>
+<li><strong>Grouped data.</strong> When each <span class="math inline">\(y_i\)</span> is the mean of <span class="math inline">\(n_i\)</span> observations, <span class="math inline">\(V(\bar y_i)=\sigma^2/n_i\)</span>, so <span class="math inline">\(w_i=n_i\)</span> (<a href="#sec-wls-grouped" class="quarto-xref"><span>Section 12.5</span></a>).</li>
+<li><strong>Estimated weights (feasible GLS).</strong> Fit OLS, regress <span class="math inline">\(|e_i|\)</span> (or <span class="math inline">\(e_i^2\)</span>, or <span class="math inline">\(\ln e_i^2\)</span>) on <span class="math inline">\(x\)</span> or <span class="math inline">\(\hat y\)</span> to model the variance function, set <span class="math inline">\(w_i=1/\hat\sigma_i^2\)</span>, and refit by WLS; iterate if necessary (<strong>iteratively reweighted least squares</strong>).</li>
+</ol>
+<p>When the form of heteroscedasticity is unknown, OLS can be retained with <strong>heteroscedasticity-consistent (White) standard errors</strong>, <span class="math inline">\(\widehat V(\hat{\boldsymbol\beta})=(\mathbf X'\mathbf X)^{-1}\mathbf X'\operatorname{diag}(e_i^2)\mathbf X(\mathbf X'\mathbf X)^{-1}\)</span>, which give valid large-sample inference.</p>
+<div id="exm-wls" class="theorem example">
+<p><span class="theorem-title"><strong>Example 12.1</strong></span> Annual input expenditure (Rs ’000) and farm size (ha) for 30 farms are in <code>csv/inputs.csv</code>. Fit a regression of expenditure on size, test for heteroscedasticity, and refit by WLS if necessary.</p>
+<p><strong>Solution</strong></p>
+<p>OLS gives <span class="math inline">\(\widehat{\text{expend}}=2.456+10.424\,\text{size}\)</span>. The residual plot (<a href="#fig-wls-resid" class="quarto-xref">Figure&nbsp;<span>12.1</span></a>) shows a clear funnel, and the Breusch–Pagan test gives <span class="math inline">\(\chi^2=7.650\)</span> on 1 df (<span class="math inline">\(p=0.0057\)</span>): the variance increases with farm size.</p>
+<p>Plotting <span class="math inline">\(|e_i|\)</span> against size suggests that the standard deviation is roughly proportional to size, so <span class="math inline">\(w_i=1/\text{size}_i^2\)</span>. WLS gives <span class="math inline">\(\widehat{\text{expend}}=3.750+9.577\,\text{size}\)</span>.</p>
+<div id="tbl-wls-ex" class="bordered quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-wls-ex-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;12.1: OLS and WLS fits for <a href="#exm-wls" class="quarto-xref">Example&nbsp;<span>12.1</span></a>
+</figcaption>
+<div aria-describedby="tbl-wls-ex-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="table-bordered caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: center;"><span class="math inline">\(\hat\beta_0\)</span></th>
+<th style="text-align: center;">SE</th>
+<th style="text-align: center;"><span class="math inline">\(\hat\beta_1\)</span></th>
+<th style="text-align: center;">SE</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">OLS</td>
+<td style="text-align: center;">2.456</td>
+<td style="text-align: center;">1.073</td>
+<td style="text-align: center;">10.424</td>
+<td style="text-align: center;">0.484</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">WLS (<span class="math inline">\(w=1/\text{size}^2\)</span>)</td>
+<td style="text-align: center;">3.750</td>
+<td style="text-align: center;">0.255</td>
+<td style="text-align: center;">9.577</td>
+<td style="text-align: center;">0.346</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The estimates are similar (both are unbiased), but WLS gives the small farms, whose expenditure is known precisely, more weight, and its standard errors are valid. The weighted residuals <span class="math inline">\(\sqrt{w_i}e_i\)</span> show no funnel.</p>
+</div>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-wls-resid" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-wls-resid-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="wlsBoxcox_files/figure-html/fig-wls-resid-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-wls-resid-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;12.1: Residuals against farm size: (a) OLS residuals, (b) weighted residuals from WLS
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="sec-wls-grouped" class="level2" data-number="12.5">
+<h2 data-number="12.5" class="anchored" data-anchor-id="sec-wls-grouped"><span class="header-section-number">12.5</span> Regression equation on grouped data</h2>
+<p>Data are often available only as group means: average yield of farms in each size class, average weight of animals in each age group. If group <span class="math inline">\(i\)</span> contains <span class="math inline">\(n_i\)</span> units with mean response <span class="math inline">\(\bar y_i\)</span> and mean regressor <span class="math inline">\(\bar x_i\)</span>, then</p>
+<p><span class="math display">\[\bar y_i=\beta_0+\beta_1\bar x_i+\bar\varepsilon_i,\qquad V(\bar\varepsilon_i)=\frac{\sigma^2}{n_i}.\]</span></p>
+<p>The appropriate analysis is WLS with weights <span class="math inline">\(w_i=n_i\)</span>, which gives exactly the same slope and intercept as OLS on the original ungrouped data when <span class="math inline">\(x\)</span> is constant within groups. Unweighted regression on group means gives unbiased but inefficient estimates and wrong standard errors. Correlations computed from group means are generally much larger than those between individual observations (the <strong>ecological correlation</strong> fallacy), so conclusions from grouped data must not be transferred to individuals.</p>
+</section>
+<section id="variance-stabilizing-transformations" class="level2" data-number="12.6">
+<h2 data-number="12.6" class="anchored" data-anchor-id="variance-stabilizing-transformations"><span class="header-section-number">12.6</span> Variance-stabilizing transformations</h2>
+<p>When the variance is a function of the mean, <span class="math inline">\(V(y)=\sigma^2g(\mu)\)</span>, a transformation <span class="math inline">\(h(y)\)</span> with <span class="math inline">\(h'(\mu)\propto1/\sqrt{g(\mu)}\)</span> makes the variance approximately constant.</p>
+<div id="tbl-wls-transf" class="bordered quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-wls-transf-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;12.2: Common variance-stabilizing transformations
+</figcaption>
+<div aria-describedby="tbl-wls-transf-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="compact-data-table table-bordered caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Relation</th>
+<th style="text-align: left;">Typical data</th>
+<th style="text-align: left;">Transformation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\sigma^2\propto\)</span> constant</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">none</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\sigma^2\propto\mu\)</span></td>
+<td style="text-align: left;">counts (Poisson): insects, weeds, lesions</td>
+<td style="text-align: left;"><span class="math inline">\(\sqrt y\)</span> or <span class="math inline">\(\sqrt{y+0.5}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\sigma^2\propto\mu(1-\mu)\)</span></td>
+<td style="text-align: left;">proportions: germination, mortality</td>
+<td style="text-align: left;"><span class="math inline">\(\sin^{-1}\sqrt y\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\sigma\propto\mu\)</span> (<span class="math inline">\(\sigma^2\propto\mu^2\)</span>)</td>
+<td style="text-align: left;">yields, incomes, growth</td>
+<td style="text-align: left;"><span class="math inline">\(\ln y\)</span> or <span class="math inline">\(\ln(y+1)\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\sigma\propto\mu^2\)</span></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(1/y\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Transformations may also linearize the relationship and make the errors more nearly normal. Their disadvantage is that the model is then for the transformed mean, and predictions must be back-transformed (for <span class="math inline">\(\ln y\)</span>, <span class="math inline">\(\exp(\hat\mu)\)</span> estimates the median rather than the mean of <span class="math inline">\(y\)</span>).</p>
+</section>
+<section id="sec-wls-boxcox" class="level2" data-number="12.7">
+<h2 data-number="12.7" class="anchored" data-anchor-id="sec-wls-boxcox"><span class="header-section-number">12.7</span> The Box–Cox family of transformations</h2>
+<p>Box and Cox <span class="citation" data-cites="BoxCox1964">(<a href="references.html#ref-BoxCox1964" role="doc-biblioref">Box and Cox 1964</a>)</span> proposed choosing a power transformation of the response from the data. The family is</p>
+<p><span id="eq-wls-bc"><span class="math display">\[y^{(\lambda)}=\begin{cases}\dfrac{y^\lambda-1}{\lambda},&amp;\lambda\neq0,\\[2mm]\ln y,&amp;\lambda=0,\end{cases}\qquad y&gt;0. \tag{12.5}\]</span></span></p>
+<p>It includes no transformation (<span class="math inline">\(\lambda=1\)</span>), square root (<span class="math inline">\(\lambda=0.5\)</span>), logarithm (<span class="math inline">\(\lambda=0\)</span>) and reciprocal (<span class="math inline">\(\lambda=-1\)</span>). The form <span class="math inline">\((y^\lambda-1)/\lambda\)</span> rather than <span class="math inline">\(y^\lambda\)</span> makes the family continuous at <span class="math inline">\(\lambda=0\)</span>.</p>
+<p>Because the residual sums of squares for different <span class="math inline">\(\lambda\)</span> are on different scales, the normalized version</p>
+<p><span id="eq-wls-bcnorm"><span class="math display">\[y^{(\lambda)}=\begin{cases}\dfrac{y^\lambda-1}{\lambda\,\dot y^{\lambda-1}},&amp;\lambda\neq0,\\[2mm]\dot y\ln y,&amp;\lambda=0,\end{cases}\qquad \dot y=\left(\prod_{i=1}^ny_i\right)^{1/n} \tag{12.6}\]</span></span></p>
+<p>(<span class="math inline">\(\dot y\)</span> is the geometric mean) is used. Assuming <span class="math inline">\(y^{(\lambda)}=\mathbf X\boldsymbol\beta+\boldsymbol\varepsilon\)</span> with normal errors, maximizing the likelihood over <span class="math inline">\(\boldsymbol\beta\)</span> and <span class="math inline">\(\sigma^2\)</span> for fixed <span class="math inline">\(\lambda\)</span> gives the profile log-likelihood</p>
+<p><span id="eq-wls-bclik"><span class="math display">\[L_{\max}(\lambda)=-\frac n2\ln SS_{Res}(\lambda), \tag{12.7}\]</span></span></p>
+<p>where <span class="math inline">\(SS_{Res}(\lambda)\)</span> is the residual sum of squares of the regression of the normalized <span class="math inline">\(y^{(\lambda)}\)</span> on <span class="math inline">\(\mathbf X\)</span>. The procedure is:</p>
+<ol type="1">
+<li>For a grid of <span class="math inline">\(\lambda\)</span> values (say <span class="math inline">\(-2\)</span> to <span class="math inline">\(2\)</span>), compute <span class="math inline">\(y^{(\lambda)}\)</span>, fit the model and record <span class="math inline">\(SS_{Res}(\lambda)\)</span>.</li>
+<li>Choose <span class="math inline">\(\hat\lambda\)</span> that minimizes <span class="math inline">\(SS_{Res}(\lambda)\)</span> (maximizes <span class="math inline">\(L_{\max}\)</span>).</li>
+<li>An approximate <span class="math inline">\(100(1-\alpha)\%\)</span> confidence interval for <span class="math inline">\(\lambda\)</span> contains all <span class="math inline">\(\lambda\)</span> with <span class="math inline">\(L_{\max}(\lambda)\ge L_{\max}(\hat\lambda)-\frac12\chi^2_{\alpha,1}\)</span>.</li>
+<li>In practice choose a convenient value inside the interval (such as 0, 0.5 or 1) that is easy to interpret, and refit using <span class="math inline">\(y^\lambda\)</span> or <span class="math inline">\(\ln y\)</span>.</li>
+</ol>
+<p>A related method, the <strong>Box–Tidwell</strong> procedure, chooses power transformations of the regressors.</p>
+<div id="exm-wls-bc" class="theorem example">
+<p><span class="theorem-title"><strong>Example 12.2</strong></span> Aphid counts per plant were recorded at different days after infestation (<code>csv/aphids.csv</code>). Use the Box–Cox method to choose a transformation for a regression of count on day.</p>
+<p><strong>Solution</strong></p>
+<p>The straight-line fit to the raw counts has a curved, fan-shaped residual pattern. The profile log-likelihood (<a href="#fig-wls-bc" class="quarto-xref">Figure&nbsp;<span>12.2</span></a>) is maximized at <span class="math inline">\(\hat\lambda=-0.01\)</span>, with approximate 95% confidence interval <span class="math inline">\((-0.15,\ 0.13)\)</span>. The interval contains <span class="math inline">\(\lambda=0\)</span> but not <span class="math inline">\(\lambda=1\)</span>, so the logarithmic transformation is indicated. The fitted model is</p>
+<p><span class="math display">\[\widehat{\ln(\text{aphids})}=1.211+0.1826\,\text{day},\]</span></p>
+<p>with <span class="math inline">\(R^2=0.970\)</span>: the population grows exponentially at about 20.0% per day.</p>
+</div>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-wls-bc" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-wls-bc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="wlsBoxcox_files/figure-html/fig-wls-bc-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-wls-bc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;12.2: Box–Cox profile log-likelihood for the aphid data, with 95% confidence interval for λ
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="r-practical" class="level2" data-number="12.8">
+<h2 data-number="12.8" class="anchored" data-anchor-id="r-practical"><span class="header-section-number">12.8</span> R practical</h2>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>inp <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"csv/inputs.csv"</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>ols <span class="ot">&lt;-</span> <span class="fu">lm</span>(expend <span class="sc">~</span> size, <span class="at">data =</span> inp)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>lmtest<span class="sc">::</span><span class="fu">bptest</span>(ols)                                  <span class="co"># Breusch-Pagan</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; 
+#&gt;  studentized Breusch-Pagan test
+#&gt; 
+#&gt; data:  ols
+#&gt; BP = 7.6499, df = 1, p-value = 0.005677</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(inp<span class="sc">$</span>size, <span class="fu">abs</span>(<span class="fu">resid</span>(ols)), <span class="at">xlab =</span> <span class="st">"size"</span>, <span class="at">ylab =</span> <span class="st">"|e|"</span>)   <span class="co"># variance function</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="wlsBoxcox_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>wls <span class="ot">&lt;-</span> <span class="fu">lm</span>(expend <span class="sc">~</span> size, <span class="at">data =</span> inp, <span class="at">weights =</span> <span class="dv">1</span> <span class="sc">/</span> size<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(wls)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; 
+#&gt; Call:
+#&gt; lm(formula = expend ~ size, data = inp, weights = 1/size^2)
+#&gt; 
+#&gt; Weighted Residuals:
+#&gt;     Min      1Q  Median      3Q     Max 
+#&gt; -2.8904 -0.6597 -0.2960  0.8635  3.1464 
+#&gt; 
+#&gt; Coefficients:
+#&gt;             Estimate Std. Error t value Pr(&gt;|t|)    
+#&gt; (Intercept)   3.7503     0.2552   14.69 1.09e-14 ***
+#&gt; size          9.5774     0.3462   27.66  &lt; 2e-16 ***
+#&gt; ---
+#&gt; Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+#&gt; 
+#&gt; Residual standard error: 1.375 on 28 degrees of freedom
+#&gt; Multiple R-squared:  0.9647, Adjusted R-squared:  0.9634 
+#&gt; F-statistic: 765.2 on 1 and 28 DF,  p-value: &lt; 2.2e-16</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Same fit by transforming: divide through by size</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(<span class="fu">lm</span>(<span class="fu">I</span>(expend <span class="sc">/</span> size) <span class="sc">~</span> <span class="fu">I</span>(<span class="dv">1</span> <span class="sc">/</span> size), <span class="at">data =</span> inp))   <span class="co"># slope and intercept swap roles</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; (Intercept)   I(1/size) 
+#&gt;    9.577377    3.750300</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Feasible GLS with estimated weights</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>sdfit <span class="ot">&lt;-</span> <span class="fu">lm</span>(<span class="fu">abs</span>(<span class="fu">resid</span>(ols)) <span class="sc">~</span> size, <span class="at">data =</span> inp)</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>w2 <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">/</span> <span class="fu">fitted</span>(sdfit)<span class="sc">^</span><span class="dv">2</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(<span class="fu">lm</span>(expend <span class="sc">~</span> size, <span class="at">data =</span> inp, <span class="at">weights =</span> w2))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; (Intercept)        size 
+#&gt;    3.719347    9.605570</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># White heteroscedasticity-consistent standard errors</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>lmtest<span class="sc">::</span><span class="fu">coeftest</span>(ols, <span class="at">vcov. =</span> car<span class="sc">::</span><span class="fu">hccm</span>(ols, <span class="at">type =</span> <span class="st">"hc0"</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; 
+#&gt; t test of coefficients:
+#&gt; 
+#&gt;             Estimate Std. Error t value  Pr(&gt;|t|)    
+#&gt; (Intercept)  2.45553    0.83425  2.9434  0.006459 ** 
+#&gt; size        10.42410    0.61728 16.8871 3.255e-16 ***
+#&gt; ---
+#&gt; Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
+</div>
+</div>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>aph <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"csv/aphids.csv"</span>)</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>bc  <span class="ot">&lt;-</span> MASS<span class="sc">::</span><span class="fu">boxcox</span>(<span class="fu">lm</span>(aphid <span class="sc">~</span> day, <span class="at">data =</span> aph), <span class="at">lambda =</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="fl">1.5</span>, <span class="fl">0.01</span>),</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>                    <span class="at">plotit =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>bc<span class="sc">$</span>x[<span class="fu">which.max</span>(bc<span class="sc">$</span>y)]                 <span class="co"># lambda-hat</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; [1] -0.01</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(<span class="fu">lm</span>(<span class="fu">log</span>(aphid) <span class="sc">~</span> day, <span class="at">data =</span> aph))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; 
+#&gt; Call:
+#&gt; lm(formula = log(aphid) ~ day, data = aph)
+#&gt; 
+#&gt; Residuals:
+#&gt;      Min       1Q   Median       3Q      Max 
+#&gt; -0.46848 -0.11208  0.00463  0.10626  0.33081 
+#&gt; 
+#&gt; Coefficients:
+#&gt;             Estimate Std. Error t value Pr(&gt;|t|)    
+#&gt; (Intercept) 1.210559   0.093273   12.98 1.41e-10 ***
+#&gt; day         0.182593   0.007516   24.29 3.28e-15 ***
+#&gt; ---
+#&gt; Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+#&gt; 
+#&gt; Residual standard error: 0.1931 on 18 degrees of freedom
+#&gt; Multiple R-squared:  0.9704, Adjusted R-squared:  0.9688 
+#&gt; F-statistic: 590.2 on 1 and 18 DF,  p-value: 3.276e-15</code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-caution callout-titled" title="Historical Insights">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Historical Insights
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Box and Cox</strong></p>
+<p>George Box and David Cox were visiting the University of Wisconsin together in 1964 when, as Box later recalled, they decided that they ought to write a paper together simply because their names sounded so well as a pair. The result, <em>An Analysis of Transformations</em> <span class="citation" data-cites="BoxCox1964">(<a href="references.html#ref-BoxCox1964" role="doc-biblioref">Box and Cox 1964</a>)</span>, used both likelihood and Bayesian arguments to let the data choose a power transformation, and became one of the most cited papers in statistics. Weighted least squares is much older: Gauss himself weighted astronomical observations by their precision.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled" title="Quotes to Inspire">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Quotes to Inspire
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>“Essentially, all models are wrong, but some are useful.”</strong><br>
+<strong>- George E. P. Box and Norman R. Draper</strong></p>
+</div>
+</div>
+</section>
+<section id="chapter-summary" class="level2" data-number="12.9">
+<h2 data-number="12.9" class="anchored" data-anchor-id="chapter-summary"><span class="header-section-number">12.9</span> Chapter Summary</h2>
+<section id="fill-in-the-blanks" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="fill-in-the-blanks">Fill in the blanks</h3>
+<p>Answers are given at the end of the chapter.</p>
+<ol type="1">
+<li><p>Unequal error variances are called __________.</p></li>
+<li><p>Under heteroscedasticity, OLS estimators are unbiased but not __________.</p></li>
+<li><p>The GLS estimator is <span class="math inline">\(\hat{\boldsymbol\beta}_{GLS}=\)</span> __________.</p></li>
+<li><p>In WLS, the weights are inversely proportional to the __________.</p></li>
+<li><p>If the error standard deviation is proportional to <span class="math inline">\(x_i\)</span>, the weight is <span class="math inline">\(w_i=\)</span> __________.</p></li>
+<li><p>When each observation is a mean of <span class="math inline">\(n_i\)</span> units, the weight is <span class="math inline">\(w_i=\)</span> __________.</p></li>
+<li><p>For Poisson counts, the variance-stabilizing transformation is __________.</p></li>
+<li><p>In the Box–Cox family, <span class="math inline">\(\lambda=0\)</span> corresponds to the __________ transformation.</p></li>
+<li><p>The Box–Cox <span class="math inline">\(\hat\lambda\)</span> minimizes __________.</p></li>
+<li><p>White’s standard errors are called __________-consistent standard errors.</p></li>
+</ol>
+</section>
+<section id="short-answer-questions" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="short-answer-questions">Short-answer questions</h3>
+<ol type="1">
+<li><p>List sources of heteroscedasticity in agricultural data.</p></li>
+<li><p>What are the consequences of heteroscedasticity for OLS?</p></li>
+<li><p>Derive the GLS estimator and show that it is BLUE.</p></li>
+<li><p>Derive the WLS estimator and state its properties.</p></li>
+<li><p>How are weights chosen in practice?</p></li>
+<li><p>How should a regression be fitted to grouped data?</p></li>
+<li><p>Explain the idea of variance-stabilizing transformations with examples.</p></li>
+<li><p>Describe the Box–Cox family and the procedure for estimating <span class="math inline">\(\lambda\)</span>.</p></li>
+<li><p>Why is the normalized Box–Cox transformation used?</p></li>
+<li><p>What are heteroscedasticity-consistent standard errors?</p></li>
+</ol>
+</section>
+<section id="numerical-and-conceptual-questions" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="numerical-and-conceptual-questions">Numerical and conceptual questions</h3>
+<p>Answers are given at the end of the chapter.</p>
+<ol type="1">
+<li><p>Five observations have variances <span class="math inline">\(\sigma^2,\ 2\sigma^2,\ 4\sigma^2,\ 4\sigma^2,\ 8\sigma^2\)</span>. Give the WLS weights.</p></li>
+<li><p>Transform <span class="math inline">\(y_i=\beta_0+\beta_1x_i+\varepsilon_i\)</span> with <span class="math inline">\(V(\varepsilon_i)=\sigma^2x_i^2\)</span> to a homoscedastic model.</p></li>
+<li><p>Group means of yield are 2.4, 3.1 and 3.9 t/ha based on 10, 25 and 15 farms. What weights should be used?</p></li>
+<li><p>Write <span class="math inline">\(y^{(\lambda)}\)</span> for <span class="math inline">\(\lambda=0.5\)</span> and <span class="math inline">\(\lambda=-1\)</span>.</p></li>
+<li><p>The Box–Cox profile likelihood has maximum <span class="math inline">\(-20.4\)</span> at <span class="math inline">\(\hat\lambda=0.3\)</span>. Which values of <span class="math inline">\(\lambda\)</span> are in the 95% confidence interval?</p></li>
+<li><p>Percentage germination data show variance largest near 50%. Which transformation is appropriate?</p></li>
+<li><p>If <span class="math inline">\(\ln y\)</span> is used, how is a prediction back-transformed, and what does it estimate?</p></li>
+<li><p>Show that WLS with <span class="math inline">\(w_i=1\)</span> for all <span class="math inline">\(i\)</span> is OLS.</p></li>
+</ol>
+</section>
+<section id="important-formulae" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="important-formulae">Important formulae</h3>
+<p>Generalized least squares:</p>
+<p><span class="math display">\[
+\hat{\boldsymbol\beta}_{GLS}=(\mathbf X'\mathbf V^{-1}\mathbf X)^{-1}\mathbf X'\mathbf V^{-1}\mathbf y,\qquad V(\hat{\boldsymbol\beta}_{GLS})=\sigma^2(\mathbf X'\mathbf V^{-1}\mathbf X)^{-1}
+\]</span></p>
+<p>Weighted least squares:</p>
+<p><span class="math display">\[
+\hat{\boldsymbol\beta}_W=(\mathbf X'\mathbf W\mathbf X)^{-1}\mathbf X'\mathbf W\mathbf y,\qquad w_i\propto\frac1{V(\varepsilon_i)}
+\]</span></p>
+<p>Box–Cox transformation:</p>
+<p><span class="math display">\[
+y^{(\lambda)}=\frac{y^\lambda-1}{\lambda}\ (\lambda\ne0),\qquad y^{(0)}=\ln y,\qquad L_{\max}(\lambda)=-\frac n2\ln SS_{Res}(\lambda)
+\]</span></p>
+<p>Confidence interval for <span class="math inline">\(\lambda\)</span>:</p>
+<p><span class="math display">\[
+\left\{\lambda:\ L_{\max}(\lambda)\ge L_{\max}(\hat\lambda)-\tfrac12\chi^2_{\alpha,1}\right\}
+\]</span></p>
+</section>
+<section id="quick-revision" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="quick-revision">Quick revision</h3>
+<ul>
+<li>Heteroscedasticity → OLS unbiased, not BLUE, SEs invalid.</li>
+<li>GLS/WLS → transform to constant variance; weights <span class="math inline">\(\propto1/\text{variance}\)</span>.</li>
+<li>SD ∝ <span class="math inline">\(x\)</span> → <span class="math inline">\(w=1/x^2\)</span>; group means → <span class="math inline">\(w=n_i\)</span>.</li>
+<li>Transformations: counts → <span class="math inline">\(\sqrt y\)</span>; proportions → arcsine; SD ∝ mean → <span class="math inline">\(\ln y\)</span>.</li>
+<li>Box–Cox → let the data choose <span class="math inline">\(\lambda\)</span>; pick a convenient value in its CI.</li>
+<li>Unknown form → White’s robust SEs.</li>
+</ul>
+</section>
+<section id="answers-to-fill-in-the-blanks" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="answers-to-fill-in-the-blanks">Answers to fill in the blanks</h3>
+<div class="answer-key">
+<p><code>1.</code> Heteroscedasticity <code>2.</code> BLUE (efficient) <code>3.</code> <span class="math inline">\((\mathbf X'\mathbf V^{-1}\mathbf X)^{-1}\mathbf X'\mathbf V^{-1}\mathbf y\)</span> <code>4.</code> Error variances <code>5.</code> <span class="math inline">\(1/x_i^2\)</span> <code>6.</code> <span class="math inline">\(n_i\)</span> <code>7.</code> Square root <code>8.</code> Logarithmic <code>9.</code> <span class="math inline">\(SS_{Res}(\lambda)\)</span> of the normalized transform <code>10.</code> Heteroscedasticity</p>
+</div>
+</section>
+<section id="solutions-to-numerical-and-conceptual-questions" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="solutions-to-numerical-and-conceptual-questions">Solutions to numerical and conceptual questions</h3>
+<ol type="1">
+<li><p><span class="math inline">\(w_i\propto1/V\)</span>: <span class="math inline">\(1,\ 0.5,\ 0.25,\ 0.25,\ 0.125\)</span> (any common multiple).</p></li>
+<li><p>Divide by <span class="math inline">\(x_i\)</span>: <span class="math inline">\(y_i/x_i=\beta_1+\beta_0(1/x_i)+u_i\)</span> with <span class="math inline">\(V(u_i)=\sigma^2\)</span>.</p></li>
+<li><p><span class="math inline">\(w=10,\ 25,\ 15\)</span> (<a href="#sec-wls-grouped" class="quarto-xref"><span>Section 12.5</span></a>).</p></li>
+<li><p><span class="math inline">\(\lambda=0.5\)</span>: <span class="math inline">\(2(\sqrt y-1)\)</span>; <span class="math inline">\(\lambda=-1\)</span>: <span class="math inline">\(1-1/y\)</span> (<a href="#eq-wls-bc" class="quarto-xref">Equation&nbsp;<span>12.5</span></a>).</p></li>
+<li><p>All <span class="math inline">\(\lambda\)</span> with <span class="math inline">\(L_{\max}(\lambda)\ge-20.4-3.84/2=-22.32\)</span>.</p></li>
+<li><p>The arcsine square root transformation, <span class="math inline">\(\sin^{-1}\sqrt{p}\)</span>.</p></li>
+<li><p><span class="math inline">\(\exp(\hat\mu)\)</span>; it estimates the median of <span class="math inline">\(y\)</span> (for the mean, multiply by <span class="math inline">\(\exp(\hat\sigma^2/2)\)</span> under log-normality).</p></li>
+<li><p><span class="math inline">\(\mathbf W=\mathbf I\)</span> gives <span class="math inline">\((\mathbf X'\mathbf X)^{-1}\mathbf X'\mathbf y\)</span>.</p></li>
+</ol>
+
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list" style="display: none">
+<div id="ref-Aitken1935" class="csl-entry" role="listitem">
+Aitken, A. C. 1935. <span>“On Least Squares and Linear Combination of Observations.”</span> <em>Proceedings of the Royal Society of Edinburgh</em> 55: 42–48. <a href="https://doi.org/10.1017/S0370164600014346">https://doi.org/10.1017/S0370164600014346</a>.
+</div>
+<div id="ref-BoxCox1964" class="csl-entry" role="listitem">
+Box, G. E. P., and D. R. Cox. 1964. <span>“An Analysis of Transformations.”</span> <em>Journal of the Royal Statistical Society. Series B</em> 26 (2): 211–52. <a href="https://doi.org/10.1111/j.2517-6161.1964.tb00553.x">https://doi.org/10.1111/j.2517-6161.1964.tb00553.x</a>.
+</div>
+<div id="ref-Draper1998" class="csl-entry" role="listitem">
+Draper, Norman R., and Harry Smith. 1998. <em>Applied Regression Analysis</em>. 3rd ed. New York: John Wiley &amp; Sons.
+</div>
+<div id="ref-Gujarati2009" class="csl-entry" role="listitem">
+Gujarati, Damodar N., and Dawn C. Porter. 2009. <em>Basic Econometrics</em>. 5th ed. New York: McGraw-Hill.
+</div>
+<div id="ref-Montgomery2021" class="csl-entry" role="listitem">
+Montgomery, Douglas C., Elizabeth A. Peck, and G. Geoffrey Vining. 2021. <em>Introduction to Linear Regression Analysis</em>. 6th ed. Hoboken, NJ: John Wiley &amp; Sons.
+</div>
+</div>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const disableStylesheet = (stylesheets) => {
+    for (let i=0; i < stylesheets.length; i++) {
+      const stylesheet = stylesheets[i];
+      stylesheet.rel = 'prefetch';
+    }
+  }
+  const enableStylesheet = (stylesheets) => {
+    for (let i=0; i < stylesheets.length; i++) {
+      const stylesheet = stylesheets[i];
+      stylesheet.rel = 'stylesheet';
+    }
+  }
+  const manageTransitions = (selector, allowTransitions) => {
+    const els = window.document.querySelectorAll(selector);
+    for (let i=0; i < els.length; i++) {
+      const el = els[i];
+      if (allowTransitions) {
+        el.classList.remove('notransition');
+      } else {
+        el.classList.add('notransition');
+      }
+    }
+  }
+  const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+    const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+    const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+    let newTheme = '';
+    if(darkModeDefault) {
+      newTheme = isAlternate ? baseTheme : alternateTheme;
+    } else {
+      newTheme = isAlternate ? alternateTheme : baseTheme;
+    }
+    const changeGiscusTheme = () => {
+      // From: https://github.com/giscus/giscus/issues/336
+      const sendMessage = (message) => {
+        const iframe = document.querySelector('iframe.giscus-frame');
+        if (!iframe) return;
+        iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+      }
+      sendMessage({
+        setConfig: {
+          theme: newTheme
+        }
+      });
+    }
+    const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+    if (isGiscussLoaded) {
+      changeGiscusTheme();
+    }
+  }
+  const toggleColorMode = (alternate) => {
+    // Switch the stylesheets
+    const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+    manageTransitions('#quarto-margin-sidebar .nav-link', false);
+    if (alternate) {
+      enableStylesheet(alternateStylesheets);
+      for (const sheetNode of alternateStylesheets) {
+        if (sheetNode.id === "quarto-bootstrap") {
+          toggleBodyColorMode(sheetNode);
+        }
+      }
+    } else {
+      disableStylesheet(alternateStylesheets);
+      toggleBodyColorPrimary();
+    }
+    manageTransitions('#quarto-margin-sidebar .nav-link', true);
+    // Switch the toggles
+    const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+    for (let i=0; i < toggles.length; i++) {
+      const toggle = toggles[i];
+      if (toggle) {
+        if (alternate) {
+          toggle.classList.add("alternate");     
+        } else {
+          toggle.classList.remove("alternate");
+        }
+      }
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455)
+    if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+      manageTransitions("body", false);
+      window.scrollTo(0, 1);
+      setTimeout(() => {
+        window.scrollTo(0, 0);
+        manageTransitions("body", true);
+      }, 40);  
+    }
+  }
+  const isFileUrl = () => { 
+    return window.location.protocol === 'file:';
+  }
+  const hasAlternateSentinel = () => {  
+    let styleSentinel = getColorSchemeSentinel();
+    if (styleSentinel !== null) {
+      return styleSentinel === "alternate";
+    } else {
+      return false;
+    }
+  }
+  const setStyleSentinel = (alternate) => {
+    const value = alternate ? "alternate" : "default";
+    if (!isFileUrl()) {
+      window.localStorage.setItem("quarto-color-scheme", value);
+    } else {
+      localAlternateSentinel = value;
+    }
+  }
+  const getColorSchemeSentinel = () => {
+    if (!isFileUrl()) {
+      const storageValue = window.localStorage.getItem("quarto-color-scheme");
+      return storageValue != null ? storageValue : localAlternateSentinel;
+    } else {
+      return localAlternateSentinel;
+    }
+  }
+  const darkModeDefault = false;
+  let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+  // Dark / light mode switch
+  window.quartoToggleColorScheme = () => {
+    // Read the current dark / light value 
+    let toAlternate = !hasAlternateSentinel();
+    toggleColorMode(toAlternate);
+    setStyleSentinel(toAlternate);
+    toggleGiscusIfUsed(toAlternate, darkModeDefault);
+  };
+  // Ensure there is a toggle, if there isn't float one in the top right
+  if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+    const a = window.document.createElement('a');
+    a.classList.add('top-right');
+    a.classList.add('quarto-color-scheme-toggle');
+    a.href = "";
+    a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+    const i = window.document.createElement("i");
+    i.classList.add('bi');
+    a.appendChild(i);
+    window.document.body.appendChild(a);
+  }
+  // Switch to dark mode if need be
+  if (hasAlternateSentinel()) {
+    toggleColorMode(true);
+  } else {
+    toggleColorMode(false);
+  }
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp("https:\/\/kaumelon\.github\.io\/Regression\/");
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./multicollinearity.html" class="pagination-link" aria-label="Multicollinearity">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Multicollinearity</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./polynomial.html" class="pagination-link" aria-label="Polynomial Regression, Orthogonal Polynomials and Optimum Doses">
+        <span class="nav-page-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Polynomial Regression, Orthogonal Polynomials and Optimum Doses</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Published by PAPAYA publishing division of <a href="https://www.statoberry.com/papaya"><img src="./images/statoberry.png" class="img-fluid" style="width: auto; height: 35px; padding-left: 10px; padding-right: 10px; margin-bottom:5px;"></a></p>
+</div>   
+    <div class="nav-footer-center">
+<p><a href="https://www.statoberry.com/papaya"><img src="./images/papayalogo.png" class="img-fluid" style="width: auto; height: 90px; padding-left: 10px; padding-right: 10px; margin-bottom:5px;"></a></p>
+</div>
+    <div class="nav-footer-right">
+<p>Licenced under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC-BY-NC-ND 4.0 Int License</a> <a href="http://creativecommons.org/licenses/by-nc-nd/4.0/"><img src="./images/cclogo.png" class="img-fluid" style="width: auto; height: 35px; padding-left: 10px; padding-right: 10px; margin-bottom:5px;"></a> Built with <a href="https://quarto.org/">Quarto</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

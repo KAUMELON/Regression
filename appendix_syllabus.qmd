@@ -1,0 +1,56 @@
+# Syllabus Coverage {#sec-syllabus}
+
+This book covers the Kerala Agricultural University syllabi for two courses in regression. The tables below map each unit and practical topic to the chapters of the book.
+
+## STAT 567 Regression Analysis (1+1)
+
+*Major course for M.Sc. (Agricultural Statistics).* **Objective:** to prepare students in linear and nonlinear regression methods useful for statistical data analysis, with the mathematical foundation behind these techniques and their applications to agricultural data.
+
+: STAT 567 theory units and chapters {#tbl-syl-567 .bordered}
+
+| Unit | Topics | Chapters |
+|:---|:---|:---|
+| I | Simple and multiple linear regression: least squares fit, properties and examples. Polynomial regression: use of orthogonal polynomials | @sec-simple, @sec-multiple, @sec-mle, @sec-standardized, @sec-polynomial |
+| II | Assumptions of regression; diagnostics and transformations; examination of residuals, studentized residuals, residuals in detecting outliers, identification of influential observations. Lack of fit, pure error. Testing homoscedasticity and normality of errors, Durbin–Watson test. Use of $R^2$ for examining goodness of fit | @sec-intro, @sec-residuals, @sec-influence, @sec-autocorrelation, @sec-inference |
+| III | Least median of squares and its applications; multicollinearity; analysis of multiple regression models, estimation and testing of regression parameters, sub-hypothesis testing, restricted estimation | @sec-robust, @sec-multicollinearity, @sec-inference |
+| IV | Weighted least squares: properties and examples. Box–Cox family of transformations. Dummy variables. Selection of variables: forward selection, backward elimination, stepwise and stagewise regressions | @sec-wls, @sec-dummy, @sec-selection |
+| V | Introduction to nonlinear models; nonlinear estimation: least squares for nonlinear models | @sec-nonlinear |
+
+: STAT 567 practicals {#tbl-syl-567p .bordered}
+
+| Practical topic | Practical (@sec-practicals) |
+|:---|:---|
+| Multiple regression fitting with three and four independent variables | 3, 5 |
+| Estimation of residuals, their applications in outlier detection, distribution of residuals | 6, 8 |
+| Test of homoscedasticity and normality; Box–Cox transformation | 7, 11 |
+| Restricted estimation of parameters; hypothesis testing | 5 |
+| Stepwise regression analysis | 14 |
+| Least median of squares norm | 15 |
+| Orthogonal polynomial fitting | 12 |
+
+## STAT 521 Applied Regression Analysis (2+1)
+
+*Minor/supporting course for students of all disciplines including agricultural and animal sciences.* **Objective:** to expose students to correlation and regression, with emphasis on diagnostic measures such as autocorrelation, multicollinearity and heteroscedasticity.
+
+: STAT 521 theory units and chapters {#tbl-syl-521 .bordered}
+
+| Unit | Topics | Chapters |
+|:---|:---|:---|
+| I | Correlation analysis and its measures; correlation from grouped data; biserial correlation; rank correlation; testing of population correlation coefficients; multiple and partial correlation coefficients and their testing | @sec-correlation |
+| II | Problem of correlated errors; autocorrelation; Durbin–Watson statistic; removal of autocorrelation by transformation; analysis of collinear data; detection and correction of multicollinearity; regression analysis; method of least squares for curve fitting; testing of regression coefficients; multiple and partial regressions | @sec-autocorrelation, @sec-multicollinearity, @sec-simple, @sec-multiple, @sec-inference |
+| III | Examining the multiple regression equation; concept of weighted least squares; regression equation on grouped data; various methods of selecting the best regression equation | @sec-residuals, @sec-influence, @sec-wls, @sec-selection |
+| IV | Heteroscedastic models; concept of nonlinear regression and fitting of quadratic, exponential and power curves; economic and optimal dose | @sec-wls, @sec-nonlinear, @sec-polynomial |
+
+: STAT 521 practicals {#tbl-syl-521p .bordered}
+
+| Practical topic | Practical (@sec-practicals) |
+|:---|:---|
+| Correlation coefficient, various types of correlation coefficients, partial and multiple; testing of hypotheses | 1 |
+| Multiple linear regression analysis, partial regression coefficients, testing of hypotheses | 2, 3, 5 |
+| Residuals and their applications in outlier detection | 6, 8 |
+| Handling of correlated errors; multicollinearity | 9, 10 |
+| Fitting of quadratic, exponential and power curves | 12, 16 |
+
+## Suggested readings
+
+The following books are recommended in the syllabi and have been used in preparing this text: @Draper1998; @Montgomery2021; @Kutner2004; @Chatterjee2012; @Belsley1980; @Rao1973; @Kleinbaum1998; @Ezekiel1959; @Koutsoyiannis1977; @Rousseeuw1987.
