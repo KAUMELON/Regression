@@ -96,8 +96,8 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-b53751a350365c71b6c909e95f209ed1.css" rel="prefetch" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-8f359c8961032c77232987adfa63b820.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-ebf8a89725ddd43957fe38c8055a2064.min.css" rel="prefetch" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-14d45d5865983c484571b3011c49cb52.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-e079c24babc59074c7e26f7d47dfbf50.min.css" rel="prefetch" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -461,7 +461,12 @@ window.Quarto = {
   <li><a href="#partial-correlation" id="toc-partial-correlation" class="nav-link" data-scroll-target="#partial-correlation"><span class="header-section-number">2.6</span> Partial correlation</a></li>
   <li><a href="#multiple-correlation" id="toc-multiple-correlation" class="nav-link" data-scroll-target="#multiple-correlation"><span class="header-section-number">2.7</span> Multiple correlation</a></li>
   <li><a href="#r-practical" id="toc-r-practical" class="nav-link" data-scroll-target="#r-practical"><span class="header-section-number">2.8</span> R practical</a></li>
-  <li><a href="#chapter-summary" id="toc-chapter-summary" class="nav-link" data-scroll-target="#chapter-summary"><span class="header-section-number">2.9</span> Chapter Summary</a>
+  <li><a href="#sec-cor-practical" id="toc-sec-cor-practical" class="nav-link" data-scroll-target="#sec-cor-practical"><span class="header-section-number">2.9</span> Practical exercises</a>
+  <ul class="collapse">
+  <li><a href="#practical-2.1-correlation-between-plant-height-and-pods-per-plant" id="toc-practical-2.1-correlation-between-plant-height-and-pods-per-plant" class="nav-link" data-scroll-target="#practical-2.1-correlation-between-plant-height-and-pods-per-plant"><span class="header-section-number">2.9.1</span> Practical 2.1: Correlation between plant height and pods per plant</a></li>
+  <li><a href="#practical-2.2-partial-and-multiple-correlation" id="toc-practical-2.2-partial-and-multiple-correlation" class="nav-link" data-scroll-target="#practical-2.2-partial-and-multiple-correlation"><span class="header-section-number">2.9.2</span> Practical 2.2: Partial and multiple correlation</a></li>
+  </ul></li>
+  <li><a href="#chapter-summary" id="toc-chapter-summary" class="nav-link" data-scroll-target="#chapter-summary"><span class="header-section-number">2.10</span> Chapter Summary</a>
   <ul class="collapse">
   <li><a href="#fill-in-the-blanks" id="toc-fill-in-the-blanks" class="nav-link" data-scroll-target="#fill-in-the-blanks">Fill in the blanks</a></li>
   <li><a href="#short-answer-questions" id="toc-short-answer-questions" class="nav-link" data-scroll-target="#short-answer-questions">Short-answer questions</a></li>
@@ -672,7 +677,8 @@ window.Quarto = {
 </div>
 <p><strong>Solution</strong></p>
 <p><span class="math inline">\(\bar y_1=16.380\)</span> (infected), <span class="math inline">\(\bar y_0=23.400\)</span> (healthy), <span class="math inline">\(p=5/12=0.417\)</span>, <span class="math inline">\(q=0.583\)</span>, <span class="math inline">\(s_y=3.826\)</span>. The normal ordinate at the point cutting off an upper area of 0.417 is <span class="math inline">\(z=0.3902\)</span>. Hence</p>
-<p><span class="math display">\[r_{pb}=\frac{16.380-23.400}{3.826}\sqrt{0.417\times0.583}=-0.905,\qquad r_b=\frac{16.380-23.400}{3.826}\cdot\frac{0.417\times0.583}{0.3902}=-1.143.\]</span></p>
+<p><span class="math display">\[r_{pb}=\frac{16.380-23.400}{3.826}\sqrt{0.417\times0.583}=-0.905,\]</span></p>
+<p><span class="math display">\[r_b=\frac{16.380-23.400}{3.826}\cdot\frac{0.417\times0.583}{0.3902}=-1.143.\]</span></p>
 <p>The point biserial value equals <code>cor(yield, blast)</code> in R, which is -0.905. Blast incidence is strongly associated with lower yield.</p>
 </div>
 </section>
@@ -899,8 +905,140 @@ Quotes to Inspire
 </div>
 </div>
 </section>
-<section id="chapter-summary" class="level2" data-number="2.9">
-<h2 data-number="2.9" class="anchored" data-anchor-id="chapter-summary"><span class="header-section-number">2.9</span> Chapter Summary</h2>
+<section id="sec-cor-practical" class="level2" data-number="2.9">
+<h2 data-number="2.9" class="anchored" data-anchor-id="sec-cor-practical"><span class="header-section-number">2.9</span> Practical exercises</h2>
+<section id="practical-2.1-correlation-between-plant-height-and-pods-per-plant" class="level3" data-number="2.9.1">
+<h3 data-number="2.9.1" class="anchored" data-anchor-id="practical-2.1-correlation-between-plant-height-and-pods-per-plant"><span class="header-section-number">2.9.1</span> Practical 2.1: Correlation between plant height and pods per plant</h3>
+<p>The plant height (cm) and number of pods per plant of eight cowpea plants are given below. Compute the correlation coefficient and test <span class="math inline">\(H_0:\rho=0\)</span> at the 5% level.</p>
+<div id="tbl-cor-p1" class="bordered quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-cor-p1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2.2: Plant height and pods per plant of cowpea
+</figcaption>
+<div aria-describedby="tbl-cor-p1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="table-bordered caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Plant</th>
+<th style="text-align: center;">1</th>
+<th style="text-align: center;">2</th>
+<th style="text-align: center;">3</th>
+<th style="text-align: center;">4</th>
+<th style="text-align: center;">5</th>
+<th style="text-align: center;">6</th>
+<th style="text-align: center;">7</th>
+<th style="text-align: center;">8</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Height (<span class="math inline">\(x\)</span>)</td>
+<td style="text-align: center;">45</td>
+<td style="text-align: center;">52</td>
+<td style="text-align: center;">48</td>
+<td style="text-align: center;">60</td>
+<td style="text-align: center;">55</td>
+<td style="text-align: center;">63</td>
+<td style="text-align: center;">58</td>
+<td style="text-align: center;">50</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Pods (<span class="math inline">\(y\)</span>)</td>
+<td style="text-align: center;">18</td>
+<td style="text-align: center;">22</td>
+<td style="text-align: center;">20</td>
+<td style="text-align: center;">27</td>
+<td style="text-align: center;">24</td>
+<td style="text-align: center;">30</td>
+<td style="text-align: center;">26</td>
+<td style="text-align: center;">21</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p><strong>Solution</strong></p>
+<p><span class="math inline">\(\bar x=53.875\)</span>, <span class="math inline">\(\bar y=23.500\)</span>, <span class="math inline">\(S_{xx}=270.875\)</span>, <span class="math inline">\(S_{yy}=112.000\)</span>, <span class="math inline">\(S_{xy}=173.500\)</span>. By <a href="#eq-cor-r" class="quarto-xref">Equation&nbsp;<span>2.1</span></a>,</p>
+<p><span class="math display">\[r=\frac{173.500}{\sqrt{270.875\times112.000}}=0.9961.\]</span></p>
+<p>By <a href="#eq-cor-ttest" class="quarto-xref">Equation&nbsp;<span>2.8</span></a>, <span class="math inline">\(t=\dfrac{0.9961\sqrt{6}}{\sqrt{1-0.9961^2}}=27.68\)</span>, which exceeds <span class="math inline">\(t_{0.025,6}=2.447\)</span>. <span class="math inline">\(H_0\)</span> is rejected: taller plants carry significantly more pods.</p>
+<p><strong>Doing it in R</strong></p>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>height <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">45</span>, <span class="dv">52</span>, <span class="dv">48</span>, <span class="dv">60</span>, <span class="dv">55</span>, <span class="dv">63</span>, <span class="dv">58</span>, <span class="dv">50</span>)</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>pods   <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">18</span>, <span class="dv">22</span>, <span class="dv">20</span>, <span class="dv">27</span>, <span class="dv">24</span>, <span class="dv">30</span>, <span class="dv">26</span>, <span class="dv">21</span>)</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="fu">cor</span>(height, pods)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; [1] 0.996107</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cor.test</span>(height, pods)                              <span class="co"># t test of rho = 0</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; 
+#&gt;  Pearson's product-moment correlation
+#&gt; 
+#&gt; data:  height and pods
+#&gt; t = 27.679, df = 6, p-value = 1.471e-07
+#&gt; alternative hypothesis: true correlation is not equal to 0
+#&gt; 95 percent confidence interval:
+#&gt;  0.9777360 0.9993245
+#&gt; sample estimates:
+#&gt;      cor 
+#&gt; 0.996107</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cor.test</span>(height, pods, <span class="at">method =</span> <span class="st">"spearman"</span>)         <span class="co"># rank correlation for comparison</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; 
+#&gt;  Spearman's rank correlation rho
+#&gt; 
+#&gt; data:  height and pods
+#&gt; S = 0, p-value = 4.96e-05
+#&gt; alternative hypothesis: true rho is not equal to 0
+#&gt; sample estimates:
+#&gt; rho 
+#&gt;   1</code></pre>
+</div>
+</div>
+</section>
+<section id="practical-2.2-partial-and-multiple-correlation" class="level3" data-number="2.9.2">
+<h3 data-number="2.9.2" class="anchored" data-anchor-id="practical-2.2-partial-and-multiple-correlation"><span class="header-section-number">2.9.2</span> Practical 2.2: Partial and multiple correlation</h3>
+<p>In a study of 25 paddy fields, the correlations among grain yield (<span class="math inline">\(x_1\)</span>), nitrogen uptake (<span class="math inline">\(x_2\)</span>) and seasonal rainfall (<span class="math inline">\(x_3\)</span>) were <span class="math inline">\(r_{12}=0.80\)</span>, <span class="math inline">\(r_{13}=0.60\)</span> and <span class="math inline">\(r_{23}=0.50\)</span>. Compute <span class="math inline">\(r_{12\cdot3}\)</span>, <span class="math inline">\(r_{13\cdot2}\)</span> and <span class="math inline">\(R_{1\cdot23}\)</span>, and test their significance.</p>
+<p><strong>Solution</strong></p>
+<p>By <a href="#eq-cor-partial" class="quarto-xref">Equation&nbsp;<span>2.12</span></a>,</p>
+<p><span class="math display">\[r_{12\cdot3}=\frac{0.80-0.60\times0.50}{\sqrt{(1-0.36)(1-0.25)}}=0.7217,\qquad r_{13\cdot2}=\frac{0.60-0.80\times0.50}{\sqrt{(1-0.64)(1-0.25)}}=0.3849.\]</span></p>
+<p>With 22 df, <span class="math inline">\(t=4.89\)</span> for <span class="math inline">\(r_{12\cdot3}\)</span> and <span class="math inline">\(t=1.96\)</span> for <span class="math inline">\(r_{13\cdot2}\)</span>; <span class="math inline">\(t_{0.025,22}=2.074\)</span>, so N uptake remains strongly associated with yield after removing rainfall, and rainfall no longer remains significantly associated with yield after removing N uptake.</p>
+<p>By <a href="#eq-cor-multiple" class="quarto-xref">Equation&nbsp;<span>2.14</span></a>, <span class="math inline">\(R^2_{1\cdot23}=\dfrac{0.64+0.36-2(0.80)(0.60)(0.50)}{1-0.25}=0.6933\)</span>, <span class="math inline">\(R_{1\cdot23}=0.8327\)</span>, and by <a href="#eq-cor-multtest" class="quarto-xref">Equation&nbsp;<span>2.15</span></a> <span class="math inline">\(F=24.87\)</span> on (2, 22) df, highly significant.</p>
+<p><strong>Doing it in R</strong></p>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>R <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="fl">1.00</span>, <span class="fl">0.80</span>, <span class="fl">0.60</span>,</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>              <span class="fl">0.80</span>, <span class="fl">1.00</span>, <span class="fl">0.50</span>,</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>              <span class="fl">0.60</span>, <span class="fl">0.50</span>, <span class="fl">1.00</span>), <span class="dv">3</span>, <span class="at">dimnames =</span> <span class="fu">list</span>(<span class="fu">c</span>(<span class="st">"yield"</span>, <span class="st">"Nupt"</span>, <span class="st">"rain"</span>), <span class="fu">c</span>(<span class="st">"yield"</span>, <span class="st">"Nupt"</span>, <span class="st">"rain"</span>)))</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>Ri <span class="ot">&lt;-</span> <span class="fu">solve</span>(R)</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>partial <span class="ot">&lt;-</span> <span class="sc">-</span>Ri <span class="sc">/</span> <span class="fu">sqrt</span>(<span class="fu">diag</span>(Ri) <span class="sc">%o%</span> <span class="fu">diag</span>(Ri)); <span class="fu">diag</span>(partial) <span class="ot">&lt;-</span> <span class="dv">1</span></span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(partial, <span class="dv">4</span>)                          <span class="co"># r12.3 and r13.2 off the diagonal</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt;        yield   Nupt   rain
+#&gt; yield 1.0000 0.7217 0.3849
+#&gt; Nupt  0.7217 1.0000 0.0417
+#&gt; rain  0.3849 0.0417 1.0000</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>R2 <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">-</span> <span class="dv">1</span> <span class="sc">/</span> Ri[<span class="dv">1</span>, <span class="dv">1</span>]; <span class="fu">c</span>(<span class="at">R2 =</span> R2, <span class="at">R =</span> <span class="fu">sqrt</span>(R2))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt;        R2         R 
+#&gt; 0.6933333 0.8326664</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">25</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>t12 <span class="ot">&lt;-</span> partial[<span class="dv">1</span>, <span class="dv">2</span>] <span class="sc">*</span> <span class="fu">sqrt</span>(n <span class="sc">-</span> <span class="dv">3</span>) <span class="sc">/</span> <span class="fu">sqrt</span>(<span class="dv">1</span> <span class="sc">-</span> partial[<span class="dv">1</span>, <span class="dv">2</span>]<span class="sc">^</span><span class="dv">2</span>); <span class="dv">2</span> <span class="sc">*</span> <span class="fu">pt</span>(<span class="sc">-</span><span class="fu">abs</span>(t12), n <span class="sc">-</span> <span class="dv">3</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; [1] 6.877138e-05</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>F <span class="ot">&lt;-</span> (R2 <span class="sc">/</span> <span class="dv">2</span>) <span class="sc">/</span> ((<span class="dv">1</span> <span class="sc">-</span> R2) <span class="sc">/</span> (n <span class="sc">-</span> <span class="dv">3</span>));     <span class="fu">pf</span>(F, <span class="dv">2</span>, n <span class="sc">-</span> <span class="dv">3</span>, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; [1] 2.255965e-06</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="chapter-summary" class="level2" data-number="2.10">
+<h2 data-number="2.10" class="anchored" data-anchor-id="chapter-summary"><span class="header-section-number">2.10</span> Chapter Summary</h2>
 <section id="fill-in-the-blanks" class="level3 unnumbered">
 <h3 class="unnumbered anchored" data-anchor-id="fill-in-the-blanks">Fill in the blanks</h3>
 <p>Answers are given at the end of the chapter.</p>

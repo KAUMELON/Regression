@@ -202,6 +202,69 @@ When Legendre published least squares in 1805 he gave it a name and showed how t
 **- John W. Tukey**
 :::
 
+## Practical exercises {#sec-slr-practical}
+
+### Practical 3.1: Potassium response of cassava
+
+Tuber yield of cassava (t/ha) at six levels of potassium (kg K₂O/ha) is given below. (a) Fit the regression of yield on K. (b) Construct the ANOVA table. (c) Find the 95% confidence interval for the slope. (d) Predict the yield at 60 kg K₂O/ha with 95% confidence and prediction intervals.
+
+: Potassium dose and cassava tuber yield {#tbl-slr-p1 .bordered}
+
+| K₂O (kg/ha), $x$ | 0 | 25 | 50 | 75 | 100 | 125 |
+|:---|:---:|:---:|:---:|:---:|:---:|:---:|
+| Yield (t/ha), $y$ | 18.2 | 20.1 | 22.8 | 24.0 | 26.5 | 27.9 |
+
+```{r}
+#| include: false
+p3x <- c(0, 25, 50, 75, 100, 125); p3y <- c(18.2, 20.1, 22.8, 24.0, 26.5, 27.9); p3n <- 6
+p3Sxx <- sum((p3x - mean(p3x))^2); p3Sxy <- sum((p3x - mean(p3x)) * (p3y - mean(p3y)))
+p3Syy <- sum((p3y - mean(p3y))^2); p3b1 <- p3Sxy / p3Sxx; p3b0 <- mean(p3y) - p3b1 * mean(p3x)
+p3SSR <- p3b1 * p3Sxy; p3SSE <- p3Syy - p3SSR; p3MSE <- p3SSE / 4; p3se <- sqrt(p3MSE / p3Sxx)
+p3tc <- qt(.975, 4); p3y0 <- p3b0 + p3b1 * 60
+p3ci <- p3tc * sqrt(p3MSE * (1 / 6 + (60 - mean(p3x))^2 / p3Sxx))
+p3pi <- p3tc * sqrt(p3MSE * (1 + 1 / 6 + (60 - mean(p3x))^2 / p3Sxx))
+```
+
+**Solution**
+
+(a) $\bar x=`r f3(mean(p3x),1)`$, $\bar y=`r f3(mean(p3y),3)`$, $S_{xx}=`r f3(p3Sxx,1)`$, $S_{xy}=`r f3(p3Sxy,2)`$, $S_{yy}=`r f3(p3Syy,4)`$. By @eq-slr-est, $\hat\beta_1=`r f3(p3Sxy,2)`/`r f3(p3Sxx,1)`=`r f3(p3b1,5)`$ and $\hat\beta_0=`r f3(mean(p3y),3)`-`r f3(p3b1,5)`(`r f3(mean(p3x),1)`)=`r f3(p3b0,4)`$:
+
+$$\hat y=`r f3(p3b0,3)`+`r f3(p3b1,4)`x.$$
+
+Each kg of K₂O adds about `r f3(1000*p3b1,0)` kg/ha of tubers.
+
+(b)
+
+: ANOVA for Practical 3.1 {#tbl-slr-p1anova .bordered}
+
+| Source | df | SS | MS | $F$ |
+|:---|:---:|:---:|:---:|:---:|
+| Regression | 1 | `r f3(p3SSR,4)` | `r f3(p3SSR,4)` | `r f3(p3SSR/p3MSE,1)` |
+| Residual | 4 | `r f3(p3SSE,4)` | `r f3(p3MSE,4)` | |
+| Total | 5 | `r f3(p3Syy,4)` | | |
+
+$F$ far exceeds $F_{0.05}(1,4)=`r f3(qf(.95,1,4),2)`$; $R^2=`r f3(p3SSR/p3Syy,4)`$.
+
+(c) $SE(\hat\beta_1)=\sqrt{`r f3(p3MSE,4)`/`r f3(p3Sxx,1)`}=`r f3(p3se,5)`$; with $t_{0.025,4}=`r f3(p3tc)`$ the interval is $`r f3(p3b1,4)`\pm`r f3(p3tc*p3se,4)`=(`r f3(p3b1-p3tc*p3se,4)`,\ `r f3(p3b1+p3tc*p3se,4)`)$.
+
+(d) $\hat y_0=`r f3(p3y0,3)`$ t/ha. By @eq-slr-cimean and @eq-slr-pi, CI: $`r f3(p3y0,3)`\pm`r f3(p3ci,3)`$; PI: $`r f3(p3y0,3)`\pm`r f3(p3pi,3)`$.
+
+**Doing it in R**
+
+```{r}
+#| echo: true
+cassava <- data.frame(K = c(0, 25, 50, 75, 100, 125),
+                      yield = c(18.2, 20.1, 22.8, 24.0, 26.5, 27.9))
+fit <- lm(yield ~ K, data = cassava)
+summary(fit)
+anova(fit)
+confint(fit, "K")
+predict(fit, data.frame(K = 60), interval = "confidence")
+predict(fit, data.frame(K = 60), interval = "prediction")
+plot(yield ~ K, data = cassava, pch = 19); abline(fit)
+```
+
+
 ## Chapter Summary
 
 ### Fill in the blanks {.unnumbered}

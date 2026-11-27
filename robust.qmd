@@ -149,6 +149,57 @@ The modern theory of robust statistics began with Peter Huber's 1964 paper on ro
 **- Douglas Hawkins**
 :::
 
+## Practical exercises {#sec-rob-practical}
+
+### Practical 16.1: Least median of squares by hand
+
+The leaf chlorophyll meter reading ($x$) and leaf N content (%) ($y$) of seven rice leaves are given below. The last reading is suspected to be a recording error. Compare the least squares line with the LMS line found by searching all elemental subsets (pairs of points).
+
+: Chlorophyll meter reading and leaf N {#tbl-rob-p1 .bordered}
+
+| Leaf | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| Meter reading ($x$) | 30 | 32 | 34 | 36 | 38 | 40 | 42 |
+| Leaf N ($y$) | 2.10 | 2.31 | 2.48 | 2.72 | 2.90 | 3.12 | 1.60 |
+
+```{r}
+#| include: false
+p16 <- data.frame(x = seq(30, 42, 2), y = c(2.10, 2.31, 2.48, 2.72, 2.90, 3.12, 1.60))
+p16o <- coef(lm(y ~ x, data = p16))
+p16best <- Inf
+for (i in 1:6) for (j in (i + 1):7) {
+  b1 <- (p16$y[j] - p16$y[i]) / (p16$x[j] - p16$x[i]); b0 <- p16$y[i] - b1 * p16$x[i]
+  m <- median((p16$y - b0 - b1 * p16$x)^2)
+  if (m < p16best) { p16best <- m; p16bb <- c(b0, b1); p16ij <- c(i, j) }
+}
+p16res <- p16$y - p16bb[1] - p16bb[2] * p16$x
+p16s0 <- 1.4826 * (1 + 5 / (7 - 2)) * sqrt(p16best)
+```
+
+**Solution**
+
+Least squares gives $\hat y=`r f3(p16o[1],3)`+`r f3(p16o[2],4)`x$: the single bad point at $x=42$ pulls the slope from about 0.10 (the trend of the other six leaves) down to almost nothing. There are $\binom72=21$ elemental subsets. For each, the line through the two points is computed and the median of the seven squared residuals recorded. The smallest median, $`r formatC(p16best,format="f",digits=5)`$, is given by the line through leaves `r p16ij[1]` and `r p16ij[2]`:
+
+$$\hat y_{LMS}=`r f3(p16bb[1],3)`+`r f3(p16bb[2],4)`x.$$
+
+The robust scale by @eq-rob-scale is $s^0=1.4826(1+5/5)\sqrt{`r formatC(p16best,format="f",digits=5)`}=`r f3(p16s0,4)`$, and the standardized residual of leaf 7 is $`r f3(p16res[7],3)`/`r f3(p16s0,4)`=`r f3(p16res[7]/p16s0,1)`$, far beyond 2.5: leaf 7 is an outlier and its record should be checked.
+
+**Doing it in R**
+
+```{r}
+#| echo: true
+spad <- data.frame(x = seq(30, 42, 2), y = c(2.10, 2.31, 2.48, 2.72, 2.90, 3.12, 1.60))
+best <- Inf
+for (i in 1:6) for (j in (i + 1):7) {
+  b1 <- (spad$y[j] - spad$y[i]) / (spad$x[j] - spad$x[i]); b0 <- spad$y[i] - b1 * spad$x[i]
+  m  <- median((spad$y - b0 - b1 * spad$x)^2)
+  if (m < best) { best <- m; lmsfit <- c(b0 = b0, b1 = b1) }
+}
+rbind(OLS = coef(lm(y ~ x, data = spad)), LMS_elemental = lmsfit,
+      lqs = coef(MASS::lqs(y ~ x, data = spad, method = "lms")))
+```
+
+
 ## Chapter Summary
 
 ### Fill in the blanks {.unnumbered}

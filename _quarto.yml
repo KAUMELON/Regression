@@ -11,7 +11,7 @@ book:
   subtitle: "Linear, diagnostic and nonlinear regression models for agricultural research"
   favicon: images/cover.png
   author:
-    - Dr. Pratheesh P. Gopinath
+    - Dr Pratheesh P Gopinath
   date: "2026-11-27"
   date-format: "D MMMM YYYY"
   reader-mode: true

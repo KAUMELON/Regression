@@ -226,6 +226,70 @@ The logistic curve was introduced by the Belgian mathematician Pierre-François 
 **- Richard Feynman**
 :::
 
+## Practical exercises {#sec-nl-practical}
+
+### Practical 17.1: Compound growth rate of production
+
+Rubber production in a district (thousand tonnes) over eight years was 52, 55, 59, 62, 67, 70, 76, 80. Fit the exponential trend $y=ab^t$ ($t=1,\ldots,8$) and compute the compound growth rate.
+
+```{r}
+#| include: false
+p17y <- c(52, 55, 59, 62, 67, 70, 76, 80); p17t <- 1:8
+p17Y <- log(p17y); p17f <- lm(p17Y ~ p17t)
+p17A <- coef(p17f)[1]; p17B <- coef(p17f)[2]
+```
+
+**Solution**
+
+With $Y=\ln y$: $\sum t=36$, $\sum t^2=204$, $\sum Y=`r f3(sum(p17Y),4)`$, $\sum tY=`r f3(sum(p17t*p17Y),4)`$. Solving the normal equations @eq-nl-expnormal,
+
+$$B=\frac{8(`r f3(sum(p17t*p17Y),4)`)-36(`r f3(sum(p17Y),4)`)}{8(204)-36^2}=`r f3(p17B,5)`,\qquad A=\bar Y-B\bar t=`r f3(p17A,4)`.$$
+
+So $a=e^A=`r f3(exp(p17A),3)`$, $b=e^B=`r f3(exp(p17B),5)`$, and the fitted trend is $\hat y=`r f3(exp(p17A),2)`(`r f3(exp(p17B),4)`)^t$. The compound growth rate is $(b-1)\times100=`r f3(100*(exp(p17B)-1),2)`\%$ per year.
+
+**Doing it in R**
+
+```{r}
+#| echo: true
+rubber <- data.frame(t = 1:8, y = c(52, 55, 59, 62, 67, 70, 76, 80))
+fe <- lm(log(y) ~ t, data = rubber)
+c(a = exp(coef(fe)[[1]]), b = exp(coef(fe)[[2]]),
+  CGR_percent = 100 * (exp(coef(fe)[[2]]) - 1))
+confint(fe)["t", ]                         # CI for ln b; transform for CGR limits
+```
+
+### Practical 17.2: Fitting the Mitscherlich response by nonlinear least squares
+
+Maize grain yield (t/ha) at six nitrogen levels was: 0: 2.1, 40: 3.9, 80: 5.1, 120: 5.8, 160: 6.2, 200: 6.4. Fit the Mitscherlich model $y=A\left(1-e^{-c(x+b)}\right)+\varepsilon$ and interpret the parameters.
+
+```{r}
+#| include: false
+p172 <- data.frame(N = seq(0, 200, 40), y = c(2.1, 3.9, 5.1, 5.8, 6.2, 6.4))
+p172f <- nls(y ~ A * (1 - exp(-c * (N + b))), data = p172, start = list(A = 6.6, c = 0.015, b = 25))
+p172c <- summary(p172f)$coef
+```
+
+**Solution**
+
+Starting values: the asymptote is a little above the largest yield ($A_0=6.6$); from $y(0)=A(1-e^{-cb})\approx2.1$ and the half-way point near 50 kg N, $c_0=0.015$, $b_0=25$. Nonlinear least squares (@sec-nl-nls) converges to
+
+$$\hat y=`r f3(p172c[1,1],3)`\left(1-e^{-`r f3(p172c[2,1],5)`(x+`r f3(p172c[3,1],2)`)}\right),$$
+
+with standard errors `r f3(p172c[1,2],3)`, `r f3(p172c[2,2],5)` and `r f3(p172c[3,2],2)` and residual standard error `r f3(summary(p172f)$sigma,4)`. $A=`r f3(p172c[1,1],2)`$ t/ha is the maximum attainable yield; $b=`r f3(p172c[3,1],1)`$ kg/ha is the nitrogen equivalent already supplied by the soil; and $c$ is the efficiency factor: each additional kg of N closes a fraction `r f3(p172c[2,1],4)` of the remaining gap to $A$.
+
+**Doing it in R**
+
+```{r}
+#| echo: true
+maize <- data.frame(N = seq(0, 200, 40), y = c(2.1, 3.9, 5.1, 5.8, 6.2, 6.4))
+fm <- nls(y ~ A * (1 - exp(-c * (N + b))), data = maize,
+          start = list(A = 6.6, c = 0.015, b = 25))
+summary(fm)
+plot(y ~ N, data = maize, pch = 19)
+nn <- seq(0, 200, 1); lines(nn, predict(fm, data.frame(N = nn)))
+```
+
+
 ## Chapter Summary
 
 ### Fill in the blanks {.unnumbered}

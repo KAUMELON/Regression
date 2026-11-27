@@ -227,6 +227,75 @@ George Box and David Cox were visiting the University of Wisconsin together in 1
 **- George E. P. Box and Norman R. Draper**
 :::
 
+## Practical exercises {#sec-wls-practical}
+
+### Practical 12.1: Regression on grouped data
+
+Farm households were grouped into five size classes. The number of farms, mean farm size (ha) and mean annual expenditure on hired labour (Rs '000) in each class are given below. Fit the regression of labour expenditure on farm size using the group means, with and without weights.
+
+: Farm size classes and hired labour expenditure {#tbl-wls-p1 .bordered}
+
+| Class | 1 | 2 | 3 | 4 | 5 |
+|:---|:---:|:---:|:---:|:---:|:---:|
+| Number of farms ($n_i$) | 42 | 30 | 18 | 8 | 4 |
+| Mean size ($\bar x_i$) | 0.4 | 0.9 | 1.6 | 2.8 | 4.5 |
+| Mean expenditure ($\bar y_i$) | 6.1 | 10.2 | 15.8 | 24.9 | 41.0 |
+
+```{r}
+#| include: false
+p12 <- data.frame(n = c(42, 30, 18, 8, 4), x = c(0.4, 0.9, 1.6, 2.8, 4.5), y = c(6.1, 10.2, 15.8, 24.9, 41.0))
+p12u <- lm(y ~ x, data = p12); p12w <- lm(y ~ x, data = p12, weights = n)
+p12xw <- weighted.mean(p12$x, p12$n); p12yw <- weighted.mean(p12$y, p12$n)
+p12b1 <- sum(p12$n * (p12$x - p12xw) * (p12$y - p12yw)) / sum(p12$n * (p12$x - p12xw)^2)
+```
+
+**Solution**
+
+Since $V(\bar y_i)=\sigma^2/n_i$, the weights are $w_i=n_i$ (@sec-wls-grouped). The weighted means are $\bar x_w=\sum n_i\bar x_i/\sum n_i=`r f3(p12xw,4)`$ and $\bar y_w=`r f3(p12yw,4)`$. By @eq-wls-slr,
+
+$$\hat\beta_{1W}=\frac{\sum n_i(\bar x_i-\bar x_w)(\bar y_i-\bar y_w)}{\sum n_i(\bar x_i-\bar x_w)^2}=`r f3(p12b1,4)`,\qquad \hat\beta_{0W}=`r f3(p12yw,4)`-`r f3(p12b1,4)`(`r f3(p12xw,4)`)=`r f3(p12yw-p12b1*p12xw,4)`.$$
+
+The unweighted fit on the five means is $\hat y=`r f3(coef(p12u)[1],3)`+`r f3(coef(p12u)[2],4)`x$. The unweighted fit gives the two largest classes, with only 12 farms between them, the same influence as the class of 42 small farms. The weighted fit represents all 102 farms correctly.
+
+**Doing it in R**
+
+```{r}
+#| echo: true
+grp <- data.frame(n = c(42, 30, 18, 8, 4), x = c(0.4, 0.9, 1.6, 2.8, 4.5),
+                  y = c(6.1, 10.2, 15.8, 24.9, 41.0))
+summary(lm(y ~ x, data = grp, weights = n))$coef     # WLS, w = n_i
+summary(lm(y ~ x, data = grp))$coef                  # unweighted, for comparison
+```
+
+### Practical 12.2: Choosing a Box–Cox transformation
+
+Bacterial colony counts on leaf discs at six days after inoculation were: day 1: 12, 15; day 2: 25, 31; day 3: 58, 49; day 4: 110, 98; day 5: 205, 240; day 6: 470, 410. Find the Box–Cox $\hat\lambda$ for a regression of count on day and fit the indicated model.
+
+```{r}
+#| include: false
+p122 <- data.frame(day = rep(1:6, each = 2), count = c(12, 15, 25, 31, 58, 49, 110, 98, 205, 240, 470, 410))
+p122bc <- MASS::boxcox(lm(count ~ day, data = p122), lambda = seq(-1, 1, 0.01), plotit = FALSE)
+p122l <- p122bc$x[which.max(p122bc$y)]
+p122ci <- range(p122bc$x[p122bc$y > max(p122bc$y) - qchisq(.95, 1) / 2])
+p122f <- lm(log(count) ~ day, data = p122)
+```
+
+**Solution**
+
+The profile log-likelihood is maximized at $\hat\lambda=`r f3(p122l,2)`$ with 95% interval $(`r f3(p122ci[1],2)`,\ `r f3(p122ci[2],2)`)$, which `r ifelse(p122ci[1] < 0 & p122ci[2] > 0, "contains 0", "does not contain 0")`. The log transformation is indicated: $\widehat{\ln(\text{count})}=`r f3(coef(p122f)[1],3)`+`r f3(coef(p122f)[2],4)`\,\text{day}$, i.e. the population multiplies by $e^{`r f3(coef(p122f)[2],4)`}=`r f3(exp(coef(p122f)[2]),3)`$ each day.
+
+**Doing it in R**
+
+```{r}
+#| echo: true
+bac <- data.frame(day = rep(1:6, each = 2),
+                  count = c(12, 15, 25, 31, 58, 49, 110, 98, 205, 240, 470, 410))
+bc <- MASS::boxcox(lm(count ~ day, data = bac), lambda = seq(-1, 1, 0.01))
+bc$x[which.max(bc$y)]
+summary(lm(log(count) ~ day, data = bac))
+```
+
+
 ## Chapter Summary
 
 ### Fill in the blanks {.unnumbered}

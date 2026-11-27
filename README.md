@@ -2,7 +2,7 @@
 
 A Quarto book on linear, diagnostic and nonlinear regression models for agricultural research, covering the Kerala Agricultural University courses **STAT 567 Regression Analysis (1+1)** and **STAT 521 Applied Regression Analysis (2+1)**.
 
-Author: Dr. Pratheesh P. Gopinath, Department of Agricultural Statistics, College of Agriculture, Vellayani.
+Author: Dr Pratheesh P Gopinath, Department of Agricultural Statistics, College of Agriculture, Vellayani.
 Published by PAPAYA, Statoberry LLP. Online edition licensed under CC BY-NC-ND 4.0.
 
 ## Building the book

@@ -96,8 +96,8 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-b53751a350365c71b6c909e95f209ed1.css" rel="prefetch" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-8f359c8961032c77232987adfa63b820.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-ebf8a89725ddd43957fe38c8055a2064.min.css" rel="prefetch" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-14d45d5865983c484571b3011c49cb52.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-e079c24babc59074c7e26f7d47dfbf50.min.css" rel="prefetch" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -460,7 +460,11 @@ window.Quarto = {
   <li><a href="#regression-through-the-origin" id="toc-regression-through-the-origin" class="nav-link" data-scroll-target="#regression-through-the-origin"><span class="header-section-number">3.7</span> Regression through the origin</a></li>
   <li><a href="#the-two-regression-lines" id="toc-the-two-regression-lines" class="nav-link" data-scroll-target="#the-two-regression-lines"><span class="header-section-number">3.8</span> The two regression lines</a></li>
   <li><a href="#r-practical" id="toc-r-practical" class="nav-link" data-scroll-target="#r-practical"><span class="header-section-number">3.9</span> R practical</a></li>
-  <li><a href="#chapter-summary" id="toc-chapter-summary" class="nav-link" data-scroll-target="#chapter-summary"><span class="header-section-number">3.10</span> Chapter Summary</a>
+  <li><a href="#sec-slr-practical" id="toc-sec-slr-practical" class="nav-link" data-scroll-target="#sec-slr-practical"><span class="header-section-number">3.10</span> Practical exercises</a>
+  <ul class="collapse">
+  <li><a href="#practical-3.1-potassium-response-of-cassava" id="toc-practical-3.1-potassium-response-of-cassava" class="nav-link" data-scroll-target="#practical-3.1-potassium-response-of-cassava"><span class="header-section-number">3.10.1</span> Practical 3.1: Potassium response of cassava</a></li>
+  </ul></li>
+  <li><a href="#chapter-summary" id="toc-chapter-summary" class="nav-link" data-scroll-target="#chapter-summary"><span class="header-section-number">3.11</span> Chapter Summary</a>
   <ul class="collapse">
   <li><a href="#fill-in-the-blanks" id="toc-fill-in-the-blanks" class="nav-link" data-scroll-target="#fill-in-the-blanks">Fill in the blanks</a></li>
   <li><a href="#short-answer-questions" id="toc-short-answer-questions" class="nav-link" data-scroll-target="#short-answer-questions">Short-answer questions</a></li>
@@ -896,8 +900,166 @@ Quotes to Inspire
 </div>
 </div>
 </section>
-<section id="chapter-summary" class="level2" data-number="3.10">
-<h2 data-number="3.10" class="anchored" data-anchor-id="chapter-summary"><span class="header-section-number">3.10</span> Chapter Summary</h2>
+<section id="sec-slr-practical" class="level2" data-number="3.10">
+<h2 data-number="3.10" class="anchored" data-anchor-id="sec-slr-practical"><span class="header-section-number">3.10</span> Practical exercises</h2>
+<section id="practical-3.1-potassium-response-of-cassava" class="level3" data-number="3.10.1">
+<h3 data-number="3.10.1" class="anchored" data-anchor-id="practical-3.1-potassium-response-of-cassava"><span class="header-section-number">3.10.1</span> Practical 3.1: Potassium response of cassava</h3>
+<p>Tuber yield of cassava (t/ha) at six levels of potassium (kg K₂O/ha) is given below. (a) Fit the regression of yield on K. (b) Construct the ANOVA table. (c) Find the 95% confidence interval for the slope. (d) Predict the yield at 60 kg K₂O/ha with 95% confidence and prediction intervals.</p>
+<div id="tbl-slr-p1" class="bordered quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-slr-p1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;3.4: Potassium dose and cassava tuber yield
+</figcaption>
+<div aria-describedby="tbl-slr-p1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="table-bordered caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">K₂O (kg/ha), <span class="math inline">\(x\)</span></th>
+<th style="text-align: center;">0</th>
+<th style="text-align: center;">25</th>
+<th style="text-align: center;">50</th>
+<th style="text-align: center;">75</th>
+<th style="text-align: center;">100</th>
+<th style="text-align: center;">125</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Yield (t/ha), <span class="math inline">\(y\)</span></td>
+<td style="text-align: center;">18.2</td>
+<td style="text-align: center;">20.1</td>
+<td style="text-align: center;">22.8</td>
+<td style="text-align: center;">24.0</td>
+<td style="text-align: center;">26.5</td>
+<td style="text-align: center;">27.9</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p><strong>Solution</strong></p>
+<ol type="a">
+<li><span class="math inline">\(\bar x=62.5\)</span>, <span class="math inline">\(\bar y=23.250\)</span>, <span class="math inline">\(S_{xx}=10937.5\)</span>, <span class="math inline">\(S_{xy}=861.25\)</span>, <span class="math inline">\(S_{yy}=68.3750\)</span>. By <a href="#eq-slr-est" class="quarto-xref">Equation&nbsp;<span>3.3</span></a>, <span class="math inline">\(\hat\beta_1=861.25/10937.5=0.07874\)</span> and <span class="math inline">\(\hat\beta_0=23.250-0.07874(62.5)=18.3286\)</span>:</li>
+</ol>
+<p><span class="math display">\[\hat y=18.329+0.0787x.\]</span></p>
+<p>Each kg of K₂O adds about 79 kg/ha of tubers.</p>
+<ol start="2" type="a">
+<li></li>
+</ol>
+<div id="tbl-slr-p1anova" class="bordered quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-slr-p1anova-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;3.5: ANOVA for Practical 3.1
+</figcaption>
+<div aria-describedby="tbl-slr-p1anova-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="table-bordered caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Source</th>
+<th style="text-align: center;">df</th>
+<th style="text-align: center;">SS</th>
+<th style="text-align: center;">MS</th>
+<th style="text-align: center;"><span class="math inline">\(F\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Regression</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">67.8173</td>
+<td style="text-align: center;">67.8173</td>
+<td style="text-align: center;">486.4</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Residual</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">0.5577</td>
+<td style="text-align: center;">0.1394</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Total</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">68.3750</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p><span class="math inline">\(F\)</span> far exceeds <span class="math inline">\(F_{0.05}(1,4)=7.71\)</span>; <span class="math inline">\(R^2=0.9918\)</span>.</p>
+<ol start="3" type="a">
+<li><p><span class="math inline">\(SE(\hat\beta_1)=\sqrt{0.1394/10937.5}=0.00357\)</span>; with <span class="math inline">\(t_{0.025,4}=2.776\)</span> the interval is <span class="math inline">\(0.0787\pm0.0099=(0.0688,\ 0.0887)\)</span>.</p></li>
+<li><p><span class="math inline">\(\hat y_0=23.053\)</span> t/ha. By <a href="#eq-slr-cimean" class="quarto-xref">Equation&nbsp;<span>3.10</span></a> and <a href="#eq-slr-pi" class="quarto-xref">Equation&nbsp;<span>3.11</span></a>, CI: <span class="math inline">\(23.053\pm0.424\)</span>; PI: <span class="math inline">\(23.053\pm1.120\)</span>.</p></li>
+</ol>
+<p><strong>Doing it in R</strong></p>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>cassava <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">K =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">25</span>, <span class="dv">50</span>, <span class="dv">75</span>, <span class="dv">100</span>, <span class="dv">125</span>),</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>                      <span class="at">yield =</span> <span class="fu">c</span>(<span class="fl">18.2</span>, <span class="fl">20.1</span>, <span class="fl">22.8</span>, <span class="fl">24.0</span>, <span class="fl">26.5</span>, <span class="fl">27.9</span>))</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">lm</span>(yield <span class="sc">~</span> K, <span class="at">data =</span> cassava)</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(fit)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; 
+#&gt; Call:
+#&gt; lm(formula = yield ~ K, data = cassava)
+#&gt; 
+#&gt; Residuals:
+#&gt;       1       2       3       4       5       6 
+#&gt; -0.1286 -0.1971  0.5343 -0.2343  0.2971 -0.2714 
+#&gt; 
+#&gt; Coefficients:
+#&gt;             Estimate Std. Error t value Pr(&gt;|t|)    
+#&gt; (Intercept) 18.32857    0.27025   67.82 2.83e-07 ***
+#&gt; K            0.07874    0.00357   22.05 2.50e-05 ***
+#&gt; ---
+#&gt; Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+#&gt; 
+#&gt; Residual standard error: 0.3734 on 4 degrees of freedom
+#&gt; Multiple R-squared:  0.9918, Adjusted R-squared:  0.9898 
+#&gt; F-statistic: 486.4 on 1 and 4 DF,  p-value: 2.502e-05</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(fit)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; Analysis of Variance Table
+#&gt; 
+#&gt; Response: yield
+#&gt;           Df Sum Sq Mean Sq F value    Pr(&gt;F)    
+#&gt; K          1 67.817  67.817  486.39 2.502e-05 ***
+#&gt; Residuals  4  0.558   0.139                      
+#&gt; ---
+#&gt; Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">confint</span>(fit, <span class="st">"K"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt;        2.5 %     97.5 %
+#&gt; K 0.06882984 0.08865588</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">predict</span>(fit, <span class="fu">data.frame</span>(<span class="at">K =</span> <span class="dv">60</span>), <span class="at">interval =</span> <span class="st">"confidence"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt;        fit      lwr      upr
+#&gt; 1 23.05314 22.62918 23.47711</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">predict</span>(fit, <span class="fu">data.frame</span>(<span class="at">K =</span> <span class="dv">60</span>), <span class="at">interval =</span> <span class="st">"prediction"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt;        fit      lwr      upr
+#&gt; 1 23.05314 21.93307 24.17321</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(yield <span class="sc">~</span> K, <span class="at">data =</span> cassava, <span class="at">pch =</span> <span class="dv">19</span>); <span class="fu">abline</span>(fit)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="simpleReg_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="chapter-summary" class="level2" data-number="3.11">
+<h2 data-number="3.11" class="anchored" data-anchor-id="chapter-summary"><span class="header-section-number">3.11</span> Chapter Summary</h2>
 <section id="fill-in-the-blanks" class="level3 unnumbered">
 <h3 class="unnumbered anchored" data-anchor-id="fill-in-the-blanks">Fill in the blanks</h3>
 <p>Answers are given at the end of the chapter.</p>

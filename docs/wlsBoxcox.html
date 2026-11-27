@@ -96,8 +96,8 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-b53751a350365c71b6c909e95f209ed1.css" rel="prefetch" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-8f359c8961032c77232987adfa63b820.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-ebf8a89725ddd43957fe38c8055a2064.min.css" rel="prefetch" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-14d45d5865983c484571b3011c49cb52.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-e079c24babc59074c7e26f7d47dfbf50.min.css" rel="prefetch" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -456,7 +456,12 @@ window.Quarto = {
   <li><a href="#variance-stabilizing-transformations" id="toc-variance-stabilizing-transformations" class="nav-link" data-scroll-target="#variance-stabilizing-transformations"><span class="header-section-number">12.6</span> Variance-stabilizing transformations</a></li>
   <li><a href="#sec-wls-boxcox" id="toc-sec-wls-boxcox" class="nav-link" data-scroll-target="#sec-wls-boxcox"><span class="header-section-number">12.7</span> The Box–Cox family of transformations</a></li>
   <li><a href="#r-practical" id="toc-r-practical" class="nav-link" data-scroll-target="#r-practical"><span class="header-section-number">12.8</span> R practical</a></li>
-  <li><a href="#chapter-summary" id="toc-chapter-summary" class="nav-link" data-scroll-target="#chapter-summary"><span class="header-section-number">12.9</span> Chapter Summary</a>
+  <li><a href="#sec-wls-practical" id="toc-sec-wls-practical" class="nav-link" data-scroll-target="#sec-wls-practical"><span class="header-section-number">12.9</span> Practical exercises</a>
+  <ul class="collapse">
+  <li><a href="#practical-12.1-regression-on-grouped-data" id="toc-practical-12.1-regression-on-grouped-data" class="nav-link" data-scroll-target="#practical-12.1-regression-on-grouped-data"><span class="header-section-number">12.9.1</span> Practical 12.1: Regression on grouped data</a></li>
+  <li><a href="#practical-12.2-choosing-a-boxcox-transformation" id="toc-practical-12.2-choosing-a-boxcox-transformation" class="nav-link" data-scroll-target="#practical-12.2-choosing-a-boxcox-transformation"><span class="header-section-number">12.9.2</span> Practical 12.2: Choosing a Box–Cox transformation</a></li>
+  </ul></li>
+  <li><a href="#chapter-summary" id="toc-chapter-summary" class="nav-link" data-scroll-target="#chapter-summary"><span class="header-section-number">12.10</span> Chapter Summary</a>
   <ul class="collapse">
   <li><a href="#fill-in-the-blanks" id="toc-fill-in-the-blanks" class="nav-link" data-scroll-target="#fill-in-the-blanks">Fill in the blanks</a></li>
   <li><a href="#short-answer-questions" id="toc-short-answer-questions" class="nav-link" data-scroll-target="#short-answer-questions">Short-answer questions</a></li>
@@ -833,8 +838,127 @@ Quotes to Inspire
 </div>
 </div>
 </section>
-<section id="chapter-summary" class="level2" data-number="12.9">
-<h2 data-number="12.9" class="anchored" data-anchor-id="chapter-summary"><span class="header-section-number">12.9</span> Chapter Summary</h2>
+<section id="sec-wls-practical" class="level2" data-number="12.9">
+<h2 data-number="12.9" class="anchored" data-anchor-id="sec-wls-practical"><span class="header-section-number">12.9</span> Practical exercises</h2>
+<section id="practical-12.1-regression-on-grouped-data" class="level3" data-number="12.9.1">
+<h3 data-number="12.9.1" class="anchored" data-anchor-id="practical-12.1-regression-on-grouped-data"><span class="header-section-number">12.9.1</span> Practical 12.1: Regression on grouped data</h3>
+<p>Farm households were grouped into five size classes. The number of farms, mean farm size (ha) and mean annual expenditure on hired labour (Rs ’000) in each class are given below. Fit the regression of labour expenditure on farm size using the group means, with and without weights.</p>
+<div id="tbl-wls-p1" class="bordered quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-wls-p1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;12.3: Farm size classes and hired labour expenditure
+</figcaption>
+<div aria-describedby="tbl-wls-p1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="table-bordered caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Class</th>
+<th style="text-align: center;">1</th>
+<th style="text-align: center;">2</th>
+<th style="text-align: center;">3</th>
+<th style="text-align: center;">4</th>
+<th style="text-align: center;">5</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Number of farms (<span class="math inline">\(n_i\)</span>)</td>
+<td style="text-align: center;">42</td>
+<td style="text-align: center;">30</td>
+<td style="text-align: center;">18</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">4</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Mean size (<span class="math inline">\(\bar x_i\)</span>)</td>
+<td style="text-align: center;">0.4</td>
+<td style="text-align: center;">0.9</td>
+<td style="text-align: center;">1.6</td>
+<td style="text-align: center;">2.8</td>
+<td style="text-align: center;">4.5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Mean expenditure (<span class="math inline">\(\bar y_i\)</span>)</td>
+<td style="text-align: center;">6.1</td>
+<td style="text-align: center;">10.2</td>
+<td style="text-align: center;">15.8</td>
+<td style="text-align: center;">24.9</td>
+<td style="text-align: center;">41.0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p><strong>Solution</strong></p>
+<p>Since <span class="math inline">\(V(\bar y_i)=\sigma^2/n_i\)</span>, the weights are <span class="math inline">\(w_i=n_i\)</span> (<a href="#sec-wls-grouped" class="quarto-xref"><span>Section 12.5</span></a>). The weighted means are <span class="math inline">\(\bar x_w=\sum n_i\bar x_i/\sum n_i=1.1078\)</span> and <span class="math inline">\(\bar y_w=11.8608\)</span>. By <a href="#eq-wls-slr" class="quarto-xref">Equation&nbsp;<span>12.4</span></a>,</p>
+<p><span class="math display">\[\hat\beta_{1W}=\frac{\sum n_i(\bar x_i-\bar x_w)(\bar y_i-\bar y_w)}{\sum n_i(\bar x_i-\bar x_w)^2}=8.2441,\qquad \hat\beta_{0W}=11.8608-8.2441(1.1078)=2.7276.\]</span></p>
+<p>The unweighted fit on the five means is <span class="math inline">\(\hat y=2.392+8.4351x\)</span>. The unweighted fit gives the two largest classes, with only 12 farms between them, the same influence as the class of 42 small farms. The weighted fit represents all 102 farms correctly.</p>
+<p><strong>Doing it in R</strong></p>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>grp <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">n =</span> <span class="fu">c</span>(<span class="dv">42</span>, <span class="dv">30</span>, <span class="dv">18</span>, <span class="dv">8</span>, <span class="dv">4</span>), <span class="at">x =</span> <span class="fu">c</span>(<span class="fl">0.4</span>, <span class="fl">0.9</span>, <span class="fl">1.6</span>, <span class="fl">2.8</span>, <span class="fl">4.5</span>),</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>                  <span class="at">y =</span> <span class="fu">c</span>(<span class="fl">6.1</span>, <span class="fl">10.2</span>, <span class="fl">15.8</span>, <span class="fl">24.9</span>, <span class="fl">41.0</span>))</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(<span class="fu">lm</span>(y <span class="sc">~</span> x, <span class="at">data =</span> grp, <span class="at">weights =</span> n))<span class="sc">$</span>coef     <span class="co"># WLS, w = n_i</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt;             Estimate Std. Error  t value     Pr(&gt;|t|)
+#&gt; (Intercept) 2.727645  0.3098421  8.80334 3.088258e-03
+#&gt; x           8.244073  0.2105820 39.14899 3.666824e-05</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(<span class="fu">lm</span>(y <span class="sc">~</span> x, <span class="at">data =</span> grp))<span class="sc">$</span>coef                  <span class="co"># unweighted, for comparison</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt;             Estimate Std. Error   t value     Pr(&gt;|t|)
+#&gt; (Intercept) 2.392453  0.5959192  4.014727 2.774023e-02
+#&gt; x           8.435072  0.2369690 35.595682 4.875804e-05</code></pre>
+</div>
+</div>
+</section>
+<section id="practical-12.2-choosing-a-boxcox-transformation" class="level3" data-number="12.9.2">
+<h3 data-number="12.9.2" class="anchored" data-anchor-id="practical-12.2-choosing-a-boxcox-transformation"><span class="header-section-number">12.9.2</span> Practical 12.2: Choosing a Box–Cox transformation</h3>
+<p>Bacterial colony counts on leaf discs at six days after inoculation were: day 1: 12, 15; day 2: 25, 31; day 3: 58, 49; day 4: 110, 98; day 5: 205, 240; day 6: 470, 410. Find the Box–Cox <span class="math inline">\(\hat\lambda\)</span> for a regression of count on day and fit the indicated model.</p>
+<p><strong>Solution</strong></p>
+<p>The profile log-likelihood is maximized at <span class="math inline">\(\hat\lambda=-0.01\)</span> with 95% interval <span class="math inline">\((-0.09,\ 0.08)\)</span>, which contains 0. The log transformation is indicated: <span class="math inline">\(\widehat{\ln(\text{count})}=1.905+0.6952\,\text{day}\)</span>, i.e.&nbsp;the population multiplies by <span class="math inline">\(e^{0.6952}=2.004\)</span> each day.</p>
+<p><strong>Doing it in R</strong></p>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>bac <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">day =</span> <span class="fu">rep</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>, <span class="at">each =</span> <span class="dv">2</span>),</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>                  <span class="at">count =</span> <span class="fu">c</span>(<span class="dv">12</span>, <span class="dv">15</span>, <span class="dv">25</span>, <span class="dv">31</span>, <span class="dv">58</span>, <span class="dv">49</span>, <span class="dv">110</span>, <span class="dv">98</span>, <span class="dv">205</span>, <span class="dv">240</span>, <span class="dv">470</span>, <span class="dv">410</span>))</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>bc <span class="ot">&lt;-</span> MASS<span class="sc">::</span><span class="fu">boxcox</span>(<span class="fu">lm</span>(count <span class="sc">~</span> day, <span class="at">data =</span> bac), <span class="at">lambda =</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>, <span class="fl">0.01</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="wlsBoxcox_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>bc<span class="sc">$</span>x[<span class="fu">which.max</span>(bc<span class="sc">$</span>y)]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; [1] -0.01</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(<span class="fu">lm</span>(<span class="fu">log</span>(count) <span class="sc">~</span> day, <span class="at">data =</span> bac))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; 
+#&gt; Call:
+#&gt; lm(formula = log(count) ~ day, data = bac)
+#&gt; 
+#&gt; Residuals:
+#&gt;      Min       1Q   Median       3Q      Max 
+#&gt; -0.11506 -0.08187 -0.02148  0.08246  0.13881 
+#&gt; 
+#&gt; Coefficients:
+#&gt;             Estimate Std. Error t value Pr(&gt;|t|)    
+#&gt; (Intercept)  1.90475    0.06509   29.27 5.06e-11 ***
+#&gt; day          0.69522    0.01671   41.60 1.54e-12 ***
+#&gt; ---
+#&gt; Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+#&gt; 
+#&gt; Residual standard error: 0.09887 on 10 degrees of freedom
+#&gt; Multiple R-squared:  0.9943, Adjusted R-squared:  0.9937 
+#&gt; F-statistic:  1730 on 1 and 10 DF,  p-value: 1.545e-12</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="chapter-summary" class="level2" data-number="12.10">
+<h2 data-number="12.10" class="anchored" data-anchor-id="chapter-summary"><span class="header-section-number">12.10</span> Chapter Summary</h2>
 <section id="fill-in-the-blanks" class="level3 unnumbered">
 <h3 class="unnumbered anchored" data-anchor-id="fill-in-the-blanks">Fill in the blanks</h3>
 <p>Answers are given at the end of the chapter.</p>

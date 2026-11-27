@@ -96,8 +96,8 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-b53751a350365c71b6c909e95f209ed1.css" rel="prefetch" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-8f359c8961032c77232987adfa63b820.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-ebf8a89725ddd43957fe38c8055a2064.min.css" rel="prefetch" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-14d45d5865983c484571b3011c49cb52.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-e079c24babc59074c7e26f7d47dfbf50.min.css" rel="prefetch" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -466,7 +466,12 @@ window.Quarto = {
   <li><a href="#partial-regression-coefficients" id="toc-partial-regression-coefficients" class="nav-link" data-scroll-target="#partial-regression-coefficients"><span class="header-section-number">7.8</span> Partial regression coefficients</a></li>
   <li><a href="#sec-inf-restricted" id="toc-sec-inf-restricted" class="nav-link" data-scroll-target="#sec-inf-restricted"><span class="header-section-number">7.9</span> Restricted least squares</a></li>
   <li><a href="#r-practical" id="toc-r-practical" class="nav-link" data-scroll-target="#r-practical"><span class="header-section-number">7.10</span> R practical</a></li>
-  <li><a href="#chapter-summary" id="toc-chapter-summary" class="nav-link" data-scroll-target="#chapter-summary"><span class="header-section-number">7.11</span> Chapter Summary</a>
+  <li><a href="#sec-inf-practical" id="toc-sec-inf-practical" class="nav-link" data-scroll-target="#sec-inf-practical"><span class="header-section-number">7.11</span> Practical exercises</a>
+  <ul class="collapse">
+  <li><a href="#practical-7.1-wheat-yield-nitrogen-and-irrigation" id="toc-practical-7.1-wheat-yield-nitrogen-and-irrigation" class="nav-link" data-scroll-target="#practical-7.1-wheat-yield-nitrogen-and-irrigation"><span class="header-section-number">7.11.1</span> Practical 7.1: Wheat yield, nitrogen and irrigation</a></li>
+  <li><a href="#practical-7.2-restricted-least-squares" id="toc-practical-7.2-restricted-least-squares" class="nav-link" data-scroll-target="#practical-7.2-restricted-least-squares"><span class="header-section-number">7.11.2</span> Practical 7.2: Restricted least squares</a></li>
+  </ul></li>
+  <li><a href="#chapter-summary" id="toc-chapter-summary" class="nav-link" data-scroll-target="#chapter-summary"><span class="header-section-number">7.12</span> Chapter Summary</a>
   <ul class="collapse">
   <li><a href="#fill-in-the-blanks" id="toc-fill-in-the-blanks" class="nav-link" data-scroll-target="#fill-in-the-blanks">Fill in the blanks</a></li>
   <li><a href="#short-answer-questions" id="toc-short-answer-questions" class="nav-link" data-scroll-target="#short-answer-questions">Short-answer questions</a></li>
@@ -652,7 +657,10 @@ Note
 <section id="confidence-interval-for-the-mean-response-and-prediction-interval" class="level3" data-number="7.4.1">
 <h3 data-number="7.4.1" class="anchored" data-anchor-id="confidence-interval-for-the-mean-response-and-prediction-interval"><span class="header-section-number">7.4.1</span> Confidence interval for the mean response and prediction interval</h3>
 <p>At a point <span class="math inline">\(\mathbf x_0=(1,x_{01},\ldots,x_{0,p-1})'\)</span>, <span class="math inline">\(\hat y_0=\mathbf x_0'\hat{\boldsymbol\beta}\)</span> has variance <span class="math inline">\(\sigma^2\mathbf x_0'(\mathbf X'\mathbf X)^{-1}\mathbf x_0\)</span>. Hence</p>
-<p><span id="eq-inf-ciy"><span class="math display">\[E(y\mid\mathbf x_0):\ \hat y_0\pm t_{\alpha/2,n-p}\sqrt{\hat\sigma^2\mathbf x_0'(\mathbf X'\mathbf X)^{-1}\mathbf x_0},\qquad y_0:\ \hat y_0\pm t_{\alpha/2,n-p}\sqrt{\hat\sigma^2\left[1+\mathbf x_0'(\mathbf X'\mathbf X)^{-1}\mathbf x_0\right]}. \tag{7.6}\]</span></span></p>
+<p><span id="eq-inf-ciy"><span class="math display">\[\begin{aligned}
+E(y\mid\mathbf x_0)&amp;:\ \hat y_0\pm t_{\alpha/2,n-p}\sqrt{\hat\sigma^2\mathbf x_0'(\mathbf X'\mathbf X)^{-1}\mathbf x_0},\\
+y_0&amp;:\ \hat y_0\pm t_{\alpha/2,n-p}\sqrt{\hat\sigma^2\left[1+\mathbf x_0'(\mathbf X'\mathbf X)^{-1}\mathbf x_0\right]}.
+\end{aligned} \tag{7.6}\]</span></span></p>
 <div id="exm-inf-t" class="theorem example">
 <p><span class="theorem-title"><strong>Example 7.2</strong></span> For <a href="multipleReg.html#exm-mlr12" class="quarto-xref">Example&nbsp;<span>4.1</span></a>, test each coefficient and find 95% confidence intervals.</p>
 <p><strong>Solution</strong></p>
@@ -761,7 +769,10 @@ Figure&nbsp;7.1: 95% joint confidence region for (β1, β2) in the illustrative 
 </section>
 <section id="relationship-between-f-and-r2" class="level3" data-number="7.6.3">
 <h3 data-number="7.6.3" class="anchored" data-anchor-id="relationship-between-f-and-r2"><span class="header-section-number">7.6.3</span> Relationship between <span class="math inline">\(F\)</span> and <span class="math inline">\(R^2\)</span></h3>
-<p><span id="eq-inf-FR2"><span class="math display">\[F=\frac{MS_R}{MS_{Res}}=\frac{(n-p)\,SS_R}{(p-1)\,SS_{Res}}=\frac{n-p}{p-1}\cdot\frac{SS_R}{SS_T-SS_R}=\frac{n-p}{p-1}\cdot\frac{SS_R/SS_T}{1-SS_R/SS_T}=\frac{n-p}{p-1}\cdot\frac{R^2}{1-R^2}. \tag{7.10}\]</span></span></p>
+<p><span id="eq-inf-FR2"><span class="math display">\[\begin{aligned}
+F&amp;=\frac{MS_R}{MS_{Res}}=\frac{(n-p)\,SS_R}{(p-1)\,SS_{Res}}=\frac{n-p}{p-1}\cdot\frac{SS_R}{SS_T-SS_R}\\
+&amp;=\frac{n-p}{p-1}\cdot\frac{SS_R/SS_T}{1-SS_R/SS_T}=\frac{n-p}{p-1}\cdot\frac{R^2}{1-R^2}.
+\end{aligned} \tag{7.10}\]</span></span></p>
 <p>So <span class="math inline">\(F\)</span> is an increasing function of <span class="math inline">\(R^2\)</span>: when <span class="math inline">\(R^2=0\)</span>, <span class="math inline">\(F=0\)</span>; as <span class="math inline">\(R^2\to1\)</span>, <span class="math inline">\(F\to\infty\)</span>. The <span class="math inline">\(F\)</span> test of <a href="#tbl-inf-anova" class="quarto-xref">Table&nbsp;<span>7.1</span></a> is therefore also a test of <span class="math inline">\(H_0:\rho_{y\cdot x_1\ldots x_k}=0\)</span> (<a href="correlation.html#eq-cor-multtest" class="quarto-xref">Equation&nbsp;<span>2.15</span></a>).</p>
 <div id="exm-inf-r2" class="theorem example">
 <p><span class="theorem-title"><strong>Example 7.3</strong></span> For <a href="multipleReg.html#exm-mlr12" class="quarto-xref">Example&nbsp;<span>4.1</span></a>, <span class="math inline">\(R^2=139.541/165.000=0.8457\)</span>, so the two regressors explain 84.6% of the variation in <span class="math inline">\(y\)</span>. By <a href="#eq-inf-r2adj" class="quarto-xref">Equation&nbsp;<span>7.9</span></a>, <span class="math inline">\(\bar R^2=1-\frac{11}{9}(1-0.8457)=0.8114\)</span>. Check with <a href="#eq-inf-FR2" class="quarto-xref">Equation&nbsp;<span>7.10</span></a>: <span class="math inline">\(F=\frac{9}{2}\cdot\frac{0.8457}{0.1543}=24.66\)</span>, as in <a href="#tbl-inf-anovaex" class="quarto-xref">Table&nbsp;<span>7.2</span></a>.</p>
@@ -974,8 +985,266 @@ Quotes to Inspire
 </div>
 </div>
 </section>
-<section id="chapter-summary" class="level2" data-number="7.11">
-<h2 data-number="7.11" class="anchored" data-anchor-id="chapter-summary"><span class="header-section-number">7.11</span> Chapter Summary</h2>
+<section id="sec-inf-practical" class="level2" data-number="7.11">
+<h2 data-number="7.11" class="anchored" data-anchor-id="sec-inf-practical"><span class="header-section-number">7.11</span> Practical exercises</h2>
+<section id="practical-7.1-wheat-yield-nitrogen-and-irrigation" class="level3" data-number="7.11.1">
+<h3 data-number="7.11.1" class="anchored" data-anchor-id="practical-7.1-wheat-yield-nitrogen-and-irrigation"><span class="header-section-number">7.11.1</span> Practical 7.1: Wheat yield, nitrogen and irrigation</h3>
+<p>Grain yield of wheat (t/ha) from ten plots receiving different nitrogen doses (kg/ha) and numbers of irrigations is given below. (a) Fit <span class="math inline">\(y=\beta_0+\beta_1N+\beta_2I+\varepsilon\)</span> and test the overall regression. (b) Test each coefficient and give 95% confidence intervals. (c) Compute <span class="math inline">\(R^2\)</span> and adjusted <span class="math inline">\(R^2\)</span>. (d) Test whether irrigation contributes after nitrogen, using the extra sum of squares.</p>
+<div id="tbl-inf-p1" class="bordered quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-inf-p1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;7.4: Nitrogen, irrigations and wheat yield
+</figcaption>
+<div aria-describedby="tbl-inf-p1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="table-bordered caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Plot</th>
+<th style="text-align: center;">1</th>
+<th style="text-align: center;">2</th>
+<th style="text-align: center;">3</th>
+<th style="text-align: center;">4</th>
+<th style="text-align: center;">5</th>
+<th style="text-align: center;">6</th>
+<th style="text-align: center;">7</th>
+<th style="text-align: center;">8</th>
+<th style="text-align: center;">9</th>
+<th style="text-align: center;">10</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">N</td>
+<td style="text-align: center;">40</td>
+<td style="text-align: center;">60</td>
+<td style="text-align: center;">80</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">120</td>
+<td style="text-align: center;">40</td>
+<td style="text-align: center;">60</td>
+<td style="text-align: center;">80</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">120</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Irrigations</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Yield</td>
+<td style="text-align: center;">2.9</td>
+<td style="text-align: center;">3.4</td>
+<td style="text-align: center;">3.9</td>
+<td style="text-align: center;">4.1</td>
+<td style="text-align: center;">4.8</td>
+<td style="text-align: center;">3.6</td>
+<td style="text-align: center;">4.0</td>
+<td style="text-align: center;">4.6</td>
+<td style="text-align: center;">4.9</td>
+<td style="text-align: center;">5.5</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p><strong>Solution</strong></p>
+<ol type="a">
+<li>The fitted model is <span class="math inline">\(\hat y=1.770+0.0160N+0.2800I\)</span>.</li>
+</ol>
+<div id="tbl-inf-p1anova" class="bordered quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-inf-p1anova-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;7.5: ANOVA for Practical 7.1
+</figcaption>
+<div aria-describedby="tbl-inf-p1anova-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="table-bordered caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Source</th>
+<th style="text-align: center;">SS</th>
+<th style="text-align: center;">df</th>
+<th style="text-align: center;">MS</th>
+<th style="text-align: center;"><span class="math inline">\(F\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Regression</td>
+<td style="text-align: center;">5.4080</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">2.7040</td>
+<td style="text-align: center;">167.50</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Residual</td>
+<td style="text-align: center;">0.1130</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">0.01614</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Total</td>
+<td style="text-align: center;">5.5210</td>
+<td style="text-align: center;">9</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p><span class="math inline">\(F=167.50&gt;F_{0.05}(2,7)=4.74\)</span>: the regression is significant.</p>
+<ol start="2" type="a">
+<li>With <span class="math inline">\(t_{0.025,7}=2.365\)</span>:</li>
+</ol>
+<div id="tbl-inf-p1t" class="bordered quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-inf-p1t-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;7.6: Coefficient tests for Practical 7.1
+</figcaption>
+<div aria-describedby="tbl-inf-p1t-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="table-bordered caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: center;">Estimate</th>
+<th style="text-align: center;">SE</th>
+<th style="text-align: center;"><span class="math inline">\(t\)</span></th>
+<th style="text-align: center;">95% CI</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Intercept</td>
+<td style="text-align: center;">1.7700</td>
+<td style="text-align: center;">0.1372</td>
+<td style="text-align: center;">12.90</td>
+<td style="text-align: center;">(1.445, 2.095)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">N</td>
+<td style="text-align: center;">0.0160</td>
+<td style="text-align: center;">0.0016</td>
+<td style="text-align: center;">9.75</td>
+<td style="text-align: center;">(0.0121, 0.0199)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Irrigations</td>
+<td style="text-align: center;">0.2800</td>
+<td style="text-align: center;">0.0328</td>
+<td style="text-align: center;">8.54</td>
+<td style="text-align: center;">(0.2024, 0.3576)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<ol start="3" type="a">
+<li><p><span class="math inline">\(R^2=5.4080/5.5210=0.9795\)</span> and <span class="math inline">\(\bar R^2=1-\frac{9}{7}(1-0.9795)=0.9737\)</span>.</p></li>
+<li><p>Without irrigation, <span class="math inline">\(SS_{Res}=1.2890\)</span>. By <a href="#eq-inf-extrass" class="quarto-xref">Equation&nbsp;<span>7.12</span></a>, <span class="math inline">\(F=\dfrac{1.2890-0.1130}{0.01614}=72.85\)</span> on (1, 7) df, which equals <span class="math inline">\(t^2\)</span> for irrigation (<span class="math inline">\(8.54^2\)</span>). Irrigation makes a significant additional contribution.</p></li>
+</ol>
+<p><strong>Doing it in R</strong></p>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>wheat <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">N =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="dv">40</span>, <span class="dv">60</span>, <span class="dv">80</span>, <span class="dv">100</span>, <span class="dv">120</span>), <span class="dv">2</span>),</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>                    <span class="at">I =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">5</span>, <span class="dv">6</span>, <span class="dv">6</span>),</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>                    <span class="at">y =</span> <span class="fu">c</span>(<span class="fl">2.9</span>, <span class="fl">3.4</span>, <span class="fl">3.9</span>, <span class="fl">4.1</span>, <span class="fl">4.8</span>, <span class="fl">3.6</span>, <span class="fl">4.0</span>, <span class="fl">4.6</span>, <span class="fl">4.9</span>, <span class="fl">5.5</span>))</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>full <span class="ot">&lt;-</span> <span class="fu">lm</span>(y <span class="sc">~</span> N <span class="sc">+</span> I, <span class="at">data =</span> wheat)</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(full)                                  <span class="co"># t tests, R^2, adjusted R^2, overall F</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; 
+#&gt; Call:
+#&gt; lm(formula = y ~ N + I, data = wheat)
+#&gt; 
+#&gt; Residuals:
+#&gt;    Min     1Q Median     3Q    Max 
+#&gt;  -0.15  -0.10   0.00   0.10   0.15 
+#&gt; 
+#&gt; Coefficients:
+#&gt;             Estimate Std. Error t value Pr(&gt;|t|)    
+#&gt; (Intercept)  1.77000    0.13723  12.898 3.91e-06 ***
+#&gt; N            0.01600    0.00164   9.755 2.52e-05 ***
+#&gt; I            0.28000    0.03281   8.535 6.01e-05 ***
+#&gt; ---
+#&gt; Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+#&gt; 
+#&gt; Residual standard error: 0.1271 on 7 degrees of freedom
+#&gt; Multiple R-squared:  0.9795, Adjusted R-squared:  0.9737 
+#&gt; F-statistic: 167.5 on 2 and 7 DF,  p-value: 1.227e-06</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="fu">confint</span>(full)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt;                  2.5 %     97.5 %
+#&gt; (Intercept) 1.44549175 2.09450825
+#&gt; N           0.01212138 0.01987862
+#&gt; I           0.20242769 0.35757231</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(<span class="fu">lm</span>(y <span class="sc">~</span> N, <span class="at">data =</span> wheat), full)           <span class="co"># extra sum of squares for irrigation</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; Analysis of Variance Table
+#&gt; 
+#&gt; Model 1: y ~ N
+#&gt; Model 2: y ~ N + I
+#&gt;   Res.Df   RSS Df Sum of Sq     F    Pr(&gt;F)    
+#&gt; 1      8 1.289                                 
+#&gt; 2      7 0.113  1     1.176 72.85 6.015e-05 ***
+#&gt; ---
+#&gt; Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
+</div>
+</div>
+</section>
+<section id="practical-7.2-restricted-least-squares" class="level3" data-number="7.11.2">
+<h3 data-number="7.11.2" class="anchored" data-anchor-id="practical-7.2-restricted-least-squares"><span class="header-section-number">7.11.2</span> Practical 7.2: Restricted least squares</h3>
+<p>For the wheat data, suppose agronomic experience suggests that one extra irrigation is worth as much as 10 kg N/ha, i.e.&nbsp;<span class="math inline">\(\beta_2=10\beta_1\)</span>. Test this restriction and obtain the restricted estimates.</p>
+<p><strong>Solution</strong></p>
+<p>The restriction is <span class="math inline">\(\mathbf C\boldsymbol\beta=0\)</span> with <span class="math inline">\(\mathbf C=(0,\ -10,\ 1)\)</span>. <span class="math inline">\(\mathbf C\hat{\boldsymbol\beta}=0.1200\)</span>, and by <a href="#eq-inf-glh" class="quarto-xref">Equation&nbsp;<span>7.11</span></a>, <span class="math inline">\(F=7.646\)</span> on (1, 7) df (<span class="math inline">\(p=0.028\)</span>), so the restriction is rejected. By <a href="#eq-inf-rls" class="quarto-xref">Equation&nbsp;<span>7.13</span></a> the restricted estimates are <span class="math inline">\(\hat{\boldsymbol\beta}_R=(1.8386,\ 0.01943,\ 0.1943)'\)</span>, which satisfy <span class="math inline">\(\hat\beta_{2R}=10\hat\beta_{1R}\)</span> exactly.</p>
+<p><strong>Doing it in R</strong></p>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>C  <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="dv">0</span>, <span class="sc">-</span><span class="dv">10</span>, <span class="dv">1</span>), <span class="at">nrow =</span> <span class="dv">1</span>)</span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>bw <span class="ot">&lt;-</span> <span class="fu">coef</span>(full); Ai <span class="ot">&lt;-</span> <span class="fu">solve</span>(<span class="fu">crossprod</span>(<span class="fu">model.matrix</span>(full)))</span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>bR <span class="ot">&lt;-</span> bw <span class="sc">-</span> Ai <span class="sc">%*%</span> <span class="fu">t</span>(C) <span class="sc">%*%</span> <span class="fu">solve</span>(C <span class="sc">%*%</span> Ai <span class="sc">%*%</span> <span class="fu">t</span>(C)) <span class="sc">%*%</span> (C <span class="sc">%*%</span> bw)</span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a><span class="fu">drop</span>(bR)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; (Intercept)           N           I 
+#&gt;  1.83857143  0.01942857  0.19428571</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>car<span class="sc">::</span><span class="fu">linearHypothesis</span>(full, <span class="st">"I = 10*N"</span>)                  <span class="co"># F test of the restriction</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; Linear hypothesis test
+#&gt; 
+#&gt; Hypothesis:
+#&gt; - 10 N  + I = 0
+#&gt; 
+#&gt; Model 1: restricted model
+#&gt; Model 2: y ~ N + I
+#&gt; 
+#&gt;   Res.Df     RSS Df Sum of Sq     F  Pr(&gt;F)  
+#&gt; 1      8 0.23643                             
+#&gt; 2      7 0.11300  1   0.12343 7.646 0.02789 *
+#&gt; ---
+#&gt; Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(<span class="fu">lm</span>(y <span class="sc">~</span> <span class="fu">I</span>(N <span class="sc">+</span> <span class="dv">10</span> <span class="sc">*</span> I), <span class="at">data =</span> wheat))                <span class="co"># same restricted fit</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt;   (Intercept) I(N + 10 * I) 
+#&gt;    1.83857143    0.01942857</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="chapter-summary" class="level2" data-number="7.12">
+<h2 data-number="7.12" class="anchored" data-anchor-id="chapter-summary"><span class="header-section-number">7.12</span> Chapter Summary</h2>
 <section id="fill-in-the-blanks" class="level3 unnumbered">
 <h3 class="unnumbered anchored" data-anchor-id="fill-in-the-blanks">Fill in the blanks</h3>
 <p>Answers are given at the end of the chapter.</p>

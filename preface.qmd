@@ -26,7 +26,7 @@ The handwritten lecture notes on the matrix theory of regression, the Gauss–Ma
 
 The author thanks the students of the Department of Agricultural Statistics, College of Agriculture, Vellayani, whose lecture notes and questions shaped this book, and the College for fostering an environment that encourages the open sharing of teaching material.
 
-Dr. Pratheesh P. Gopinath\
+Dr Pratheesh P Gopinath\
 Department of Agricultural Statistics\
 College of Agriculture, Vellayani\
 Kerala Agricultural University

@@ -96,8 +96,8 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-b53751a350365c71b6c909e95f209ed1.css" rel="prefetch" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-8f359c8961032c77232987adfa63b820.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-ebf8a89725ddd43957fe38c8055a2064.min.css" rel="prefetch" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-14d45d5865983c484571b3011c49cb52.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-e079c24babc59074c7e26f7d47dfbf50.min.css" rel="prefetch" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -460,7 +460,11 @@ window.Quarto = {
   </ul></li>
   <li><a href="#cautions-in-variable-selection" id="toc-cautions-in-variable-selection" class="nav-link" data-scroll-target="#cautions-in-variable-selection"><span class="header-section-number">15.5</span> Cautions in variable selection</a></li>
   <li><a href="#r-practical" id="toc-r-practical" class="nav-link" data-scroll-target="#r-practical"><span class="header-section-number">15.6</span> R practical</a></li>
-  <li><a href="#chapter-summary" id="toc-chapter-summary" class="nav-link" data-scroll-target="#chapter-summary"><span class="header-section-number">15.7</span> Chapter Summary</a>
+  <li><a href="#sec-sel-practical" id="toc-sec-sel-practical" class="nav-link" data-scroll-target="#sec-sel-practical"><span class="header-section-number">15.7</span> Practical exercises</a>
+  <ul class="collapse">
+  <li><a href="#practical-15.1-choosing-a-subset-from-summary-statistics" id="toc-practical-15.1-choosing-a-subset-from-summary-statistics" class="nav-link" data-scroll-target="#practical-15.1-choosing-a-subset-from-summary-statistics"><span class="header-section-number">15.7.1</span> Practical 15.1: Choosing a subset from summary statistics</a></li>
+  </ul></li>
+  <li><a href="#chapter-summary" id="toc-chapter-summary" class="nav-link" data-scroll-target="#chapter-summary"><span class="header-section-number">15.8</span> Chapter Summary</a>
   <ul class="collapse">
   <li><a href="#fill-in-the-blanks" id="toc-fill-in-the-blanks" class="nav-link" data-scroll-target="#fill-in-the-blanks">Fill in the blanks</a></li>
   <li><a href="#short-answer-questions" id="toc-short-answer-questions" class="nav-link" data-scroll-target="#short-answer-questions">Short-answer questions</a></li>
@@ -824,8 +828,164 @@ Quotes to Inspire
 </div>
 </div>
 </section>
-<section id="chapter-summary" class="level2" data-number="15.7">
-<h2 data-number="15.7" class="anchored" data-anchor-id="chapter-summary"><span class="header-section-number">15.7</span> Chapter Summary</h2>
+<section id="sec-sel-practical" class="level2" data-number="15.7">
+<h2 data-number="15.7" class="anchored" data-anchor-id="sec-sel-practical"><span class="header-section-number">15.7</span> Practical exercises</h2>
+<section id="practical-15.1-choosing-a-subset-from-summary-statistics" class="level3" data-number="15.7.1">
+<h3 data-number="15.7.1" class="anchored" data-anchor-id="practical-15.1-choosing-a-subset-from-summary-statistics"><span class="header-section-number">15.7.1</span> Practical 15.1: Choosing a subset from summary statistics</h3>
+<p>A crop–weather study (<span class="math inline">\(n=20\)</span>) with four candidate regressors (maximum temperature <span class="math inline">\(T\)</span>, rainfall <span class="math inline">\(R\)</span>, relative humidity <span class="math inline">\(H\)</span> and sunshine hours <span class="math inline">\(S\)</span>) gave <span class="math inline">\(SS_T=480\)</span> and the residual sums of squares below. Compute <span class="math inline">\(\bar R^2\)</span>, <span class="math inline">\(C_p\)</span> and AIC for each model and choose the best subset.</p>
+<div id="tbl-sel-p1" class="bordered quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-sel-p1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;15.2: Residual sums of squares of subset models
+</figcaption>
+<div aria-describedby="tbl-sel-p1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="compact-data-table table-bordered caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Model</th>
+<th style="text-align: center;"><span class="math inline">\(p\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(SS_{Res}\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">R</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">260</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">T, R</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">150</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">R, S</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">190</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">T, R, S</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">128</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">T, R, H</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">146</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">T, R, H, S (full)</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">124</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p><strong>Solution</strong></p>
+<p><span class="math inline">\(\hat\sigma^2=124/15=8.2667\)</span> from the full model. Using <a href="inference.html#eq-inf-r2adj" class="quarto-xref">Equation&nbsp;<span>7.9</span></a>, <a href="#eq-sel-cp" class="quarto-xref">Equation&nbsp;<span>15.1</span></a> and <a href="#eq-sel-aic" class="quarto-xref">Equation&nbsp;<span>15.2</span></a>:</p>
+<div class="cell" data-layout-align="center">
+<div id="tbl-sel-p1res" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-layout-align="center">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-sel-p1res-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;15.3: Selection criteria for Practical 15.1
+</figcaption>
+<div aria-describedby="tbl-sel-p1res-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Model</th>
+<th style="text-align: center;"><span class="math inline">\(p\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(SS_{Res}\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(\bar R^2\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(C_p\)</span></th>
+<th style="text-align: center;">AIC</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">R</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">260</td>
+<td style="text-align: center;">0.4282</td>
+<td style="text-align: center;">15.45</td>
+<td style="text-align: center;">55.30</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">T, R</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">150</td>
+<td style="text-align: center;">0.6507</td>
+<td style="text-align: center;">4.15</td>
+<td style="text-align: center;">46.30</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">R, S</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">190</td>
+<td style="text-align: center;">0.5576</td>
+<td style="text-align: center;">8.98</td>
+<td style="text-align: center;">51.03</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">T, R, S</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">128</td>
+<td style="text-align: center;">0.6833</td>
+<td style="text-align: center;">3.48</td>
+<td style="text-align: center;">45.13</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">T, R, H</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">146</td>
+<td style="text-align: center;">0.6388</td>
+<td style="text-align: center;">5.66</td>
+<td style="text-align: center;">47.76</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">T, R, H, S</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">124</td>
+<td style="text-align: center;">0.6728</td>
+<td style="text-align: center;">5.00</td>
+<td style="text-align: center;">46.49</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>The model {T, R, S} has the smallest <span class="math inline">\(C_p\)</span> (3.48, close to <span class="math inline">\(p=4\)</span>), the smallest AIC (T, R, S) and the largest <span class="math inline">\(\bar R^2\)</span> (T, R, S). Humidity adds nothing once T, R and S are in the model. The two-variable model {T, R} has <span class="math inline">\(C_p=4.15&gt;p=3\)</span>, indicating bias from omitting sunshine.</p>
+<p><strong>Doing it in R</strong></p>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>sub <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">model =</span> <span class="fu">c</span>(<span class="st">"R"</span>, <span class="st">"T,R"</span>, <span class="st">"R,S"</span>, <span class="st">"T,R,S"</span>, <span class="st">"T,R,H"</span>, <span class="st">"T,R,H,S"</span>),</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>                  <span class="at">p =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">5</span>), <span class="at">SSres =</span> <span class="fu">c</span>(<span class="dv">260</span>, <span class="dv">150</span>, <span class="dv">190</span>, <span class="dv">128</span>, <span class="dv">146</span>, <span class="dv">124</span>))</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">20</span>; SST <span class="ot">&lt;-</span> <span class="dv">480</span>; s2full <span class="ot">&lt;-</span> <span class="dv">124</span> <span class="sc">/</span> (n <span class="sc">-</span> <span class="dv">5</span>)</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="fu">within</span>(sub, {</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>  AIC  <span class="ot">&lt;-</span> n <span class="sc">*</span> <span class="fu">log</span>(SSres <span class="sc">/</span> n) <span class="sc">+</span> <span class="dv">2</span> <span class="sc">*</span> p</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>  Cp   <span class="ot">&lt;-</span> SSres <span class="sc">/</span> s2full <span class="sc">-</span> (n <span class="sc">-</span> <span class="dv">2</span> <span class="sc">*</span> p)</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>  adjR2 <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">-</span> (SSres <span class="sc">/</span> (n <span class="sc">-</span> p)) <span class="sc">/</span> (SST <span class="sc">/</span> (n <span class="sc">-</span> <span class="dv">1</span>))</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>})</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt;     model p SSres     adjR2        Cp      AIC
+#&gt; 1       R 2   260 0.4282407 15.451613 55.29899
+#&gt; 2     T,R 3   150 0.6507353  4.145161 46.29806
+#&gt; 3     R,S 3   190 0.5575980  8.983871 51.02584
+#&gt; 4   T,R,S 4   128 0.6833333  3.483871 45.12596
+#&gt; 5   T,R,H 4   146 0.6388021  5.661290 47.75749
+#&gt; 6 T,R,H,S 5   124 0.6727778  5.000000 46.49099</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># With raw data: step(lm(y ~ 1, data), scope = ~ T + R + H + S, direction = "both")</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+</section>
+<section id="chapter-summary" class="level2" data-number="15.8">
+<h2 data-number="15.8" class="anchored" data-anchor-id="chapter-summary"><span class="header-section-number">15.8</span> Chapter Summary</h2>
 <section id="fill-in-the-blanks" class="level3 unnumbered">
 <h3 class="unnumbered anchored" data-anchor-id="fill-in-the-blanks">Fill in the blanks</h3>
 <p>Answers are given at the end of the chapter.</p>

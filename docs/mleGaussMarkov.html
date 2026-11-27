@@ -96,8 +96,8 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-b53751a350365c71b6c909e95f209ed1.css" rel="prefetch" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-8f359c8961032c77232987adfa63b820.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-ebf8a89725ddd43957fe38c8055a2064.min.css" rel="prefetch" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-14d45d5865983c484571b3011c49cb52.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-e079c24babc59074c7e26f7d47dfbf50.min.css" rel="prefetch" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -456,7 +456,12 @@ window.Quarto = {
   <li><a href="#an-alternative-proof-for-the-full-rank-case" id="toc-an-alternative-proof-for-the-full-rank-case" class="nav-link" data-scroll-target="#an-alternative-proof-for-the-full-rank-case"><span class="header-section-number">5.4.1</span> An alternative proof for the full rank case</a></li>
   </ul></li>
   <li><a href="#r-practical" id="toc-r-practical" class="nav-link" data-scroll-target="#r-practical"><span class="header-section-number">5.5</span> R practical</a></li>
-  <li><a href="#chapter-summary" id="toc-chapter-summary" class="nav-link" data-scroll-target="#chapter-summary"><span class="header-section-number">5.6</span> Chapter Summary</a>
+  <li><a href="#sec-mle-practical" id="toc-sec-mle-practical" class="nav-link" data-scroll-target="#sec-mle-practical"><span class="header-section-number">5.6</span> Practical exercises</a>
+  <ul class="collapse">
+  <li><a href="#practical-5.1-ols-and-ml-estimates-of-sigma2" id="toc-practical-5.1-ols-and-ml-estimates-of-sigma2" class="nav-link" data-scroll-target="#practical-5.1-ols-and-ml-estimates-of-sigma2"><span class="header-section-number">5.6.1</span> Practical 5.1: OLS and ML estimates of <span class="math inline">\(\sigma^2\)</span></a></li>
+  <li><a href="#practical-5.2-gaussmarkov-in-action" id="toc-practical-5.2-gaussmarkov-in-action" class="nav-link" data-scroll-target="#practical-5.2-gaussmarkov-in-action"><span class="header-section-number">5.6.2</span> Practical 5.2: Gauss–Markov in action</a></li>
+  </ul></li>
+  <li><a href="#chapter-summary" id="toc-chapter-summary" class="nav-link" data-scroll-target="#chapter-summary"><span class="header-section-number">5.7</span> Chapter Summary</a>
   <ul class="collapse">
   <li><a href="#fill-in-the-blanks" id="toc-fill-in-the-blanks" class="nav-link" data-scroll-target="#fill-in-the-blanks">Fill in the blanks</a></li>
   <li><a href="#short-answer-questions" id="toc-short-answer-questions" class="nav-link" data-scroll-target="#short-answer-questions">Short-answer questions</a></li>
@@ -507,9 +512,11 @@ L(\boldsymbol\beta,\sigma^2)&amp;=\prod_{i=1}^nf(\varepsilon_i)=\frac1{(2\pi\sig
 <p>Expanding the quadratic form as in <a href="multipleReg.html#eq-mlr-sse" class="quarto-xref">Equation&nbsp;<span>4.2</span></a>,</p>
 <p><span class="math display">\[\ln L(\boldsymbol\beta,\sigma^2)=-\frac n2\ln(2\pi\sigma^2)-\frac1{2\sigma^2}\left(\mathbf y'\mathbf y-2\boldsymbol\beta'\mathbf X'\mathbf y+\boldsymbol\beta'\mathbf X'\mathbf X\boldsymbol\beta\right).\]</span></p>
 <p><u><strong>Derivative with respect to <span class="math inline">\(\boldsymbol\beta\)</span></strong></u></p>
-<p><span id="eq-mle-beta"><span class="math display">\[\frac{\partial\ln L(\boldsymbol\beta,\sigma^2)}{\partial\boldsymbol\beta}=-\frac1{2\sigma^2}\left(-2\mathbf X'\mathbf y+2\mathbf X'\mathbf X\boldsymbol\beta\right)=\mathbf 0
-\ \Rightarrow\ \mathbf X'\mathbf y-\mathbf X'\mathbf X\boldsymbol\beta=\mathbf 0
-\ \Rightarrow\ \tilde{\boldsymbol\beta}=(\mathbf X'\mathbf X)^{-1}\mathbf X'\mathbf y. \tag{5.3}\]</span></span></p>
+<p><span id="eq-mle-beta"><span class="math display">\[\begin{aligned}
+\frac{\partial\ln L(\boldsymbol\beta,\sigma^2)}{\partial\boldsymbol\beta}&amp;=-\frac1{2\sigma^2}\left(-2\mathbf X'\mathbf y+2\mathbf X'\mathbf X\boldsymbol\beta\right)=\mathbf 0\\
+\Rightarrow\ \mathbf X'\mathbf y-\mathbf X'\mathbf X\boldsymbol\beta&amp;=\mathbf 0
+\ \Rightarrow\ \tilde{\boldsymbol\beta}=(\mathbf X'\mathbf X)^{-1}\mathbf X'\mathbf y.
+\end{aligned} \tag{5.3}\]</span></span></p>
 <p><u><strong>Derivative with respect to <span class="math inline">\(\sigma^2\)</span></strong></u></p>
 <p><span class="math display">\[\frac{\partial\ln L(\boldsymbol\beta,\sigma^2)}{\partial\sigma^2}=-\frac n{2\sigma^2}+\frac1{2(\sigma^2)^2}(\mathbf y-\mathbf X\boldsymbol\beta)'(\mathbf y-\mathbf X\boldsymbol\beta)=0\]</span></p>
 <p><span id="eq-mle-sigma"><span class="math display">\[\Rightarrow\ \frac1{2(\sigma^2)^2}(\mathbf y-\mathbf X\boldsymbol\beta)'(\mathbf y-\mathbf X\boldsymbol\beta)=\frac n{2\sigma^2}
@@ -578,7 +585,10 @@ V(\mathbf q'\boldsymbol\beta^0)&amp;=\mathbf q'V(\boldsymbol\beta^0)\mathbf q=\s
 &amp;=\sigma^2\mathbf q'\mathbf G\mathbf X'\mathbf k=\sigma^2\mathbf q'\mathbf G\mathbf q.
 \end{aligned} \tag{5.8}\]</span></span></p>
 <p><em>Step 4: covariance between the two estimators.</em></p>
-<p><span id="eq-mle-cov"><span class="math display">\[Cov(\mathbf q'\boldsymbol\beta^0,\ \mathbf k'\mathbf y)=Cov(\mathbf q'\mathbf G\mathbf X'\mathbf y,\ \mathbf k'\mathbf y)=\mathbf q'\mathbf G\mathbf X'V(\mathbf y)\mathbf k=\sigma^2\mathbf q'\mathbf G\mathbf X'\mathbf k=\sigma^2\mathbf q'\mathbf G\mathbf q=V(\mathbf q'\boldsymbol\beta^0). \tag{5.9}\]</span></span></p>
+<p><span id="eq-mle-cov"><span class="math display">\[\begin{aligned}
+Cov(\mathbf q'\boldsymbol\beta^0,\ \mathbf k'\mathbf y)&amp;=Cov(\mathbf q'\mathbf G\mathbf X'\mathbf y,\ \mathbf k'\mathbf y)=\mathbf q'\mathbf G\mathbf X'V(\mathbf y)\mathbf k\\
+&amp;=\sigma^2\mathbf q'\mathbf G\mathbf X'\mathbf k=\sigma^2\mathbf q'\mathbf G\mathbf q=V(\mathbf q'\boldsymbol\beta^0).
+\end{aligned} \tag{5.9}\]</span></span></p>
 <p><em>Step 5: compare the variances.</em></p>
 <p><span class="math display">\[\begin{aligned}
 V(\mathbf q'\boldsymbol\beta^0-\mathbf k'\mathbf y)&amp;=V(\mathbf q'\boldsymbol\beta^0)+V(\mathbf k'\mathbf y)-2\,Cov(\mathbf q'\boldsymbol\beta^0,\mathbf k'\mathbf y)\\
@@ -684,8 +694,73 @@ Quotes to Inspire
 </div>
 </div>
 </section>
-<section id="chapter-summary" class="level2" data-number="5.6">
-<h2 data-number="5.6" class="anchored" data-anchor-id="chapter-summary"><span class="header-section-number">5.6</span> Chapter Summary</h2>
+<section id="sec-mle-practical" class="level2" data-number="5.6">
+<h2 data-number="5.6" class="anchored" data-anchor-id="sec-mle-practical"><span class="header-section-number">5.6</span> Practical exercises</h2>
+<section id="practical-5.1-ols-and-ml-estimates-of-sigma2" class="level3" data-number="5.6.1">
+<h3 data-number="5.6.1" class="anchored" data-anchor-id="practical-5.1-ols-and-ml-estimates-of-sigma2"><span class="header-section-number">5.6.1</span> Practical 5.1: OLS and ML estimates of <span class="math inline">\(\sigma^2\)</span></h3>
+<p>For the milk yield data of Practical 4.1 (<span class="math inline">\(n=6\)</span>, <span class="math inline">\(p=3\)</span>), compute the OLS and ML estimates of <span class="math inline">\(\sigma^2\)</span>, the bias factor of the ML estimate, and the maximized log-likelihood. Verify by direct numerical maximization of the likelihood.</p>
+<p><strong>Solution</strong></p>
+<p><span class="math inline">\(SS_{Res}=2.2994\)</span>. The OLS estimate is <span class="math inline">\(s^2=2.2994/3=0.7665\)</span> and the ML estimate is <span class="math inline">\(\tilde\sigma^2=2.2994/6=0.3832\)</span>. By <a href="#eq-mle-bias" class="quarto-xref">Equation&nbsp;<span>5.5</span></a>, <span class="math inline">\(E(\tilde\sigma^2)=\frac{n-p}{n}\sigma^2=0.5\sigma^2\)</span>: with only six observations and three parameters, the ML estimate is expected to be half the true variance. The maximized log-likelihood is <span class="math inline">\(-\frac n2[\ln(2\pi\tilde\sigma^2)+1]=-5.6363\)</span>, which equals <code>logLik()</code> in R. The coefficient estimates from maximizing the likelihood numerically are identical to OLS.</p>
+<p><strong>Doing it in R</strong></p>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>cows <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">y =</span> <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">12</span>, <span class="dv">15</span>, <span class="dv">18</span>, <span class="dv">20</span>, <span class="dv">25</span>), <span class="at">x1 =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>, <span class="at">x2 =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">5</span>))</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">lm</span>(y <span class="sc">~</span> x1 <span class="sc">+</span> x2, <span class="at">data =</span> cows)</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">6</span>; p <span class="ot">&lt;-</span> <span class="dv">3</span>; SSres <span class="ot">&lt;-</span> <span class="fu">deviance</span>(fit)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">OLS =</span> SSres <span class="sc">/</span> (n <span class="sc">-</span> p), <span class="at">ML =</span> SSres <span class="sc">/</span> n, <span class="at">bias_factor =</span> (n <span class="sc">-</span> p) <span class="sc">/</span> n)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt;         OLS          ML bias_factor 
+#&gt;   0.7664729   0.3832364   0.5000000</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">logLik</span>(fit)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; 'log Lik.' -5.636322 (df=4)</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>X <span class="ot">&lt;-</span> <span class="fu">model.matrix</span>(fit)</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>negll <span class="ot">&lt;-</span> <span class="cf">function</span>(th) { s2 <span class="ot">&lt;-</span> <span class="fu">exp</span>(th[<span class="dv">4</span>]); r <span class="ot">&lt;-</span> cows<span class="sc">$</span>y <span class="sc">-</span> X <span class="sc">%*%</span> th[<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>]</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>                        <span class="fl">0.5</span> <span class="sc">*</span> n <span class="sc">*</span> <span class="fu">log</span>(<span class="dv">2</span> <span class="sc">*</span> pi <span class="sc">*</span> s2) <span class="sc">+</span> <span class="fu">sum</span>(r<span class="sc">^</span><span class="dv">2</span>) <span class="sc">/</span> (<span class="dv">2</span> <span class="sc">*</span> s2) }</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>opt <span class="ot">&lt;-</span> <span class="fu">optim</span>(<span class="fu">c</span>(<span class="fu">mean</span>(cows<span class="sc">$</span>y), <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>), negll, <span class="at">method =</span> <span class="st">"BFGS"</span>)</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="fu">rbind</span>(<span class="at">ML =</span> <span class="fu">c</span>(opt<span class="sc">$</span>par[<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>], <span class="at">sigma2 =</span> <span class="fu">exp</span>(opt<span class="sc">$</span>par[<span class="dv">4</span>])), <span class="at">OLS =</span> <span class="fu">c</span>(<span class="fu">coef</span>(fit), SSres <span class="sc">/</span> n))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt;                                    sigma2
+#&gt; ML  6.279074 2.683139 0.3517433 0.3832362
+#&gt; OLS 6.279070 2.683140 0.3517442 0.3832364</code></pre>
+</div>
+</div>
+</section>
+<section id="practical-5.2-gaussmarkov-in-action" class="level3" data-number="5.6.2">
+<h3 data-number="5.6.2" class="anchored" data-anchor-id="practical-5.2-gaussmarkov-in-action"><span class="header-section-number">5.6.2</span> Practical 5.2: Gauss–Markov in action</h3>
+<p>For the model <span class="math inline">\(y_i=\beta x_i+\varepsilon_i\)</span> (through the origin) with <span class="math inline">\(x=(1,2,3,4)\)</span>, compare the variance of the least squares estimator <span class="math inline">\(\hat\beta=\sum x_iy_i/\sum x_i^2\)</span> with that of the unbiased “ratio” estimator <span class="math inline">\(\tilde\beta=\sum y_i/\sum x_i\)</span> and the “average slope” <span class="math inline">\(\check\beta=\frac1n\sum(y_i/x_i)\)</span>.</p>
+<p><strong>Solution</strong></p>
+<p>All three are linear and unbiased. Their variances are</p>
+<p><span class="math display">\[V(\hat\beta)=\frac{\sigma^2}{\sum x_i^2}=\frac{\sigma^2}{30}=0.0333\sigma^2,\qquad V(\tilde\beta)=\frac{n\sigma^2}{(\sum x_i)^2}=\frac{4\sigma^2}{100}=0.04\sigma^2,\]</span></p>
+<p><span class="math display">\[V(\check\beta)=\frac{\sigma^2}{n^2}\sum\frac1{x_i^2}=\frac{\sigma^2}{16}\left(1+\tfrac14+\tfrac19+\tfrac1{16}\right)=0.0889\sigma^2.\]</span></p>
+<p>The least squares estimator has the smallest variance, as the Gauss–Markov theorem guarantees. The simulation below confirms this.</p>
+<p><strong>Doing it in R</strong></p>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">567</span>); x <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>; beta <span class="ot">&lt;-</span> <span class="dv">2</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>est <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">20000</span>, {</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>  y <span class="ot">&lt;-</span> beta <span class="sc">*</span> x <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">4</span>)</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="at">LS =</span> <span class="fu">sum</span>(x <span class="sc">*</span> y) <span class="sc">/</span> <span class="fu">sum</span>(x<span class="sc">^</span><span class="dv">2</span>), <span class="at">ratio =</span> <span class="fu">sum</span>(y) <span class="sc">/</span> <span class="fu">sum</span>(x), <span class="at">avg =</span> <span class="fu">mean</span>(y <span class="sc">/</span> x))</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="fu">rowMeans</span>(est)                    <span class="co"># all close to 2: unbiased</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt;       LS    ratio      avg 
+#&gt; 2.000050 2.000284 2.000417</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">apply</span>(est, <span class="dv">1</span>, var)               <span class="co"># LS has the smallest variance</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt;         LS      ratio        avg 
+#&gt; 0.03301223 0.03999283 0.08935716</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="dv">1</span> <span class="sc">/</span> <span class="dv">30</span>, <span class="dv">4</span> <span class="sc">/</span> <span class="dv">100</span>, <span class="fu">sum</span>(<span class="dv">1</span> <span class="sc">/</span> x<span class="sc">^</span><span class="dv">2</span>) <span class="sc">/</span> <span class="dv">16</span>)   <span class="co"># theoretical variances (sigma^2 = 1)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; [1] 0.03333333 0.04000000 0.08897569</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="chapter-summary" class="level2" data-number="5.7">
+<h2 data-number="5.7" class="anchored" data-anchor-id="chapter-summary"><span class="header-section-number">5.7</span> Chapter Summary</h2>
 <section id="fill-in-the-blanks" class="level3 unnumbered">
 <h3 class="unnumbered anchored" data-anchor-id="fill-in-the-blanks">Fill in the blanks</h3>
 <p>Answers are given at the end of the chapter.</p>

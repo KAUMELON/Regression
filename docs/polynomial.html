@@ -96,8 +96,8 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-b53751a350365c71b6c909e95f209ed1.css" rel="prefetch" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-8f359c8961032c77232987adfa63b820.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-ebf8a89725ddd43957fe38c8055a2064.min.css" rel="prefetch" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-14d45d5865983c484571b3011c49cb52.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-e079c24babc59074c7e26f7d47dfbf50.min.css" rel="prefetch" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -452,7 +452,12 @@ window.Quarto = {
   <li><a href="#sec-poly-orth" id="toc-sec-poly-orth" class="nav-link" data-scroll-target="#sec-poly-orth"><span class="header-section-number">13.2</span> Orthogonal polynomials</a></li>
   <li><a href="#sec-poly-dose" id="toc-sec-poly-dose" class="nav-link" data-scroll-target="#sec-poly-dose"><span class="header-section-number">13.3</span> Optimum and economic doses</a></li>
   <li><a href="#r-practical" id="toc-r-practical" class="nav-link" data-scroll-target="#r-practical"><span class="header-section-number">13.4</span> R practical</a></li>
-  <li><a href="#chapter-summary" id="toc-chapter-summary" class="nav-link" data-scroll-target="#chapter-summary"><span class="header-section-number">13.5</span> Chapter Summary</a>
+  <li><a href="#sec-poly-practical" id="toc-sec-poly-practical" class="nav-link" data-scroll-target="#sec-poly-practical"><span class="header-section-number">13.5</span> Practical exercises</a>
+  <ul class="collapse">
+  <li><a href="#practical-13.1-orthogonal-polynomials-for-a-phosphorus-trial" id="toc-practical-13.1-orthogonal-polynomials-for-a-phosphorus-trial" class="nav-link" data-scroll-target="#practical-13.1-orthogonal-polynomials-for-a-phosphorus-trial"><span class="header-section-number">13.5.1</span> Practical 13.1: Orthogonal polynomials for a phosphorus trial</a></li>
+  <li><a href="#practical-13.2-optimum-and-economic-dose-of-phosphorus" id="toc-practical-13.2-optimum-and-economic-dose-of-phosphorus" class="nav-link" data-scroll-target="#practical-13.2-optimum-and-economic-dose-of-phosphorus"><span class="header-section-number">13.5.2</span> Practical 13.2: Optimum and economic dose of phosphorus</a></li>
+  </ul></li>
+  <li><a href="#chapter-summary" id="toc-chapter-summary" class="nav-link" data-scroll-target="#chapter-summary"><span class="header-section-number">13.6</span> Chapter Summary</a>
   <ul class="collapse">
   <li><a href="#fill-in-the-blanks" id="toc-fill-in-the-blanks" class="nav-link" data-scroll-target="#fill-in-the-blanks">Fill in the blanks</a></li>
   <li><a href="#short-answer-questions" id="toc-short-answer-questions" class="nav-link" data-scroll-target="#short-answer-questions">Short-answer questions</a></li>
@@ -901,8 +906,125 @@ Quotes to Inspire
 </div>
 </div>
 </section>
-<section id="chapter-summary" class="level2" data-number="13.5">
-<h2 data-number="13.5" class="anchored" data-anchor-id="chapter-summary"><span class="header-section-number">13.5</span> Chapter Summary</h2>
+<section id="sec-poly-practical" class="level2" data-number="13.5">
+<h2 data-number="13.5" class="anchored" data-anchor-id="sec-poly-practical"><span class="header-section-number">13.5</span> Practical exercises</h2>
+<section id="practical-13.1-orthogonal-polynomials-for-a-phosphorus-trial" class="level3" data-number="13.5.1">
+<h3 data-number="13.5.1" class="anchored" data-anchor-id="practical-13.1-orthogonal-polynomials-for-a-phosphorus-trial"><span class="header-section-number">13.5.1</span> Practical 13.1: Orthogonal polynomials for a phosphorus trial</h3>
+<p>A phosphorus trial on groundnut with four equally spaced levels (0, 30, 60, 90 kg P₂O₅/ha) in an RCBD with 3 replications gave mean pod yields of 18, 24, 27 and 28 q/ha. The error mean square was 1.2 with 6 df. Partition the treatment sum of squares into linear, quadratic and cubic components.</p>
+<p><strong>Solution</strong></p>
+<p>Using the four-level coefficients of <a href="#tbl-poly-coef" class="quarto-xref">Table&nbsp;<span>13.1</span></a>:</p>
+<div id="tbl-poly-p1" class="bordered quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-poly-p1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;13.3: Orthogonal polynomial partition for Practical 13.1
+</figcaption>
+<div aria-describedby="tbl-poly-p1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="table-bordered caption-top table">
+<colgroup>
+<col style="width: 13%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 17%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Component</th>
+<th style="text-align: center;">Coefficients</th>
+<th style="text-align: center;"><span class="math inline">\(\sum P\bar y\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(\sum P^2\)</span></th>
+<th style="text-align: center;">SS <span class="math inline">\(=r(\sum P\bar y)^2/\sum P^2\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(F\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Linear</td>
+<td style="text-align: center;"><span class="math inline">\(-3,-1,1,3\)</span></td>
+<td style="text-align: center;">33</td>
+<td style="text-align: center;">20</td>
+<td style="text-align: center;">163.35</td>
+<td style="text-align: center;">136.12</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Quadratic</td>
+<td style="text-align: center;"><span class="math inline">\(1,-1,-1,1\)</span></td>
+<td style="text-align: center;">-5</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">18.75</td>
+<td style="text-align: center;">15.62</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Cubic</td>
+<td style="text-align: center;"><span class="math inline">\(-1,3,-3,1\)</span></td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">20</td>
+<td style="text-align: center;">0.15</td>
+<td style="text-align: center;">0.12</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Treatments</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">182.25</td>
+<td style="text-align: center;"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The components add up to the treatment SS. With <span class="math inline">\(F_{0.05}(1,6)=5.99\)</span>, the linear and quadratic components are significant and the cubic is not: the response is quadratic, with diminishing returns.</p>
+<p><strong>Doing it in R</strong></p>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>means <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">18</span>, <span class="dv">24</span>, <span class="dv">27</span>, <span class="dv">28</span>); r <span class="ot">&lt;-</span> <span class="dv">3</span>; MSE <span class="ot">&lt;-</span> <span class="fl">1.2</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>P <span class="ot">&lt;-</span> <span class="fu">cbind</span>(<span class="at">Linear =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">3</span>, <span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">3</span>), <span class="at">Quadratic =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="sc">-</span><span class="dv">1</span>, <span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>), <span class="at">Cubic =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">3</span>, <span class="sc">-</span><span class="dv">3</span>, <span class="dv">1</span>))</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>SS <span class="ot">&lt;-</span> r <span class="sc">*</span> <span class="fu">colSums</span>(P <span class="sc">*</span> means)<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> <span class="fu">colSums</span>(P<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="fu">cbind</span>(<span class="at">SS =</span> SS, <span class="at">F =</span> SS <span class="sc">/</span> MSE, <span class="at">p =</span> <span class="fu">pf</span>(SS <span class="sc">/</span> MSE, <span class="dv">1</span>, <span class="dv">6</span>, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt;               SS       F            p
+#&gt; Linear    163.35 136.125 2.389409e-05
+#&gt; Quadratic  18.75  15.625 7.513076e-03
+#&gt; Cubic       0.15   0.125 7.357649e-01</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="fu">sum</span>(SS), r <span class="sc">*</span> <span class="fu">sum</span>((means <span class="sc">-</span> <span class="fu">mean</span>(means))<span class="sc">^</span><span class="dv">2</span>))       <span class="co"># components add to treatment SS</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; [1] 182.25 182.25</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">contr.poly</span>(<span class="dv">4</span>)                                       <span class="co"># R's normalized version</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt;              .L   .Q         .C
+#&gt; [1,] -0.6708204  0.5 -0.2236068
+#&gt; [2,] -0.2236068 -0.5  0.6708204
+#&gt; [3,]  0.2236068 -0.5 -0.6708204
+#&gt; [4,]  0.6708204  0.5  0.2236068</code></pre>
+</div>
+</div>
+</section>
+<section id="practical-13.2-optimum-and-economic-dose-of-phosphorus" class="level3" data-number="13.5.2">
+<h3 data-number="13.5.2" class="anchored" data-anchor-id="practical-13.2-optimum-and-economic-dose-of-phosphorus"><span class="header-section-number">13.5.2</span> Practical 13.2: Optimum and economic dose of phosphorus</h3>
+<p>Fit a quadratic response to the mean yields of Practical 13.1 and find the physical optimum dose and the economic optimum dose when groundnut pods sell at Rs 6,000 per quintal and P₂O₅ costs Rs 60 per kg.</p>
+<p><strong>Solution</strong></p>
+<p>The fitted quadratic is <span class="math inline">\(\hat y=18.050+0.2350x-0.001389x^2\)</span> (q/ha, kg/ha). By <a href="#eq-poly-xmax" class="quarto-xref">Equation&nbsp;<span>13.6</span></a>, <span class="math inline">\(x_{\max}=-\dfrac{0.2350}{2(-0.001389)}=84.6\)</span> kg/ha, with maximum yield 27.99 q/ha; this lies inside the tested range but close to its upper end, so the estimate depends heavily on the highest dose. The price ratio is <span class="math inline">\(60/6000=0.01\)</span> q per kg, and by <a href="#eq-poly-xeco" class="quarto-xref">Equation&nbsp;<span>13.7</span></a></p>
+<p><span class="math display">\[x^*=\frac{0.01-0.2350}{2(-0.001389)}=81.0\ \text{kg P}_2\text{O}_5\text{/ha}.\]</span></p>
+<p><strong>Doing it in R</strong></p>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>gn <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">P =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">30</span>, <span class="dv">60</span>, <span class="dv">90</span>), <span class="at">y =</span> <span class="fu">c</span>(<span class="dv">18</span>, <span class="dv">24</span>, <span class="dv">27</span>, <span class="dv">28</span>))</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>q  <span class="ot">&lt;-</span> <span class="fu">coef</span>(<span class="fu">lm</span>(y <span class="sc">~</span> P <span class="sc">+</span> <span class="fu">I</span>(P<span class="sc">^</span><span class="dv">2</span>), <span class="at">data =</span> gn))</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>xmax <span class="ot">&lt;-</span> <span class="sc">-</span>q[<span class="dv">2</span>] <span class="sc">/</span> (<span class="dv">2</span> <span class="sc">*</span> q[<span class="dv">3</span>]); xeco <span class="ot">&lt;-</span> (<span class="dv">60</span> <span class="sc">/</span> <span class="dv">6000</span> <span class="sc">-</span> q[<span class="dv">2</span>]) <span class="sc">/</span> (<span class="dv">2</span> <span class="sc">*</span> q[<span class="dv">3</span>])</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">physical =</span> <span class="fu">unname</span>(xmax), <span class="at">economic =</span> <span class="fu">unname</span>(xeco),</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">ymax =</span> <span class="fu">unname</span>(q[<span class="dv">1</span>] <span class="sc">+</span> q[<span class="dv">2</span>] <span class="sc">*</span> xmax <span class="sc">+</span> q[<span class="dv">3</span>] <span class="sc">*</span> xmax<span class="sc">^</span><span class="dv">2</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; physical economic     ymax 
+#&gt;  84.6000  81.0000  27.9905</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="chapter-summary" class="level2" data-number="13.6">
+<h2 data-number="13.6" class="anchored" data-anchor-id="chapter-summary"><span class="header-section-number">13.6</span> Chapter Summary</h2>
 <section id="fill-in-the-blanks" class="level3 unnumbered">
 <h3 class="unnumbered anchored" data-anchor-id="fill-in-the-blanks">Fill in the blanks</h3>
 <p>Answers are given at the end of the chapter.</p>

@@ -72,7 +72,9 @@ $$\hat{\boldsymbol\delta}=(\mathbf W'\mathbf W)^{-1}\mathbf W'\mathbf y^0.$$ {#e
 
 With unit length scaling, $\mathbf W'\mathbf W$ is the **correlation matrix** of the explanatory variables,
 
-$$\mathbf W'\mathbf W=\begin{bmatrix}1&r_{12}&r_{13}&\cdots&r_{1k}\\r_{12}&1&r_{23}&\cdots&r_{2k}\\r_{13}&r_{23}&1&\cdots&r_{3k}\\\vdots&\vdots&\vdots&\ddots&\vdots\\r_{1k}&r_{2k}&r_{3k}&\cdots&1\end{bmatrix},\qquad r_{ij}=\frac{\sum_{u=1}^n(x_{ui}-\bar x_i)(x_{uj}-\bar x_j)}{(S_{ii}S_{jj})^{1/2}}=\frac{S_{ij}}{(S_{ii}S_{jj})^{1/2}},$$ {#eq-std-wtw}
+$$\mathbf W'\mathbf W=\begin{bmatrix}1&r_{12}&r_{13}&\cdots&r_{1k}\\r_{12}&1&r_{23}&\cdots&r_{2k}\\r_{13}&r_{23}&1&\cdots&r_{3k}\\\vdots&\vdots&\vdots&\ddots&\vdots\\r_{1k}&r_{2k}&r_{3k}&\cdots&1\end{bmatrix},$$ {#eq-std-wtw}
+
+$$r_{ij}=\frac{\sum_{u=1}^n(x_{ui}-\bar x_i)(x_{uj}-\bar x_j)}{(S_{ii}S_{jj})^{1/2}}=\frac{S_{ij}}{(S_{ii}S_{jj})^{1/2}},$$
 
 where $r_{ij}$ is the simple correlation between the explanatory variables $x_i$ and $x_j$. Similarly,
 
@@ -166,6 +168,40 @@ Standardized regression coefficients were put to their most famous use by the ge
 **"Not everything that can be counted counts, and not everything that counts can be counted."**\
 **- William Bruce Cameron**
 :::
+
+## Practical exercises {#sec-std-practical}
+
+### Practical 6.1: Which input matters more?
+
+For the milk yield data of Practical 4.1, compute the standardized regression coefficients of concentrate ($x_1$) and green fodder ($x_2$) by unit length scaling, interpret them, and recover the original coefficients.
+
+```{r}
+#| include: false
+p6 <- data.frame(y = c(10, 12, 15, 18, 20, 25), x1 = 1:6, x2 = c(2, 1, 3, 2, 4, 5))
+p6R <- cor(p6[, -1]); p6r <- cor(p6[, -1], p6$y); p6d <- drop(solve(p6R, p6r))
+p6b <- coef(lm(y ~ x1 + x2, data = p6))
+p6SST <- sum((p6$y - mean(p6$y))^2); p6S <- sapply(p6[, -1], function(v) sum((v - mean(v))^2))
+```
+
+**Solution**
+
+$$\mathbf W'\mathbf W=`r mat(p6R,4)`,\qquad \mathbf W'\mathbf y^0=`r mat(p6r,4)`,\qquad \hat{\boldsymbol\delta}=(\mathbf W'\mathbf W)^{-1}\mathbf W'\mathbf y^0=`r mat(p6d,4)`.$$
+
+A one standard deviation increase in concentrate raises milk yield by `r f3(p6d[1],3)` standard deviations, and one in green fodder by `r f3(p6d[2],3)` standard deviations, each with the other held fixed: concentrate has the larger standardized effect. Back-transforming by @eq-std-back with $SS_T=`r f3(p6SST,3)`$, $S_{11}=`r f3(p6S[1],1)`$, $S_{22}=`r f3(p6S[2],3)`$ gives $b_1=`r f3(p6d[1]*sqrt(p6SST/p6S[1]),4)`$ and $b_2=`r f3(p6d[2]*sqrt(p6SST/p6S[2]),4)`$, and by @eq-std-b0 $b_0=`r f3(p6b[1],4)`$, the same as Practical 4.1.
+
+**Doing it in R**
+
+```{r}
+#| echo: true
+cows <- data.frame(y = c(10, 12, 15, 18, 20, 25), x1 = 1:6, x2 = c(2, 1, 3, 2, 4, 5))
+ul <- function(v) (v - mean(v)) / sqrt(sum((v - mean(v))^2))        # unit length
+d  <- coef(lm(y ~ x1 + x2 - 1, data = as.data.frame(lapply(cows, ul))))
+d
+coef(lm(y ~ x1 + x2 - 1, data = as.data.frame(scale(cows))))         # unit normal: same
+d * sd(cows$y) / sapply(cows[, -1], sd)                              # back to original scale
+coef(lm(y ~ x1 + x2, data = cows))
+```
+
 
 ## Chapter Summary
 

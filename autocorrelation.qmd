@@ -229,6 +229,81 @@ James Durbin and Geoffrey Watson developed their test at the Department of Appli
 **- Niels Bohr**
 :::
 
+## Practical exercises {#sec-ac-practical}
+
+### Practical 10.1: Durbin–Watson test from residuals
+
+A regression of annual black pepper production on area for 15 years ($k=1$) gave the residuals below (in time order). Compute the Durbin–Watson statistic, estimate $\rho$, and test for autocorrelation at 5%.
+
+: OLS residuals of the pepper production model {#tbl-ac-p1 .bordered}
+
+| $t$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 |
+|:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| $e_t$ | 1.2 | 0.8 | 1.5 | 0.9 | -0.2 | -0.8 | -1.1 | -0.6 | 0.3 | 0.7 | 1.0 | 0.4 | -0.5 | -1.2 | -0.9 |
+
+```{r}
+#| include: false
+p10e <- c(1.2, 0.8, 1.5, 0.9, -0.2, -0.8, -1.1, -0.6, 0.3, 0.7, 1.0, 0.4, -0.5, -1.2, -0.9)
+p10num <- sum(diff(p10e)^2); p10den <- sum(p10e^2); p10d <- p10num / p10den
+p10rho <- sum(p10e[-1] * p10e[-15]) / p10den
+```
+
+**Solution**
+
+$\sum_{t=2}^{15}(e_t-e_{t-1})^2=`r f3(p10num,2)`$ and $\sum e_t^2=`r f3(p10den,2)`$. By @eq-ac-dw,
+
+$$d=\frac{`r f3(p10num,2)`}{`r f3(p10den,2)`}=`r f3(p10d,3)`,\qquad \hat\rho=\frac{\sum e_te_{t-1}}{\sum e_t^2}=`r f3(p10rho,3)`\approx1-\frac d2=`r f3(1-p10d/2,3)`.$$
+
+From @tbl-ac-dwtab, for $n=15$, $k=1$: $d_L=1.08$, $d_U=1.36$. Since $d=`r f3(p10d,3)`<1.08$, $H_0:\rho=0$ is rejected: the errors are positively autocorrelated, as the long runs of same-signed residuals suggest.
+
+**Doing it in R**
+
+```{r}
+#| echo: true
+e <- c(1.2, 0.8, 1.5, 0.9, -0.2, -0.8, -1.1, -0.6, 0.3, 0.7, 1.0, 0.4, -0.5, -1.2, -0.9)
+d   <- sum(diff(e)^2) / sum(e^2)
+rho <- sum(e[-1] * e[-length(e)]) / sum(e^2)
+c(d = d, rho = rho, approx_rho = 1 - d / 2)
+sum(diff(sign(e)) != 0) + 1                 # number of runs
+plot(e, type = "b", pch = 19, xlab = "Year", ylab = "Residual"); abline(h = 0, lty = 2)
+# With the original data, lmtest::dwtest(model) gives the exact p-value
+```
+
+### Practical 10.2: Removing autocorrelation by generalized differencing
+
+Using $\hat\rho=0.6$, transform the following series of yield ($y_t$) and rainfall ($x_t$) and fit the transformed regression. Recover the original intercept.
+
+: Yield and rainfall series {#tbl-ac-p2 .bordered}
+
+| $t$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| $y_t$ | 20 | 23 | 25 | 24 | 27 | 30 | 31 | 33 |
+| $x_t$ | 10 | 12 | 13 | 12 | 14 | 16 | 16 | 18 |
+
+```{r}
+#| include: false
+p10y <- c(20, 23, 25, 24, 27, 30, 31, 33); p10x <- c(10, 12, 13, 12, 14, 16, 16, 18)
+p10ys <- p10y[-1] - 0.6 * p10y[-8]; p10xs <- p10x[-1] - 0.6 * p10x[-8]
+p10f <- lm(p10ys ~ p10xs)
+```
+
+**Solution**
+
+By @eq-ac-gd, $y_t'=y_t-0.6y_{t-1}$ and $x_t'=x_t-0.6x_{t-1}$, giving $y'=(`r paste(f3(p10ys,1),collapse=",\\ ")`)$ and $x'=(`r paste(f3(p10xs,1),collapse=",\\ ")`)$ ($n=7$). OLS on the transformed data gives $\hat y'=`r f3(coef(p10f)[1],3)`+`r f3(coef(p10f)[2],4)`x'$. The slope estimates $\beta_1$ directly; the original intercept is $\hat\beta_0=`r f3(coef(p10f)[1],3)`/(1-0.6)=`r f3(coef(p10f)[1]/0.4,3)`$.
+
+**Doing it in R**
+
+```{r}
+#| echo: true
+yt <- c(20, 23, 25, 24, 27, 30, 31, 33); xt <- c(10, 12, 13, 12, 14, 16, 16, 18)
+rho <- 0.6; n <- length(yt)
+ys <- yt[-1] - rho * yt[-n]; xs <- xt[-1] - rho * xt[-n]
+ft <- lm(ys ~ xs)
+c(beta0 = unname(coef(ft)[1] / (1 - rho)), beta1 = unname(coef(ft)[2]))
+lmtest::dwtest(ft)
+```
+
+
 ## Chapter Summary
 
 ### Fill in the blanks {.unnumbered}

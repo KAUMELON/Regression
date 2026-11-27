@@ -96,8 +96,8 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-b53751a350365c71b6c909e95f209ed1.css" rel="prefetch" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-8f359c8961032c77232987adfa63b820.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-ebf8a89725ddd43957fe38c8055a2064.min.css" rel="prefetch" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-14d45d5865983c484571b3011c49cb52.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-e079c24babc59074c7e26f7d47dfbf50.min.css" rel="prefetch" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -461,7 +461,12 @@ window.Quarto = {
   </ul></li>
   <li><a href="#growth-and-response-models-in-agriculture" id="toc-growth-and-response-models-in-agriculture" class="nav-link" data-scroll-target="#growth-and-response-models-in-agriculture"><span class="header-section-number">17.4</span> Growth and response models in agriculture</a></li>
   <li><a href="#r-practical" id="toc-r-practical" class="nav-link" data-scroll-target="#r-practical"><span class="header-section-number">17.5</span> R practical</a></li>
-  <li><a href="#chapter-summary" id="toc-chapter-summary" class="nav-link" data-scroll-target="#chapter-summary"><span class="header-section-number">17.6</span> Chapter Summary</a>
+  <li><a href="#sec-nl-practical" id="toc-sec-nl-practical" class="nav-link" data-scroll-target="#sec-nl-practical"><span class="header-section-number">17.6</span> Practical exercises</a>
+  <ul class="collapse">
+  <li><a href="#practical-17.1-compound-growth-rate-of-production" id="toc-practical-17.1-compound-growth-rate-of-production" class="nav-link" data-scroll-target="#practical-17.1-compound-growth-rate-of-production"><span class="header-section-number">17.6.1</span> Practical 17.1: Compound growth rate of production</a></li>
+  <li><a href="#practical-17.2-fitting-the-mitscherlich-response-by-nonlinear-least-squares" id="toc-practical-17.2-fitting-the-mitscherlich-response-by-nonlinear-least-squares" class="nav-link" data-scroll-target="#practical-17.2-fitting-the-mitscherlich-response-by-nonlinear-least-squares"><span class="header-section-number">17.6.2</span> Practical 17.2: Fitting the Mitscherlich response by nonlinear least squares</a></li>
+  </ul></li>
+  <li><a href="#chapter-summary" id="toc-chapter-summary" class="nav-link" data-scroll-target="#chapter-summary"><span class="header-section-number">17.7</span> Chapter Summary</a>
   <ul class="collapse">
   <li><a href="#fill-in-the-blanks" id="toc-fill-in-the-blanks" class="nav-link" data-scroll-target="#fill-in-the-blanks">Fill in the blanks</a></li>
   <li><a href="#short-answer-questions" id="toc-short-answer-questions" class="nav-link" data-scroll-target="#short-answer-questions">Short-answer questions</a></li>
@@ -1020,8 +1025,76 @@ Quotes to Inspire
 </div>
 </div>
 </section>
-<section id="chapter-summary" class="level2" data-number="17.6">
-<h2 data-number="17.6" class="anchored" data-anchor-id="chapter-summary"><span class="header-section-number">17.6</span> Chapter Summary</h2>
+<section id="sec-nl-practical" class="level2" data-number="17.6">
+<h2 data-number="17.6" class="anchored" data-anchor-id="sec-nl-practical"><span class="header-section-number">17.6</span> Practical exercises</h2>
+<section id="practical-17.1-compound-growth-rate-of-production" class="level3" data-number="17.6.1">
+<h3 data-number="17.6.1" class="anchored" data-anchor-id="practical-17.1-compound-growth-rate-of-production"><span class="header-section-number">17.6.1</span> Practical 17.1: Compound growth rate of production</h3>
+<p>Rubber production in a district (thousand tonnes) over eight years was 52, 55, 59, 62, 67, 70, 76, 80. Fit the exponential trend <span class="math inline">\(y=ab^t\)</span> (<span class="math inline">\(t=1,\ldots,8\)</span>) and compute the compound growth rate.</p>
+<p><strong>Solution</strong></p>
+<p>With <span class="math inline">\(Y=\ln y\)</span>: <span class="math inline">\(\sum t=36\)</span>, <span class="math inline">\(\sum t^2=204\)</span>, <span class="math inline">\(\sum Y=33.3292\)</span>, <span class="math inline">\(\sum tY=152.5928\)</span>. Solving the normal equations <a href="#eq-nl-expnormal" class="quarto-xref">Equation&nbsp;<span>17.1</span></a>,</p>
+<p><span class="math display">\[B=\frac{8(152.5928)-36(33.3292)}{8(204)-36^2}=0.06218,\qquad A=\bar Y-B\bar t=3.8864.\]</span></p>
+<p>So <span class="math inline">\(a=e^A=48.733\)</span>, <span class="math inline">\(b=e^B=1.06415\)</span>, and the fitted trend is <span class="math inline">\(\hat y=48.73(1.0642)^t\)</span>. The compound growth rate is <span class="math inline">\((b-1)\times100=6.42\%\)</span> per year.</p>
+<p><strong>Doing it in R</strong></p>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>rubber <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">t =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">8</span>, <span class="at">y =</span> <span class="fu">c</span>(<span class="dv">52</span>, <span class="dv">55</span>, <span class="dv">59</span>, <span class="dv">62</span>, <span class="dv">67</span>, <span class="dv">70</span>, <span class="dv">76</span>, <span class="dv">80</span>))</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>fe <span class="ot">&lt;-</span> <span class="fu">lm</span>(<span class="fu">log</span>(y) <span class="sc">~</span> t, <span class="at">data =</span> rubber)</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">a =</span> <span class="fu">exp</span>(<span class="fu">coef</span>(fe)[[<span class="dv">1</span>]]), <span class="at">b =</span> <span class="fu">exp</span>(<span class="fu">coef</span>(fe)[[<span class="dv">2</span>]]),</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">CGR_percent =</span> <span class="dv">100</span> <span class="sc">*</span> (<span class="fu">exp</span>(<span class="fu">coef</span>(fe)[[<span class="dv">2</span>]]) <span class="sc">-</span> <span class="dv">1</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt;           a           b CGR_percent 
+#&gt;   48.732720    1.064151    6.415125</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">confint</span>(fe)[<span class="st">"t"</span>, ]                         <span class="co"># CI for ln b; transform for CGR limits</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt;      2.5 %     97.5 % 
+#&gt; 0.05923411 0.06512096</code></pre>
+</div>
+</div>
+</section>
+<section id="practical-17.2-fitting-the-mitscherlich-response-by-nonlinear-least-squares" class="level3" data-number="17.6.2">
+<h3 data-number="17.6.2" class="anchored" data-anchor-id="practical-17.2-fitting-the-mitscherlich-response-by-nonlinear-least-squares"><span class="header-section-number">17.6.2</span> Practical 17.2: Fitting the Mitscherlich response by nonlinear least squares</h3>
+<p>Maize grain yield (t/ha) at six nitrogen levels was: 0: 2.1, 40: 3.9, 80: 5.1, 120: 5.8, 160: 6.2, 200: 6.4. Fit the Mitscherlich model <span class="math inline">\(y=A\left(1-e^{-c(x+b)}\right)+\varepsilon\)</span> and interpret the parameters.</p>
+<p><strong>Solution</strong></p>
+<p>Starting values: the asymptote is a little above the largest yield (<span class="math inline">\(A_0=6.6\)</span>); from <span class="math inline">\(y(0)=A(1-e^{-cb})\approx2.1\)</span> and the half-way point near 50 kg N, <span class="math inline">\(c_0=0.015\)</span>, <span class="math inline">\(b_0=25\)</span>. Nonlinear least squares (<a href="#sec-nl-nls" class="quarto-xref"><span>Section 17.3</span></a>) converges to</p>
+<p><span class="math display">\[\hat y=6.823\left(1-e^{-0.01252(x+29.11)}\right),\]</span></p>
+<p>with standard errors 0.072, 0.00050 and 1.36 and residual standard error 0.0436. <span class="math inline">\(A=6.82\)</span> t/ha is the maximum attainable yield; <span class="math inline">\(b=29.1\)</span> kg/ha is the nitrogen equivalent already supplied by the soil; and <span class="math inline">\(c\)</span> is the efficiency factor: each additional kg of N closes a fraction 0.0125 of the remaining gap to <span class="math inline">\(A\)</span>.</p>
+<p><strong>Doing it in R</strong></p>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>maize <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">N =</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">200</span>, <span class="dv">40</span>), <span class="at">y =</span> <span class="fu">c</span>(<span class="fl">2.1</span>, <span class="fl">3.9</span>, <span class="fl">5.1</span>, <span class="fl">5.8</span>, <span class="fl">6.2</span>, <span class="fl">6.4</span>))</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>fm <span class="ot">&lt;-</span> <span class="fu">nls</span>(y <span class="sc">~</span> A <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> <span class="fu">exp</span>(<span class="sc">-</span>c <span class="sc">*</span> (N <span class="sc">+</span> b))), <span class="at">data =</span> maize,</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>          <span class="at">start =</span> <span class="fu">list</span>(<span class="at">A =</span> <span class="fl">6.6</span>, <span class="at">c =</span> <span class="fl">0.015</span>, <span class="at">b =</span> <span class="dv">25</span>))</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(fm)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; 
+#&gt; Formula: y ~ A * (1 - exp(-c * (N + b)))
+#&gt; 
+#&gt; Parameters:
+#&gt;    Estimate Std. Error t value Pr(&gt;|t|)    
+#&gt; A 6.823e+00  7.185e-02   94.95 2.58e-06 ***
+#&gt; c 1.252e-02  5.036e-04   24.86 0.000143 ***
+#&gt; b 2.911e+01  1.356e+00   21.47 0.000221 ***
+#&gt; ---
+#&gt; Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+#&gt; 
+#&gt; Residual standard error: 0.0436 on 3 degrees of freedom
+#&gt; 
+#&gt; Number of iterations to convergence: 4 
+#&gt; Achieved convergence tolerance: 4.447e-06</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(y <span class="sc">~</span> N, <span class="at">data =</span> maize, <span class="at">pch =</span> <span class="dv">19</span>)</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>nn <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">200</span>, <span class="dv">1</span>); <span class="fu">lines</span>(nn, <span class="fu">predict</span>(fm, <span class="fu">data.frame</span>(<span class="at">N =</span> nn)))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="nonlinear_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="chapter-summary" class="level2" data-number="17.7">
+<h2 data-number="17.7" class="anchored" data-anchor-id="chapter-summary"><span class="header-section-number">17.7</span> Chapter Summary</h2>
 <section id="fill-in-the-blanks" class="level3 unnumbered">
 <h3 class="unnumbered anchored" data-anchor-id="fill-in-the-blanks">Fill in the blanks</h3>
 <p>Answers are given at the end of the chapter.</p>

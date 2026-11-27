@@ -96,8 +96,8 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-b53751a350365c71b6c909e95f209ed1.css" rel="prefetch" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-8f359c8961032c77232987adfa63b820.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-ebf8a89725ddd43957fe38c8055a2064.min.css" rel="prefetch" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-14d45d5865983c484571b3011c49cb52.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-e079c24babc59074c7e26f7d47dfbf50.min.css" rel="prefetch" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -453,7 +453,11 @@ window.Quarto = {
   <li><a href="#equivalence-of-the-two-scalings" id="toc-equivalence-of-the-two-scalings" class="nav-link" data-scroll-target="#equivalence-of-the-two-scalings"><span class="header-section-number">6.3</span> Equivalence of the two scalings</a></li>
   <li><a href="#relationship-between-original-and-standardized-coefficients" id="toc-relationship-between-original-and-standardized-coefficients" class="nav-link" data-scroll-target="#relationship-between-original-and-standardized-coefficients"><span class="header-section-number">6.4</span> Relationship between original and standardized coefficients</a></li>
   <li><a href="#r-practical" id="toc-r-practical" class="nav-link" data-scroll-target="#r-practical"><span class="header-section-number">6.5</span> R practical</a></li>
-  <li><a href="#chapter-summary" id="toc-chapter-summary" class="nav-link" data-scroll-target="#chapter-summary"><span class="header-section-number">6.6</span> Chapter Summary</a>
+  <li><a href="#sec-std-practical" id="toc-sec-std-practical" class="nav-link" data-scroll-target="#sec-std-practical"><span class="header-section-number">6.6</span> Practical exercises</a>
+  <ul class="collapse">
+  <li><a href="#practical-6.1-which-input-matters-more" id="toc-practical-6.1-which-input-matters-more" class="nav-link" data-scroll-target="#practical-6.1-which-input-matters-more"><span class="header-section-number">6.6.1</span> Practical 6.1: Which input matters more?</a></li>
+  </ul></li>
+  <li><a href="#chapter-summary" id="toc-chapter-summary" class="nav-link" data-scroll-target="#chapter-summary"><span class="header-section-number">6.7</span> Chapter Summary</a>
   <ul class="collapse">
   <li><a href="#fill-in-the-blanks" id="toc-fill-in-the-blanks" class="nav-link" data-scroll-target="#fill-in-the-blanks">Fill in the blanks</a></li>
   <li><a href="#short-answer-questions" id="toc-short-answer-questions" class="nav-link" data-scroll-target="#short-answer-questions">Short-answer questions</a></li>
@@ -519,7 +523,8 @@ window.Quarto = {
 <p><span id="eq-std-delta"><span class="math display">\[\hat{\boldsymbol\delta}=(\mathbf W'\mathbf W)^{-1}\mathbf W'\mathbf y^0. \tag{6.4}\]</span></span></p>
 <p><u><strong>The correlation form</strong></u></p>
 <p>With unit length scaling, <span class="math inline">\(\mathbf W'\mathbf W\)</span> is the <strong>correlation matrix</strong> of the explanatory variables,</p>
-<p><span id="eq-std-wtw"><span class="math display">\[\mathbf W'\mathbf W=\begin{bmatrix}1&amp;r_{12}&amp;r_{13}&amp;\cdots&amp;r_{1k}\\r_{12}&amp;1&amp;r_{23}&amp;\cdots&amp;r_{2k}\\r_{13}&amp;r_{23}&amp;1&amp;\cdots&amp;r_{3k}\\\vdots&amp;\vdots&amp;\vdots&amp;\ddots&amp;\vdots\\r_{1k}&amp;r_{2k}&amp;r_{3k}&amp;\cdots&amp;1\end{bmatrix},\qquad r_{ij}=\frac{\sum_{u=1}^n(x_{ui}-\bar x_i)(x_{uj}-\bar x_j)}{(S_{ii}S_{jj})^{1/2}}=\frac{S_{ij}}{(S_{ii}S_{jj})^{1/2}}, \tag{6.5}\]</span></span></p>
+<p><span id="eq-std-wtw"><span class="math display">\[\mathbf W'\mathbf W=\begin{bmatrix}1&amp;r_{12}&amp;r_{13}&amp;\cdots&amp;r_{1k}\\r_{12}&amp;1&amp;r_{23}&amp;\cdots&amp;r_{2k}\\r_{13}&amp;r_{23}&amp;1&amp;\cdots&amp;r_{3k}\\\vdots&amp;\vdots&amp;\vdots&amp;\ddots&amp;\vdots\\r_{1k}&amp;r_{2k}&amp;r_{3k}&amp;\cdots&amp;1\end{bmatrix}, \tag{6.5}\]</span></span></p>
+<p><span class="math display">\[r_{ij}=\frac{\sum_{u=1}^n(x_{ui}-\bar x_i)(x_{uj}-\bar x_j)}{(S_{ii}S_{jj})^{1/2}}=\frac{S_{ij}}{(S_{ii}S_{jj})^{1/2}},\]</span></p>
 <p>where <span class="math inline">\(r_{ij}\)</span> is the simple correlation between the explanatory variables <span class="math inline">\(x_i\)</span> and <span class="math inline">\(x_j\)</span>. Similarly,</p>
 <p><span id="eq-std-wty"><span class="math display">\[\mathbf W'\mathbf y^0=(r_{1y},r_{2y},\ldots,r_{ky})', \tag{6.6}\]</span></span></p>
 <p>the vector of correlations between each explanatory variable and <span class="math inline">\(y\)</span>. So <span class="math inline">\(\hat{\boldsymbol\delta}=\mathbf R_{xx}^{-1}\mathbf r_{xy}\)</span> can be computed from correlations alone.</p>
@@ -645,8 +650,44 @@ Quotes to Inspire
 </div>
 </div>
 </section>
-<section id="chapter-summary" class="level2" data-number="6.6">
-<h2 data-number="6.6" class="anchored" data-anchor-id="chapter-summary"><span class="header-section-number">6.6</span> Chapter Summary</h2>
+<section id="sec-std-practical" class="level2" data-number="6.6">
+<h2 data-number="6.6" class="anchored" data-anchor-id="sec-std-practical"><span class="header-section-number">6.6</span> Practical exercises</h2>
+<section id="practical-6.1-which-input-matters-more" class="level3" data-number="6.6.1">
+<h3 data-number="6.6.1" class="anchored" data-anchor-id="practical-6.1-which-input-matters-more"><span class="header-section-number">6.6.1</span> Practical 6.1: Which input matters more?</h3>
+<p>For the milk yield data of Practical 4.1, compute the standardized regression coefficients of concentrate (<span class="math inline">\(x_1\)</span>) and green fodder (<span class="math inline">\(x_2\)</span>) by unit length scaling, interpret them, and recover the original coefficients.</p>
+<p><strong>Solution</strong></p>
+<p><span class="math display">\[\mathbf W'\mathbf W=\begin{bmatrix}1.0000 &amp; 0.8352 \\ 0.8352 &amp; 1.0000\end{bmatrix},\qquad \mathbf W'\mathbf y^0=\begin{bmatrix}0.9910 \\ 0.8562\end{bmatrix},\qquad \hat{\boldsymbol\delta}=(\mathbf W'\mathbf W)^{-1}\mathbf W'\mathbf y^0=\begin{bmatrix}0.9124 \\ 0.0941\end{bmatrix}.\]</span></p>
+<p>A one standard deviation increase in concentrate raises milk yield by 0.912 standard deviations, and one in green fodder by 0.094 standard deviations, each with the other held fixed: concentrate has the larger standardized effect. Back-transforming by <a href="#eq-std-back" class="quarto-xref">Equation&nbsp;<span>6.8</span></a> with <span class="math inline">\(SS_T=151.333\)</span>, <span class="math inline">\(S_{11}=17.5\)</span>, <span class="math inline">\(S_{22}=10.833\)</span> gives <span class="math inline">\(b_1=2.6831\)</span> and <span class="math inline">\(b_2=0.3517\)</span>, and by <a href="#eq-std-b0" class="quarto-xref">Equation&nbsp;<span>6.9</span></a> <span class="math inline">\(b_0=6.2791\)</span>, the same as Practical 4.1.</p>
+<p><strong>Doing it in R</strong></p>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>cows <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">y =</span> <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">12</span>, <span class="dv">15</span>, <span class="dv">18</span>, <span class="dv">20</span>, <span class="dv">25</span>), <span class="at">x1 =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>, <span class="at">x2 =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">5</span>))</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>ul <span class="ot">&lt;-</span> <span class="cf">function</span>(v) (v <span class="sc">-</span> <span class="fu">mean</span>(v)) <span class="sc">/</span> <span class="fu">sqrt</span>(<span class="fu">sum</span>((v <span class="sc">-</span> <span class="fu">mean</span>(v))<span class="sc">^</span><span class="dv">2</span>))        <span class="co"># unit length</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>d  <span class="ot">&lt;-</span> <span class="fu">coef</span>(<span class="fu">lm</span>(y <span class="sc">~</span> x1 <span class="sc">+</span> x2 <span class="sc">-</span> <span class="dv">1</span>, <span class="at">data =</span> <span class="fu">as.data.frame</span>(<span class="fu">lapply</span>(cows, ul))))</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>d</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt;         x1         x2 
+#&gt; 0.91242039 0.09411106</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(<span class="fu">lm</span>(y <span class="sc">~</span> x1 <span class="sc">+</span> x2 <span class="sc">-</span> <span class="dv">1</span>, <span class="at">data =</span> <span class="fu">as.data.frame</span>(<span class="fu">scale</span>(cows))))         <span class="co"># unit normal: same</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt;         x1         x2 
+#&gt; 0.91242039 0.09411106</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>d <span class="sc">*</span> <span class="fu">sd</span>(cows<span class="sc">$</span>y) <span class="sc">/</span> <span class="fu">sapply</span>(cows[, <span class="sc">-</span><span class="dv">1</span>], sd)                              <span class="co"># back to original scale</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt;        x1        x2 
+#&gt; 2.6831395 0.3517442</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(<span class="fu">lm</span>(y <span class="sc">~</span> x1 <span class="sc">+</span> x2, <span class="at">data =</span> cows))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; (Intercept)          x1          x2 
+#&gt;   6.2790698   2.6831395   0.3517442</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="chapter-summary" class="level2" data-number="6.7">
+<h2 data-number="6.7" class="anchored" data-anchor-id="chapter-summary"><span class="header-section-number">6.7</span> Chapter Summary</h2>
 <section id="fill-in-the-blanks" class="level3 unnumbered">
 <h3 class="unnumbered anchored" data-anchor-id="fill-in-the-blanks">Fill in the blanks</h3>
 <p>Answers are given at the end of the chapter.</p>

@@ -108,7 +108,9 @@ rb <- (y1 - y0) / sy * pp * qq / zz
 
 $\bar y_1=`r f3(y1)`$ (infected), $\bar y_0=`r f3(y0)`$ (healthy), $p=5/12=`r f3(pp)`$, $q=`r f3(qq)`$, $s_y=`r f3(sy)`$. The normal ordinate at the point cutting off an upper area of `r f3(pp)` is $z=`r f3(zz,4)`$. Hence
 
-$$r_{pb}=\frac{`r f3(y1)`-`r f3(y0)`}{`r f3(sy)`}\sqrt{`r f3(pp)`\times`r f3(qq)`}=`r f3(rpb)`,\qquad r_b=\frac{`r f3(y1)`-`r f3(y0)`}{`r f3(sy)`}\cdot\frac{`r f3(pp)`\times`r f3(qq)`}{`r f3(zz,4)`}=`r f3(rb)`.$$
+$$r_{pb}=\frac{`r f3(y1)`-`r f3(y0)`}{`r f3(sy)`}\sqrt{`r f3(pp)`\times`r f3(qq)`}=`r f3(rpb)`,$$
+
+$$r_b=\frac{`r f3(y1)`-`r f3(y0)`}{`r f3(sy)`}\cdot\frac{`r f3(pp)`\times`r f3(qq)`}{`r f3(zz,4)`}=`r f3(rb)`.$$
 
 The point biserial value equals `cor(yield, blast)` in R, which is `r f3(cor(yb, db))`. Blast incidence is strongly associated with lower yield.
 :::
@@ -274,6 +276,87 @@ Galton introduced the idea of "co-relation" in 1888 while comparing the lengths 
 **"Correlation is not causation, but it sure is a hint."**\
 **- Edward Tufte**
 :::
+
+## Practical exercises {#sec-cor-practical}
+
+### Practical 2.1: Correlation between plant height and pods per plant
+
+The plant height (cm) and number of pods per plant of eight cowpea plants are given below. Compute the correlation coefficient and test $H_0:\rho=0$ at the 5% level.
+
+: Plant height and pods per plant of cowpea {#tbl-cor-p1 .bordered}
+
+| Plant | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| Height ($x$) | 45 | 52 | 48 | 60 | 55 | 63 | 58 | 50 |
+| Pods ($y$) | 18 | 22 | 20 | 27 | 24 | 30 | 26 | 21 |
+
+```{r}
+#| include: false
+p2x <- c(45, 52, 48, 60, 55, 63, 58, 50); p2y <- c(18, 22, 20, 27, 24, 30, 26, 21); p2n <- 8
+p2Sxx <- sum((p2x - mean(p2x))^2); p2Syy <- sum((p2y - mean(p2y))^2)
+p2Sxy <- sum((p2x - mean(p2x)) * (p2y - mean(p2y)))
+p2r <- p2Sxy / sqrt(p2Sxx * p2Syy); p2t <- p2r * sqrt(p2n - 2) / sqrt(1 - p2r^2)
+```
+
+**Solution**
+
+$\bar x=`r f3(mean(p2x))`$, $\bar y=`r f3(mean(p2y))`$, $S_{xx}=`r f3(p2Sxx)`$, $S_{yy}=`r f3(p2Syy)`$, $S_{xy}=`r f3(p2Sxy)`$. By @eq-cor-r,
+
+$$r=\frac{`r f3(p2Sxy)`}{\sqrt{`r f3(p2Sxx)`\times`r f3(p2Syy)`}}=`r f3(p2r,4)`.$$
+
+By @eq-cor-ttest, $t=\dfrac{`r f3(p2r,4)`\sqrt{6}}{\sqrt{1-`r f3(p2r,4)`^2}}=`r f3(p2t,2)`$, which exceeds $t_{0.025,6}=`r f3(qt(.975,6))`$. $H_0$ is rejected: taller plants carry significantly more pods.
+
+**Doing it in R**
+
+```{r}
+#| echo: true
+height <- c(45, 52, 48, 60, 55, 63, 58, 50)
+pods   <- c(18, 22, 20, 27, 24, 30, 26, 21)
+cor(height, pods)
+cor.test(height, pods)                              # t test of rho = 0
+cor.test(height, pods, method = "spearman")         # rank correlation for comparison
+```
+
+### Practical 2.2: Partial and multiple correlation
+
+In a study of 25 paddy fields, the correlations among grain yield ($x_1$), nitrogen uptake ($x_2$) and seasonal rainfall ($x_3$) were $r_{12}=0.80$, $r_{13}=0.60$ and $r_{23}=0.50$. Compute $r_{12\cdot3}$, $r_{13\cdot2}$ and $R_{1\cdot23}$, and test their significance.
+
+```{r}
+#| include: false
+q12 <- 0.80; q13 <- 0.60; q23 <- 0.50; qn <- 25
+q12.3 <- (q12 - q13 * q23) / sqrt((1 - q13^2) * (1 - q23^2))
+q13.2 <- (q13 - q12 * q23) / sqrt((1 - q12^2) * (1 - q23^2))
+qR2 <- (q12^2 + q13^2 - 2 * q12 * q13 * q23) / (1 - q23^2)
+qt12 <- q12.3 * sqrt(qn - 3) / sqrt(1 - q12.3^2); qt13 <- q13.2 * sqrt(qn - 3) / sqrt(1 - q13.2^2)
+qF <- (qR2 / 2) / ((1 - qR2) / (qn - 3))
+```
+
+**Solution**
+
+By @eq-cor-partial,
+
+$$r_{12\cdot3}=\frac{0.80-0.60\times0.50}{\sqrt{(1-0.36)(1-0.25)}}=`r f3(q12.3,4)`,\qquad r_{13\cdot2}=\frac{0.60-0.80\times0.50}{\sqrt{(1-0.64)(1-0.25)}}=`r f3(q13.2,4)`.$$
+
+With 22 df, $t=`r f3(qt12,2)`$ for $r_{12\cdot3}$ and $t=`r f3(qt13,2)`$ for $r_{13\cdot2}$; $t_{0.025,22}=`r f3(qt(.975,22))`$, so N uptake remains strongly associated with yield after removing rainfall, and rainfall `r ifelse(abs(qt13) > qt(.975,22), "also remains", "no longer remains")` significantly associated with yield after removing N uptake.
+
+By @eq-cor-multiple, $R^2_{1\cdot23}=\dfrac{0.64+0.36-2(0.80)(0.60)(0.50)}{1-0.25}=`r f3(qR2,4)`$, $R_{1\cdot23}=`r f3(sqrt(qR2),4)`$, and by @eq-cor-multtest $F=`r f3(qF,2)`$ on (2, 22) df, highly significant.
+
+**Doing it in R**
+
+```{r}
+#| echo: true
+R <- matrix(c(1.00, 0.80, 0.60,
+              0.80, 1.00, 0.50,
+              0.60, 0.50, 1.00), 3, dimnames = list(c("yield", "Nupt", "rain"), c("yield", "Nupt", "rain")))
+Ri <- solve(R)
+partial <- -Ri / sqrt(diag(Ri) %o% diag(Ri)); diag(partial) <- 1
+round(partial, 4)                          # r12.3 and r13.2 off the diagonal
+R2 <- 1 - 1 / Ri[1, 1]; c(R2 = R2, R = sqrt(R2))
+n <- 25
+t12 <- partial[1, 2] * sqrt(n - 3) / sqrt(1 - partial[1, 2]^2); 2 * pt(-abs(t12), n - 3)
+F <- (R2 / 2) / ((1 - R2) / (n - 3));     pf(F, 2, n - 3, lower.tail = FALSE)
+```
+
 
 ## Chapter Summary
 

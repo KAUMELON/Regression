@@ -213,6 +213,77 @@ Tables of orthogonal polynomial coefficients were published by R. A. Fisher in 1
 **- John von Neumann**
 :::
 
+## Practical exercises {#sec-poly-practical}
+
+### Practical 13.1: Orthogonal polynomials for a phosphorus trial
+
+A phosphorus trial on groundnut with four equally spaced levels (0, 30, 60, 90 kg P₂O₅/ha) in an RCBD with 3 replications gave mean pod yields of 18, 24, 27 and 28 q/ha. The error mean square was 1.2 with 6 df. Partition the treatment sum of squares into linear, quadratic and cubic components.
+
+```{r}
+#| include: false
+p13m <- c(18, 24, 27, 28); p13r <- 3; p13MSE <- 1.2
+p13P <- cbind(L = c(-3, -1, 1, 3), Q = c(1, -1, -1, 1), C = c(-1, 3, -3, 1))
+p13sp <- colSums(p13P * p13m); p13ss <- p13r * p13sp^2 / colSums(p13P^2)
+p13trt <- p13r * sum((p13m - mean(p13m))^2)
+```
+
+**Solution**
+
+Using the four-level coefficients of @tbl-poly-coef:
+
+: Orthogonal polynomial partition for Practical 13.1 {#tbl-poly-p1 .bordered}
+
+| Component | Coefficients | $\sum P\bar y$ | $\sum P^2$ | SS $=r(\sum P\bar y)^2/\sum P^2$ | $F$ |
+|:---|:---:|:---:|:---:|:---:|:---:|
+| Linear | $-3,-1,1,3$ | `r p13sp[1]` | 20 | `r f3(p13ss[1],2)` | `r f3(p13ss[1]/p13MSE,2)` |
+| Quadratic | $1,-1,-1,1$ | `r p13sp[2]` | 4 | `r f3(p13ss[2],2)` | `r f3(p13ss[2]/p13MSE,2)` |
+| Cubic | $-1,3,-3,1$ | `r p13sp[3]` | 20 | `r f3(p13ss[3],2)` | `r f3(p13ss[3]/p13MSE,2)` |
+| Treatments | | | | `r f3(p13trt,2)` | |
+
+The components add up to the treatment SS. With $F_{0.05}(1,6)=`r f3(qf(.95,1,6),2)`$, the linear and quadratic components are significant and the cubic is not: the response is quadratic, with diminishing returns.
+
+**Doing it in R**
+
+```{r}
+#| echo: true
+means <- c(18, 24, 27, 28); r <- 3; MSE <- 1.2
+P <- cbind(Linear = c(-3, -1, 1, 3), Quadratic = c(1, -1, -1, 1), Cubic = c(-1, 3, -3, 1))
+SS <- r * colSums(P * means)^2 / colSums(P^2)
+cbind(SS = SS, F = SS / MSE, p = pf(SS / MSE, 1, 6, lower.tail = FALSE))
+c(sum(SS), r * sum((means - mean(means))^2))       # components add to treatment SS
+contr.poly(4)                                       # R's normalized version
+```
+
+### Practical 13.2: Optimum and economic dose of phosphorus
+
+Fit a quadratic response to the mean yields of Practical 13.1 and find the physical optimum dose and the economic optimum dose when groundnut pods sell at Rs 6,000 per quintal and P₂O₅ costs Rs 60 per kg.
+
+```{r}
+#| include: false
+p13d <- data.frame(P = c(0, 30, 60, 90), y = c(18, 24, 27, 28))
+p13q <- coef(lm(y ~ P + I(P^2), data = p13d))
+p13xm <- -p13q[2] / (2 * p13q[3]); p13ym <- p13q[1] + p13q[2] * p13xm + p13q[3] * p13xm^2
+p13ratio <- 60 / 6000; p13xe <- (p13ratio - p13q[2]) / (2 * p13q[3])
+```
+
+**Solution**
+
+The fitted quadratic is $\hat y=`r f3(p13q[1],3)`+`r f3(p13q[2],4)`x`r f3(p13q[3],6)`x^2$ (q/ha, kg/ha). By @eq-poly-xmax, $x_{\max}=-\dfrac{`r f3(p13q[2],4)`}{2(`r f3(p13q[3],6)`)}=`r f3(p13xm,1)`$ kg/ha, with maximum yield `r f3(p13ym,2)` q/ha; this lies inside the tested range but close to its upper end, so the estimate depends heavily on the highest dose. The price ratio is $60/6000=0.01$ q per kg, and by @eq-poly-xeco
+
+$$x^*=\frac{0.01-`r f3(p13q[2],4)`}{2(`r f3(p13q[3],6)`)}=`r f3(p13xe,1)`\ \text{kg P}_2\text{O}_5\text{/ha}.$$
+
+**Doing it in R**
+
+```{r}
+#| echo: true
+gn <- data.frame(P = c(0, 30, 60, 90), y = c(18, 24, 27, 28))
+q  <- coef(lm(y ~ P + I(P^2), data = gn))
+xmax <- -q[2] / (2 * q[3]); xeco <- (60 / 6000 - q[2]) / (2 * q[3])
+c(physical = unname(xmax), economic = unname(xeco),
+  ymax = unname(q[1] + q[2] * xmax + q[3] * xmax^2))
+```
+
+
 ## Chapter Summary
 
 ### Fill in the blanks {.unnumbered}

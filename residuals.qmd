@@ -87,7 +87,10 @@ e_{(i)}&=y_i-\hat y_{(i)}=y_i-\mathbf x_i'\hat{\boldsymbol\beta}_{(i)}=y_i-\math
 
 Now use $\mathbf X'\mathbf y=\mathbf X_{(i)}'\mathbf y_{(i)}+\mathbf x_iy_i$, i.e. $\mathbf X_{(i)}'\mathbf y_{(i)}=\mathbf X'\mathbf y-\mathbf x_iy_i$:
 
-$$e_{(i)}=\frac{(1-h_{ii})y_i-\mathbf x_i'(\mathbf X'\mathbf X)^{-1}(\mathbf X'\mathbf y-\mathbf x_iy_i)}{1-h_{ii}}=\frac{(1-h_{ii})y_i-\mathbf x_i'\hat{\boldsymbol\beta}+h_{ii}y_i}{1-h_{ii}}=\frac{y_i-\hat y_i}{1-h_{ii}}=\frac{e_i}{1-h_{ii}}.\qquad\blacksquare$$
+$$\begin{aligned}
+e_{(i)}&=\frac{(1-h_{ii})y_i-\mathbf x_i'(\mathbf X'\mathbf X)^{-1}(\mathbf X'\mathbf y-\mathbf x_iy_i)}{1-h_{ii}}=\frac{(1-h_{ii})y_i-\mathbf x_i'\hat{\boldsymbol\beta}+h_{ii}y_i}{1-h_{ii}}\\
+&=\frac{y_i-\hat y_i}{1-h_{ii}}=\frac{e_i}{1-h_{ii}}.\qquad\blacksquare
+\end{aligned}$$
 
 [**Interpretation**]{.underline}
 
@@ -285,6 +288,89 @@ Before electronic computers, residuals were rarely examined because each one req
 **"The greatest value of a picture is when it forces us to notice what we never expected to see."**\
 **- John W. Tukey**
 :::
+
+## Practical exercises {#sec-res-practical}
+
+### Practical 8.1: Scaled residuals and PRESS for the cassava data
+
+For the cassava potassium data of Practical 3.1, compute for every observation the leverage $h_{ii}$, the standardized, studentized and R-student residuals and the PRESS residuals. Compute PRESS and $R^2_{\text{prediction}}$.
+
+```{r}
+#| include: false
+p8 <- data.frame(K = c(0, 25, 50, 75, 100, 125), yield = c(18.2, 20.1, 22.8, 24.0, 26.5, 27.9))
+p8f <- lm(yield ~ K, data = p8); p8e <- resid(p8f); p8h <- hatvalues(p8f)
+p8ms <- sum(p8e^2) / 4; p8pr <- p8e / (1 - p8h); p8P <- sum(p8pr^2)
+p8SST <- sum((p8$yield - mean(p8$yield))^2)
+```
+
+**Solution**
+
+$MS_{Res}=`r f3(p8ms,5)`$. For simple regression $h_{ii}=\frac16+\frac{(x_i-62.5)^2}{10937.5}$. Using @eq-res-std, @eq-res-stud, @eq-res-rstudent and @eq-res-press:
+
+```{r}
+#| echo: false
+#| label: tbl-res-p1
+#| tbl-cap: "Residual diagnostics for the cassava data"
+kable(data.frame(K = p8$K, e = f3(p8e, 4), h = f3(p8h, 4), d = f3(p8e / sqrt(p8ms), 3),
+                 r = f3(rstandard(p8f), 3), t = f3(rstudent(p8f), 3), pr = f3(p8pr, 4)),
+      col.names = c("$x$", "$e_i$", "$h_{ii}$", "$d_i$", "$r_i$", "$t_i$", "$e_{(i)}$"),
+      align = "c", escape = FALSE)
+```
+
+$PRESS=`r f3(p8P,4)`$ against $SS_{Res}=`r f3(sum(p8e^2),4)`$, and $R^2_{\text{prediction}}=1-`r f3(p8P,4)`/`r f3(p8SST,4)`=`r f3(1-p8P/p8SST,4)`$. The end points ($x=0$ and $x=125$) have the largest leverage (`r f3(max(p8h),3)`), so their PRESS residuals are inflated most relative to $e_i$. No $|t_i|$ exceeds the Bonferroni value $t_{0.05/12,3}=`r f3(qt(1-0.05/12,3),2)`$.
+
+**Doing it in R**
+
+```{r}
+#| echo: true
+cassava <- data.frame(K = c(0, 25, 50, 75, 100, 125),
+                      yield = c(18.2, 20.1, 22.8, 24.0, 26.5, 27.9))
+fk <- lm(yield ~ K, data = cassava)
+hk <- hatvalues(fk); ek <- resid(fk)
+round(data.frame(e = ek, h = hk, d = ek / sigma(fk), r = rstandard(fk),
+                 t = rstudent(fk), press = ek / (1 - hk)), 4)
+PRESSk <- sum((ek / (1 - hk))^2)
+c(PRESS = PRESSk, R2pred = 1 - PRESSk / sum((cassava$yield - mean(cassava$yield))^2))
+```
+
+### Practical 8.2: Lack of fit with replicated doses
+
+Fodder yield (t/ha) of hybrid napier at four nitrogen levels, each replicated twice, is given below. Fit a straight line and test for lack of fit.
+
+: Nitrogen and napier fodder yield {#tbl-res-p2 .bordered}
+
+| N (kg/ha) | 50 | 50 | 100 | 100 | 150 | 150 | 200 | 200 |
+|:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| Yield | 42 | 45 | 58 | 61 | 66 | 68 | 69 | 70 |
+
+```{r}
+#| include: false
+p82 <- data.frame(N = rep(c(50, 100, 150, 200), each = 2), y = c(42, 45, 58, 61, 66, 68, 69, 70))
+p82f <- lm(y ~ N, data = p82); p82s <- lm(y ~ factor(N), data = p82)
+p82E <- deviance(p82f); p82PE <- deviance(p82s); p82L <- p82E - p82PE
+p82F <- (p82L / 2) / (p82PE / 4)
+```
+
+**Solution**
+
+The straight line gives $SS_{Res}=`r f3(p82E,4)`$ on 6 df. Pure error from the replicates is $SS_{PE}=\sum\sum(y_{ij}-\bar y_i)^2=`r f3(p82PE,2)`$ on $8-4=4$ df, so $SS_{LOF}=`r f3(p82L,4)`$ on $4-2=2$ df. By @eq-res-lofF,
+
+$$F_0=\frac{`r f3(p82L,4)`/2}{`r f3(p82PE,2)`/4}=`r f3(p82F,2)`,$$
+
+compared with $F_{0.05}(2,4)=`r f3(qf(.95,2,4),2)`$. The straight line `r ifelse(p82F > qf(.95,2,4), "shows significant lack of fit: the response is curved, and a quadratic should be tried", "shows no significant lack of fit")`.
+
+**Doing it in R**
+
+```{r}
+#| echo: true
+napier <- data.frame(N = rep(c(50, 100, 150, 200), each = 2),
+                     y = c(42, 45, 58, 61, 66, 68, 69, 70))
+line <- lm(y ~ N, data = napier)
+pure <- lm(y ~ factor(N), data = napier)
+anova(line, pure)                              # lack-of-fit F test
+anova(lm(y ~ N + I(N^2), data = napier), pure) # does a quadratic fit?
+```
+
 
 ## Chapter Summary
 

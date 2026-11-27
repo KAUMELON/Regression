@@ -96,8 +96,8 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-b53751a350365c71b6c909e95f209ed1.css" rel="prefetch" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-8f359c8961032c77232987adfa63b820.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-ebf8a89725ddd43957fe38c8055a2064.min.css" rel="prefetch" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-14d45d5865983c484571b3011c49cb52.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-e079c24babc59074c7e26f7d47dfbf50.min.css" rel="prefetch" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -453,7 +453,11 @@ window.Quarto = {
   <li><a href="#m-estimators" id="toc-m-estimators" class="nav-link" data-scroll-target="#m-estimators"><span class="header-section-number">16.3</span> M-estimators</a></li>
   <li><a href="#sec-robust-lms" id="toc-sec-robust-lms" class="nav-link" data-scroll-target="#sec-robust-lms"><span class="header-section-number">16.4</span> Least median of squares</a></li>
   <li><a href="#r-practical" id="toc-r-practical" class="nav-link" data-scroll-target="#r-practical"><span class="header-section-number">16.5</span> R practical</a></li>
-  <li><a href="#chapter-summary" id="toc-chapter-summary" class="nav-link" data-scroll-target="#chapter-summary"><span class="header-section-number">16.6</span> Chapter Summary</a>
+  <li><a href="#sec-rob-practical" id="toc-sec-rob-practical" class="nav-link" data-scroll-target="#sec-rob-practical"><span class="header-section-number">16.6</span> Practical exercises</a>
+  <ul class="collapse">
+  <li><a href="#practical-16.1-least-median-of-squares-by-hand" id="toc-practical-16.1-least-median-of-squares-by-hand" class="nav-link" data-scroll-target="#practical-16.1-least-median-of-squares-by-hand"><span class="header-section-number">16.6.1</span> Practical 16.1: Least median of squares by hand</a></li>
+  </ul></li>
+  <li><a href="#chapter-summary" id="toc-chapter-summary" class="nav-link" data-scroll-target="#chapter-summary"><span class="header-section-number">16.7</span> Chapter Summary</a>
   <ul class="collapse">
   <li><a href="#fill-in-the-blanks" id="toc-fill-in-the-blanks" class="nav-link" data-scroll-target="#fill-in-the-blanks">Fill in the blanks</a></li>
   <li><a href="#short-answer-questions" id="toc-short-answer-questions" class="nav-link" data-scroll-target="#short-answer-questions">Short-answer questions</a></li>
@@ -648,8 +652,82 @@ Quotes to Inspire
 </div>
 </div>
 </section>
-<section id="chapter-summary" class="level2" data-number="16.6">
-<h2 data-number="16.6" class="anchored" data-anchor-id="chapter-summary"><span class="header-section-number">16.6</span> Chapter Summary</h2>
+<section id="sec-rob-practical" class="level2" data-number="16.6">
+<h2 data-number="16.6" class="anchored" data-anchor-id="sec-rob-practical"><span class="header-section-number">16.6</span> Practical exercises</h2>
+<section id="practical-16.1-least-median-of-squares-by-hand" class="level3" data-number="16.6.1">
+<h3 data-number="16.6.1" class="anchored" data-anchor-id="practical-16.1-least-median-of-squares-by-hand"><span class="header-section-number">16.6.1</span> Practical 16.1: Least median of squares by hand</h3>
+<p>The leaf chlorophyll meter reading (<span class="math inline">\(x\)</span>) and leaf N content (%) (<span class="math inline">\(y\)</span>) of seven rice leaves are given below. The last reading is suspected to be a recording error. Compare the least squares line with the LMS line found by searching all elemental subsets (pairs of points).</p>
+<div id="tbl-rob-p1" class="bordered quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-rob-p1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;16.1: Chlorophyll meter reading and leaf N
+</figcaption>
+<div aria-describedby="tbl-rob-p1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="table-bordered caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Leaf</th>
+<th style="text-align: center;">1</th>
+<th style="text-align: center;">2</th>
+<th style="text-align: center;">3</th>
+<th style="text-align: center;">4</th>
+<th style="text-align: center;">5</th>
+<th style="text-align: center;">6</th>
+<th style="text-align: center;">7</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Meter reading (<span class="math inline">\(x\)</span>)</td>
+<td style="text-align: center;">30</td>
+<td style="text-align: center;">32</td>
+<td style="text-align: center;">34</td>
+<td style="text-align: center;">36</td>
+<td style="text-align: center;">38</td>
+<td style="text-align: center;">40</td>
+<td style="text-align: center;">42</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Leaf N (<span class="math inline">\(y\)</span>)</td>
+<td style="text-align: center;">2.10</td>
+<td style="text-align: center;">2.31</td>
+<td style="text-align: center;">2.48</td>
+<td style="text-align: center;">2.72</td>
+<td style="text-align: center;">2.90</td>
+<td style="text-align: center;">3.12</td>
+<td style="text-align: center;">1.60</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p><strong>Solution</strong></p>
+<p>Least squares gives <span class="math inline">\(\hat y=2.114+0.0096x\)</span>: the single bad point at <span class="math inline">\(x=42\)</span> pulls the slope from about 0.10 (the trend of the other six leaves) down to almost nothing. There are <span class="math inline">\(\binom72=21\)</span> elemental subsets. For each, the line through the two points is computed and the median of the seven squared residuals recorded. The smallest median, <span class="math inline">\(0.00006\)</span>, is given by the line through leaves 2 and 6:</p>
+<p><span class="math display">\[\hat y_{LMS}=-0.930+0.1013x.\]</span></p>
+<p>The robust scale by <a href="#eq-rob-scale" class="quarto-xref">Equation&nbsp;<span>16.2</span></a> is <span class="math inline">\(s^0=1.4826(1+5/5)\sqrt{0.00006}=0.0222\)</span>, and the standardized residual of leaf 7 is <span class="math inline">\(-1.723/0.0222=-77.5\)</span>, far beyond 2.5: leaf 7 is an outlier and its record should be checked.</p>
+<p><strong>Doing it in R</strong></p>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>spad <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">x =</span> <span class="fu">seq</span>(<span class="dv">30</span>, <span class="dv">42</span>, <span class="dv">2</span>), <span class="at">y =</span> <span class="fu">c</span>(<span class="fl">2.10</span>, <span class="fl">2.31</span>, <span class="fl">2.48</span>, <span class="fl">2.72</span>, <span class="fl">2.90</span>, <span class="fl">3.12</span>, <span class="fl">1.60</span>))</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>best <span class="ot">&lt;-</span> <span class="cn">Inf</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>) <span class="cf">for</span> (j <span class="cf">in</span> (i <span class="sc">+</span> <span class="dv">1</span>)<span class="sc">:</span><span class="dv">7</span>) {</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>  b1 <span class="ot">&lt;-</span> (spad<span class="sc">$</span>y[j] <span class="sc">-</span> spad<span class="sc">$</span>y[i]) <span class="sc">/</span> (spad<span class="sc">$</span>x[j] <span class="sc">-</span> spad<span class="sc">$</span>x[i]); b0 <span class="ot">&lt;-</span> spad<span class="sc">$</span>y[i] <span class="sc">-</span> b1 <span class="sc">*</span> spad<span class="sc">$</span>x[i]</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>  m  <span class="ot">&lt;-</span> <span class="fu">median</span>((spad<span class="sc">$</span>y <span class="sc">-</span> b0 <span class="sc">-</span> b1 <span class="sc">*</span> spad<span class="sc">$</span>x)<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (m <span class="sc">&lt;</span> best) { best <span class="ot">&lt;-</span> m; lmsfit <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">b0 =</span> b0, <span class="at">b1 =</span> b1) }</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a><span class="fu">rbind</span>(<span class="at">OLS =</span> <span class="fu">coef</span>(<span class="fu">lm</span>(y <span class="sc">~</span> x, <span class="at">data =</span> spad)), <span class="at">LMS_elemental =</span> lmsfit,</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>      <span class="at">lqs =</span> <span class="fu">coef</span>(MASS<span class="sc">::</span><span class="fu">lqs</span>(y <span class="sc">~</span> x, <span class="at">data =</span> spad, <span class="at">method =</span> <span class="st">"lms"</span>)))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt;               (Intercept)           x
+#&gt; OLS              2.114286 0.009642857
+#&gt; LMS_elemental   -0.930000 0.101250000
+#&gt; lqs             -0.956000 0.102000000</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="chapter-summary" class="level2" data-number="16.7">
+<h2 data-number="16.7" class="anchored" data-anchor-id="chapter-summary"><span class="header-section-number">16.7</span> Chapter Summary</h2>
 <section id="fill-in-the-blanks" class="level3 unnumbered">
 <h3 class="unnumbered anchored" data-anchor-id="fill-in-the-blanks">Fill in the blanks</h3>
 <p>Answers are given at the end of the chapter.</p>

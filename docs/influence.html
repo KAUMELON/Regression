@@ -96,8 +96,8 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-b53751a350365c71b6c909e95f209ed1.css" rel="prefetch" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-8f359c8961032c77232987adfa63b820.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-ebf8a89725ddd43957fe38c8055a2064.min.css" rel="prefetch" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-14d45d5865983c484571b3011c49cb52.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-e079c24babc59074c7e26f7d47dfbf50.min.css" rel="prefetch" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -458,7 +458,11 @@ window.Quarto = {
   </ul></li>
   <li><a href="#sec-inf-covratio" id="toc-sec-inf-covratio" class="nav-link" data-scroll-target="#sec-inf-covratio"><span class="header-section-number">9.4</span> A measure of model performance: COVRATIO</a></li>
   <li><a href="#r-practical" id="toc-r-practical" class="nav-link" data-scroll-target="#r-practical"><span class="header-section-number">9.5</span> R practical</a></li>
-  <li><a href="#chapter-summary" id="toc-chapter-summary" class="nav-link" data-scroll-target="#chapter-summary"><span class="header-section-number">9.6</span> Chapter Summary</a>
+  <li><a href="#sec-inf-practical-influence" id="toc-sec-inf-practical-influence" class="nav-link" data-scroll-target="#sec-inf-practical-influence"><span class="header-section-number">9.6</span> Practical exercises</a>
+  <ul class="collapse">
+  <li><a href="#practical-9.1-a-farm-with-an-unusual-irrigation-level" id="toc-practical-9.1-a-farm-with-an-unusual-irrigation-level" class="nav-link" data-scroll-target="#practical-9.1-a-farm-with-an-unusual-irrigation-level"><span class="header-section-number">9.6.1</span> Practical 9.1: A farm with an unusual irrigation level</a></li>
+  </ul></li>
+  <li><a href="#chapter-summary" id="toc-chapter-summary" class="nav-link" data-scroll-target="#chapter-summary"><span class="header-section-number">9.7</span> Chapter Summary</a>
   <ul class="collapse">
   <li><a href="#fill-in-the-blanks" id="toc-fill-in-the-blanks" class="nav-link" data-scroll-target="#fill-in-the-blanks">Fill in the blanks</a></li>
   <li><a href="#short-answer-questions" id="toc-short-answer-questions" class="nav-link" data-scroll-target="#short-answer-questions">Short-answer questions</a></li>
@@ -914,8 +918,228 @@ Quotes to Inspire
 </div>
 </div>
 </section>
-<section id="chapter-summary" class="level2" data-number="9.6">
-<h2 data-number="9.6" class="anchored" data-anchor-id="chapter-summary"><span class="header-section-number">9.6</span> Chapter Summary</h2>
+<section id="sec-inf-practical-influence" class="level2" data-number="9.6">
+<h2 data-number="9.6" class="anchored" data-anchor-id="sec-inf-practical-influence"><span class="header-section-number">9.6</span> Practical exercises</h2>
+<section id="practical-9.1-a-farm-with-an-unusual-irrigation-level" class="level3" data-number="9.6.1">
+<h3 data-number="9.6.1" class="anchored" data-anchor-id="practical-9.1-a-farm-with-an-unusual-irrigation-level"><span class="header-section-number">9.6.1</span> Practical 9.1: A farm with an unusual irrigation level</h3>
+<p>Paddy yield (t/ha) and number of irrigations for nine farms are given below. Farm 9 used far more irrigations than the others. Compute <span class="math inline">\(h_{ii}\)</span>, Cook’s <span class="math inline">\(D\)</span>, DFFITS, DFBETAS for the slope and COVRATIO, and decide whether farm 9 is a leverage point, an influential point, or both.</p>
+<div id="tbl-infl-p1" class="bordered quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-infl-p1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;9.3: Irrigations and paddy yield
+</figcaption>
+<div aria-describedby="tbl-infl-p1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="table-bordered caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Farm</th>
+<th style="text-align: center;">1</th>
+<th style="text-align: center;">2</th>
+<th style="text-align: center;">3</th>
+<th style="text-align: center;">4</th>
+<th style="text-align: center;">5</th>
+<th style="text-align: center;">6</th>
+<th style="text-align: center;">7</th>
+<th style="text-align: center;">8</th>
+<th style="text-align: center;">9</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Irrigations (<span class="math inline">\(x\)</span>)</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">20</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Yield (<span class="math inline">\(y\)</span>)</td>
+<td style="text-align: center;">3.1</td>
+<td style="text-align: center;">3.4</td>
+<td style="text-align: center;">3.6</td>
+<td style="text-align: center;">4.0</td>
+<td style="text-align: center;">4.1</td>
+<td style="text-align: center;">4.5</td>
+<td style="text-align: center;">4.6</td>
+<td style="text-align: center;">5.0</td>
+<td style="text-align: center;">4.2</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p><strong>Solution</strong></p>
+<p>Cut-offs with <span class="math inline">\(n=9\)</span>, <span class="math inline">\(p=2\)</span>: <span class="math inline">\(h&gt;2p/n=0.444\)</span>; <span class="math inline">\(D&gt;1\)</span>; <span class="math inline">\(|DFFITS|&gt;2\sqrt{2/9}=0.943\)</span>; <span class="math inline">\(|DFBETAS|&gt;2/3=0.667\)</span>; COVRATIO outside <span class="math inline">\(1\pm6/9\)</span>.</p>
+<div class="cell" data-layout-align="center">
+<div id="tbl-infl-p1res" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-layout-align="center">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-infl-p1res-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;9.4: Influence measures for the irrigation data
+</figcaption>
+<div aria-describedby="tbl-infl-p1res-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 8%">
+<col style="width: 14%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 13%">
+<col style="width: 25%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Farm</th>
+<th style="text-align: center;"><span class="math inline">\(h_{ii}\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(r_i\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(D_i\)</span></th>
+<th style="text-align: center;">DFFITS</th>
+<th style="text-align: center;">DFBETAS (slope)</th>
+<th style="text-align: center;">COVRATIO</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0.218</td>
+<td style="text-align: center;">-1.358</td>
+<td style="text-align: center;">0.257</td>
+<td style="text-align: center;">-0.773</td>
+<td style="text-align: center;">0.541</td>
+<td style="text-align: center;">0.944</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">0.181</td>
+<td style="text-align: center;">-0.846</td>
+<td style="text-align: center;">0.079</td>
+<td style="text-align: center;">-0.388</td>
+<td style="text-align: center;">0.241</td>
+<td style="text-align: center;">1.339</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">0.152</td>
+<td style="text-align: center;">-0.549</td>
+<td style="text-align: center;">0.027</td>
+<td style="text-align: center;">-0.220</td>
+<td style="text-align: center;">0.114</td>
+<td style="text-align: center;">1.469</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">0.130</td>
+<td style="text-align: center;">0.113</td>
+<td style="text-align: center;">0.001</td>
+<td style="text-align: center;">0.041</td>
+<td style="text-align: center;">-0.016</td>
+<td style="text-align: center;">1.560</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">0.117</td>
+<td style="text-align: center;">0.202</td>
+<td style="text-align: center;">0.003</td>
+<td style="text-align: center;">0.068</td>
+<td style="text-align: center;">-0.015</td>
+<td style="text-align: center;">1.524</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">0.111</td>
+<td style="text-align: center;">0.849</td>
+<td style="text-align: center;">0.045</td>
+<td style="text-align: center;">0.294</td>
+<td style="text-align: center;">-0.012</td>
+<td style="text-align: center;">1.232</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">0.113</td>
+<td style="text-align: center;">0.940</td>
+<td style="text-align: center;">0.057</td>
+<td style="text-align: center;">0.333</td>
+<td style="text-align: center;">0.048</td>
+<td style="text-align: center;">1.172</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">0.123</td>
+<td style="text-align: center;">1.598</td>
+<td style="text-align: center;">0.180</td>
+<td style="text-align: center;">0.696</td>
+<td style="text-align: center;">0.220</td>
+<td style="text-align: center;">0.627</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">9</td>
+<td style="text-align: center;">0.854</td>
+<td style="text-align: center;">-2.627</td>
+<td style="text-align: center;">20.174</td>
+<td style="text-align: center;">-49.898</td>
+<td style="text-align: center;">-46.539</td>
+<td style="text-align: center;">0.002</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Farm 9 has <span class="math inline">\(h_{99}=0.854\)</span>, far above 0.444: it is a leverage point. Its Cook’s distance is <span class="math inline">\(D_9=20.174\)</span> &gt;1, DFFITS <span class="math inline">\(-49.898\)</span> and DFBETAS for the slope <span class="math inline">\(-46.539\)</span>: it is also highly influential. With farm 9 the slope is 0.0520 t/ha per irrigation; without it the slope is 0.2631. The yield of the heavily irrigated farm does not follow the trend of the others (perhaps waterlogging), and a straight line through all nine farms misrepresents both.</p>
+<p><strong>Doing it in R</strong></p>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>irr <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">x =</span> <span class="fu">c</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">8</span>, <span class="dv">20</span>), <span class="at">y =</span> <span class="fu">c</span>(<span class="fl">3.1</span>, <span class="fl">3.4</span>, <span class="fl">3.6</span>, <span class="fl">4.0</span>, <span class="fl">4.1</span>, <span class="fl">4.5</span>, <span class="fl">4.6</span>, <span class="fl">5.0</span>, <span class="fl">4.2</span>))</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>fi <span class="ot">&lt;-</span> <span class="fu">lm</span>(y <span class="sc">~</span> x, <span class="at">data =</span> irr)</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">data.frame</span>(<span class="at">h =</span> <span class="fu">hatvalues</span>(fi), <span class="at">D =</span> <span class="fu">cooks.distance</span>(fi), <span class="at">dffits =</span> <span class="fu">dffits</span>(fi),</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>                 <span class="at">dfb_slope =</span> <span class="fu">dfbetas</span>(fi)[, <span class="dv">2</span>], <span class="at">covratio =</span> <span class="fu">covratio</span>(fi)), <span class="dv">3</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt;       h      D  dffits dfb_slope covratio
+#&gt; 1 0.218  0.257  -0.773     0.541    0.944
+#&gt; 2 0.181  0.079  -0.388     0.241    1.339
+#&gt; 3 0.152  0.027  -0.220     0.114    1.469
+#&gt; 4 0.130  0.001   0.041    -0.016    1.560
+#&gt; 5 0.117  0.003   0.068    -0.015    1.524
+#&gt; 6 0.111  0.045   0.294    -0.012    1.232
+#&gt; 7 0.113  0.057   0.333     0.048    1.172
+#&gt; 8 0.123  0.180   0.696     0.220    0.627
+#&gt; 9 0.854 20.174 -49.898   -46.539    0.002</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(<span class="fu">influence.measures</span>(fi))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; Potentially influential observations of
+#&gt;   lm(formula = y ~ x, data = irr) :
+#&gt; 
+#&gt;   dfb.1_   dfb.x    dffit    cov.r    cook.d   hat     
+#&gt; 9  23.64_* -46.54_* -49.90_*   0.00_*  20.17_*   0.85_*</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">rbind</span>(<span class="at">all =</span> <span class="fu">coef</span>(fi), <span class="at">without9 =</span> <span class="fu">coef</span>(<span class="fu">lm</span>(y <span class="sc">~</span> x, <span class="at">data =</span> irr[<span class="sc">-</span><span class="dv">9</span>, ])))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt;          (Intercept)         x
+#&gt; all         3.732000 0.0520000
+#&gt; without9    2.853571 0.2630952</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(y <span class="sc">~</span> x, <span class="at">data =</span> irr, <span class="at">pch =</span> <span class="dv">19</span>); <span class="fu">abline</span>(fi); <span class="fu">abline</span>(<span class="fu">lm</span>(y <span class="sc">~</span> x, <span class="at">data =</span> irr[<span class="sc">-</span><span class="dv">9</span>, ]), <span class="at">lty =</span> <span class="dv">2</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="influence_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="chapter-summary" class="level2" data-number="9.7">
+<h2 data-number="9.7" class="anchored" data-anchor-id="chapter-summary"><span class="header-section-number">9.7</span> Chapter Summary</h2>
 <section id="fill-in-the-blanks" class="level3 unnumbered">
 <h3 class="unnumbered anchored" data-anchor-id="fill-in-the-blanks">Fill in the blanks</h3>
 <p>Answers are given at the end of the chapter.</p>

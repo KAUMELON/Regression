@@ -163,3 +163,19 @@ main mjx-container[jax="CHTML"][display="true"] {
     padding: 10px;
   }
 }
+// Let table columns size to their content so inline math never spills into the next cell.
+main table {
+  table-layout: auto !important;
+}
+main table colgroup col {
+  width: auto !important;
+}
+main table td mjx-container,
+main table th mjx-container {
+  display: inline-block;
+  max-width: 100%;
+}
+main table td,
+main table th {
+  overflow-wrap: normal;
+}

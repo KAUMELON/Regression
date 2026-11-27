@@ -96,8 +96,8 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-b53751a350365c71b6c909e95f209ed1.css" rel="prefetch" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-8f359c8961032c77232987adfa63b820.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-ebf8a89725ddd43957fe38c8055a2064.min.css" rel="prefetch" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-14d45d5865983c484571b3011c49cb52.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-e079c24babc59074c7e26f7d47dfbf50.min.css" rel="prefetch" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -457,7 +457,12 @@ window.Quarto = {
   <li><a href="#principal-component-regression" id="toc-principal-component-regression" class="nav-link" data-scroll-target="#principal-component-regression"><span class="header-section-number">11.4.2</span> Principal component regression</a></li>
   </ul></li>
   <li><a href="#r-practical" id="toc-r-practical" class="nav-link" data-scroll-target="#r-practical"><span class="header-section-number">11.5</span> R practical</a></li>
-  <li><a href="#chapter-summary" id="toc-chapter-summary" class="nav-link" data-scroll-target="#chapter-summary"><span class="header-section-number">11.6</span> Chapter Summary</a>
+  <li><a href="#sec-mc-practical" id="toc-sec-mc-practical" class="nav-link" data-scroll-target="#sec-mc-practical"><span class="header-section-number">11.6</span> Practical exercises</a>
+  <ul class="collapse">
+  <li><a href="#practical-11.1-diagnosing-collinearity-from-a-correlation-matrix" id="toc-practical-11.1-diagnosing-collinearity-from-a-correlation-matrix" class="nav-link" data-scroll-target="#practical-11.1-diagnosing-collinearity-from-a-correlation-matrix"><span class="header-section-number">11.6.1</span> Practical 11.1: Diagnosing collinearity from a correlation matrix</a></li>
+  <li><a href="#practical-11.2-ridge-regression-on-the-rice-yield-components" id="toc-practical-11.2-ridge-regression-on-the-rice-yield-components" class="nav-link" data-scroll-target="#practical-11.2-ridge-regression-on-the-rice-yield-components"><span class="header-section-number">11.6.2</span> Practical 11.2: Ridge regression on the rice yield components</a></li>
+  </ul></li>
+  <li><a href="#chapter-summary" id="toc-chapter-summary" class="nav-link" data-scroll-target="#chapter-summary"><span class="header-section-number">11.7</span> Chapter Summary</a>
   <ul class="collapse">
   <li><a href="#fill-in-the-blanks" id="toc-fill-in-the-blanks" class="nav-link" data-scroll-target="#fill-in-the-blanks">Fill in the blanks</a></li>
   <li><a href="#short-answer-questions" id="toc-short-answer-questions" class="nav-link" data-scroll-target="#short-answer-questions">Short-answer questions</a></li>
@@ -771,8 +776,65 @@ Quotes to Inspire
 </div>
 </div>
 </section>
-<section id="chapter-summary" class="level2" data-number="11.6">
-<h2 data-number="11.6" class="anchored" data-anchor-id="chapter-summary"><span class="header-section-number">11.6</span> Chapter Summary</h2>
+<section id="sec-mc-practical" class="level2" data-number="11.6">
+<h2 data-number="11.6" class="anchored" data-anchor-id="sec-mc-practical"><span class="header-section-number">11.6</span> Practical exercises</h2>
+<section id="practical-11.1-diagnosing-collinearity-from-a-correlation-matrix" class="level3" data-number="11.6.1">
+<h3 data-number="11.6.1" class="anchored" data-anchor-id="practical-11.1-diagnosing-collinearity-from-a-correlation-matrix"><span class="header-section-number">11.6.1</span> Practical 11.1: Diagnosing collinearity from a correlation matrix</h3>
+<p>In a coconut yield study, the correlations among three regressors (number of leaves <span class="math inline">\(x_1\)</span>, number of bunches <span class="math inline">\(x_2\)</span> and girth <span class="math inline">\(x_3\)</span>) were <span class="math inline">\(r_{12}=0.95\)</span>, <span class="math inline">\(r_{13}=0.30\)</span> and <span class="math inline">\(r_{23}=0.35\)</span>. Compute the VIFs, the eigenvalues of the correlation matrix and the condition number, and comment.</p>
+<p><strong>Solution</strong></p>
+<p>The VIFs are the diagonal elements of <span class="math inline">\(\mathbf R^{-1}\)</span> (<a href="#eq-mc-vif" class="quarto-xref">Equation&nbsp;<span>11.2</span></a>): <span class="math inline">\(VIF_1=10.38\)</span>, <span class="math inline">\(VIF_2=10.77\)</span>, <span class="math inline">\(VIF_3=1.15\)</span>. The eigenvalues are <span class="math inline">\(2.1360,\ 0.8154,\ 0.0485\)</span>, so the condition number is <span class="math inline">\(\kappa=2.136/0.0485=44.0\)</span>. The VIFs of leaves and bunches exceed 10 and the smallest eigenvalue is near zero: leaves and bunches carry nearly the same information. <span class="math inline">\(\kappa\)</span> is below 100, so by the condition number criterion the collinearity is borderline; the VIFs give the clearer warning. Using only one of <span class="math inline">\(x_1\)</span> and <span class="math inline">\(x_2\)</span> (or their sum) is advisable.</p>
+<p><strong>Doing it in R</strong></p>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>R <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="fl">1.00</span>, <span class="fl">0.95</span>, <span class="fl">0.30</span>,</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>              <span class="fl">0.95</span>, <span class="fl">1.00</span>, <span class="fl">0.35</span>,</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>              <span class="fl">0.30</span>, <span class="fl">0.35</span>, <span class="fl">1.00</span>), <span class="dv">3</span>)</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="fu">diag</span>(<span class="fu">solve</span>(R))                         <span class="co"># VIFs</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; [1] 10.384615 10.769231  1.153846</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>ev <span class="ot">&lt;-</span> <span class="fu">eigen</span>(R); ev<span class="sc">$</span>values</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; [1] 2.1360495 0.8154379 0.0485126</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">max</span>(ev<span class="sc">$</span>values) <span class="sc">/</span> <span class="fu">min</span>(ev<span class="sc">$</span>values)        <span class="co"># condition number</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; [1] 44.03082</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(ev<span class="sc">$</span>vectors[, <span class="dv">3</span>], <span class="dv">3</span>)              <span class="co"># the near-dependency involves x1 and x2</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; [1]  0.699 -0.714  0.042</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="fu">det</span>(R)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; [1] 0.0845</code></pre>
+</div>
+</div>
+</section>
+<section id="practical-11.2-ridge-regression-on-the-rice-yield-components" class="level3" data-number="11.6.2">
+<h3 data-number="11.6.2" class="anchored" data-anchor-id="practical-11.2-ridge-regression-on-the-rice-yield-components"><span class="header-section-number">11.6.2</span> Practical 11.2: Ridge regression on the rice yield components</h3>
+<p>Using <code>csv/ricecomp.csv</code>, fit ridge regressions for <span class="math inline">\(k\)</span> from 0 to 10, choose <span class="math inline">\(k\)</span> by generalized cross-validation and compare the ridge and OLS coefficients of tillers and productive tillers.</p>
+<p><strong>Solution</strong></p>
+<p>Generalized cross-validation chooses <span class="math inline">\(k=2.90\)</span>. The ridge coefficients of tillers and productive tillers are 0.297 and 0.409: both are now positive, and the effect that OLS loaded almost entirely on productive tillers (with a negative coefficient for tillers, -0.061) is shared between the two collinear variables, as their near-identical information requires.</p>
+<p><strong>Doing it in R</strong></p>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>rc <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"csv/ricecomp.csv"</span>)</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>rr <span class="ot">&lt;-</span> MASS<span class="sc">::</span><span class="fu">lm.ridge</span>(yield <span class="sc">~</span> ., <span class="at">data =</span> rc, <span class="at">lambda =</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">10</span>, <span class="at">by =</span> <span class="fl">0.05</span>))</span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>kbest <span class="ot">&lt;-</span> rr<span class="sc">$</span>lambda[<span class="fu">which.min</span>(rr<span class="sc">$</span>GCV)]; kbest</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; [1] 2.9</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="fu">rbind</span>(<span class="at">OLS   =</span> <span class="fu">coef</span>(<span class="fu">lm</span>(yield <span class="sc">~</span> ., <span class="at">data =</span> rc))[<span class="fu">c</span>(<span class="st">"tillers"</span>, <span class="st">"prodtill"</span>)],</span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>      <span class="at">ridge =</span> <span class="fu">coef</span>(MASS<span class="sc">::</span><span class="fu">lm.ridge</span>(yield <span class="sc">~</span> ., <span class="at">data =</span> rc, <span class="at">lambda =</span> kbest))[<span class="fu">c</span>(<span class="st">"tillers"</span>, <span class="st">"prodtill"</span>)])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt;           tillers  prodtill
+#&gt; OLS   -0.06085418 0.8754265
+#&gt; ridge  0.29677546 0.4091425</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="chapter-summary" class="level2" data-number="11.7">
+<h2 data-number="11.7" class="anchored" data-anchor-id="chapter-summary"><span class="header-section-number">11.7</span> Chapter Summary</h2>
 <section id="fill-in-the-blanks" class="level3 unnumbered">
 <h3 class="unnumbered anchored" data-anchor-id="fill-in-the-blanks">Fill in the blanks</h3>
 <p>Answers are given at the end of the chapter.</p>

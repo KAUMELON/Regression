@@ -96,8 +96,8 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-b53751a350365c71b6c909e95f209ed1.css" rel="prefetch" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-8f359c8961032c77232987adfa63b820.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-ebf8a89725ddd43957fe38c8055a2064.min.css" rel="prefetch" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-14d45d5865983c484571b3011c49cb52.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-e079c24babc59074c7e26f7d47dfbf50.min.css" rel="prefetch" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -461,7 +461,12 @@ window.Quarto = {
   <li><a href="#testing-homoscedasticity" id="toc-testing-homoscedasticity" class="nav-link" data-scroll-target="#testing-homoscedasticity"><span class="header-section-number">8.5</span> Testing homoscedasticity</a></li>
   <li><a href="#sec-res-lof" id="toc-sec-res-lof" class="nav-link" data-scroll-target="#sec-res-lof"><span class="header-section-number">8.6</span> Lack of fit and pure error</a></li>
   <li><a href="#r-practical" id="toc-r-practical" class="nav-link" data-scroll-target="#r-practical"><span class="header-section-number">8.7</span> R practical</a></li>
-  <li><a href="#chapter-summary" id="toc-chapter-summary" class="nav-link" data-scroll-target="#chapter-summary"><span class="header-section-number">8.8</span> Chapter Summary</a>
+  <li><a href="#sec-res-practical" id="toc-sec-res-practical" class="nav-link" data-scroll-target="#sec-res-practical"><span class="header-section-number">8.8</span> Practical exercises</a>
+  <ul class="collapse">
+  <li><a href="#practical-8.1-scaled-residuals-and-press-for-the-cassava-data" id="toc-practical-8.1-scaled-residuals-and-press-for-the-cassava-data" class="nav-link" data-scroll-target="#practical-8.1-scaled-residuals-and-press-for-the-cassava-data"><span class="header-section-number">8.8.1</span> Practical 8.1: Scaled residuals and PRESS for the cassava data</a></li>
+  <li><a href="#practical-8.2-lack-of-fit-with-replicated-doses" id="toc-practical-8.2-lack-of-fit-with-replicated-doses" class="nav-link" data-scroll-target="#practical-8.2-lack-of-fit-with-replicated-doses"><span class="header-section-number">8.8.2</span> Practical 8.2: Lack of fit with replicated doses</a></li>
+  </ul></li>
+  <li><a href="#chapter-summary" id="toc-chapter-summary" class="nav-link" data-scroll-target="#chapter-summary"><span class="header-section-number">8.9</span> Chapter Summary</a>
   <ul class="collapse">
   <li><a href="#fill-in-the-blanks" id="toc-fill-in-the-blanks" class="nav-link" data-scroll-target="#fill-in-the-blanks">Fill in the blanks</a></li>
   <li><a href="#short-answer-questions" id="toc-short-answer-questions" class="nav-link" data-scroll-target="#short-answer-questions">Short-answer questions</a></li>
@@ -560,7 +565,10 @@ e_{(i)}&amp;=y_i-\hat y_{(i)}=y_i-\mathbf x_i'\hat{\boldsymbol\beta}_{(i)}=y_i-\
 &amp;=\frac{(1-h_{ii})y_i-\mathbf x_i'(\mathbf X'\mathbf X)^{-1}\mathbf X_{(i)}'\mathbf y_{(i)}}{1-h_{ii}}.
 \end{aligned}\]</span></p>
 <p>Now use <span class="math inline">\(\mathbf X'\mathbf y=\mathbf X_{(i)}'\mathbf y_{(i)}+\mathbf x_iy_i\)</span>, i.e.&nbsp;<span class="math inline">\(\mathbf X_{(i)}'\mathbf y_{(i)}=\mathbf X'\mathbf y-\mathbf x_iy_i\)</span>:</p>
-<p><span class="math display">\[e_{(i)}=\frac{(1-h_{ii})y_i-\mathbf x_i'(\mathbf X'\mathbf X)^{-1}(\mathbf X'\mathbf y-\mathbf x_iy_i)}{1-h_{ii}}=\frac{(1-h_{ii})y_i-\mathbf x_i'\hat{\boldsymbol\beta}+h_{ii}y_i}{1-h_{ii}}=\frac{y_i-\hat y_i}{1-h_{ii}}=\frac{e_i}{1-h_{ii}}.\qquad\blacksquare\]</span></p>
+<p><span class="math display">\[\begin{aligned}
+e_{(i)}&amp;=\frac{(1-h_{ii})y_i-\mathbf x_i'(\mathbf X'\mathbf X)^{-1}(\mathbf X'\mathbf y-\mathbf x_iy_i)}{1-h_{ii}}=\frac{(1-h_{ii})y_i-\mathbf x_i'\hat{\boldsymbol\beta}+h_{ii}y_i}{1-h_{ii}}\\
+&amp;=\frac{y_i-\hat y_i}{1-h_{ii}}=\frac{e_i}{1-h_{ii}}.\qquad\blacksquare
+\end{aligned}\]</span></p>
 <p><u><strong>Interpretation</strong></u></p>
 <ul>
 <li>Large PRESS residuals identify highly influential points.</li>
@@ -1023,8 +1031,198 @@ Quotes to Inspire
 </div>
 </div>
 </section>
-<section id="chapter-summary" class="level2" data-number="8.8">
-<h2 data-number="8.8" class="anchored" data-anchor-id="chapter-summary"><span class="header-section-number">8.8</span> Chapter Summary</h2>
+<section id="sec-res-practical" class="level2" data-number="8.8">
+<h2 data-number="8.8" class="anchored" data-anchor-id="sec-res-practical"><span class="header-section-number">8.8</span> Practical exercises</h2>
+<section id="practical-8.1-scaled-residuals-and-press-for-the-cassava-data" class="level3" data-number="8.8.1">
+<h3 data-number="8.8.1" class="anchored" data-anchor-id="practical-8.1-scaled-residuals-and-press-for-the-cassava-data"><span class="header-section-number">8.8.1</span> Practical 8.1: Scaled residuals and PRESS for the cassava data</h3>
+<p>For the cassava potassium data of Practical 3.1, compute for every observation the leverage <span class="math inline">\(h_{ii}\)</span>, the standardized, studentized and R-student residuals and the PRESS residuals. Compute PRESS and <span class="math inline">\(R^2_{\text{prediction}}\)</span>.</p>
+<p><strong>Solution</strong></p>
+<p><span class="math inline">\(MS_{Res}=0.13943\)</span>. For simple regression <span class="math inline">\(h_{ii}=\frac16+\frac{(x_i-62.5)^2}{10937.5}\)</span>. Using <a href="#eq-res-std" class="quarto-xref">Equation&nbsp;<span>8.1</span></a>, <a href="#eq-res-stud" class="quarto-xref">Equation&nbsp;<span>8.2</span></a>, <a href="#eq-res-rstudent" class="quarto-xref">Equation&nbsp;<span>8.7</span></a> and <a href="#eq-res-press" class="quarto-xref">Equation&nbsp;<span>8.4</span></a>:</p>
+<div class="cell" data-layout-align="center">
+<div id="tbl-res-p1" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-layout-align="center">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-res-p1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;8.3: Residual diagnostics for the cassava data
+</figcaption>
+<div aria-describedby="tbl-res-p1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">\(x\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(e_i\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(h_{ii}\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(d_i\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(r_i\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(t_i\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(e_{(i)}\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">-0.1286</td>
+<td style="text-align: center;">0.5238</td>
+<td style="text-align: center;">-0.344</td>
+<td style="text-align: center;">-0.499</td>
+<td style="text-align: center;">-0.446</td>
+<td style="text-align: center;">-0.2700</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">25</td>
+<td style="text-align: center;">-0.1971</td>
+<td style="text-align: center;">0.2952</td>
+<td style="text-align: center;">-0.528</td>
+<td style="text-align: center;">-0.629</td>
+<td style="text-align: center;">-0.574</td>
+<td style="text-align: center;">-0.2797</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">50</td>
+<td style="text-align: center;">0.5343</td>
+<td style="text-align: center;">0.1810</td>
+<td style="text-align: center;">1.431</td>
+<td style="text-align: center;">1.581</td>
+<td style="text-align: center;">2.236</td>
+<td style="text-align: center;">0.6523</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">75</td>
+<td style="text-align: center;">-0.2343</td>
+<td style="text-align: center;">0.1810</td>
+<td style="text-align: center;">-0.627</td>
+<td style="text-align: center;">-0.693</td>
+<td style="text-align: center;">-0.640</td>
+<td style="text-align: center;">-0.2860</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">0.2971</td>
+<td style="text-align: center;">0.2952</td>
+<td style="text-align: center;">0.796</td>
+<td style="text-align: center;">0.948</td>
+<td style="text-align: center;">0.932</td>
+<td style="text-align: center;">0.4216</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">125</td>
+<td style="text-align: center;">-0.2714</td>
+<td style="text-align: center;">0.5238</td>
+<td style="text-align: center;">-0.727</td>
+<td style="text-align: center;">-1.053</td>
+<td style="text-align: center;">-1.073</td>
+<td style="text-align: center;">-0.5700</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p><span class="math inline">\(PRESS=1.1612\)</span> against <span class="math inline">\(SS_{Res}=0.5577\)</span>, and <span class="math inline">\(R^2_{\text{prediction}}=1-1.1612/68.3750=0.9830\)</span>. The end points (<span class="math inline">\(x=0\)</span> and <span class="math inline">\(x=125\)</span>) have the largest leverage (0.524), so their PRESS residuals are inflated most relative to <span class="math inline">\(e_i\)</span>. No <span class="math inline">\(|t_i|\)</span> exceeds the Bonferroni value <span class="math inline">\(t_{0.05/12,3}=6.23\)</span>.</p>
+<p><strong>Doing it in R</strong></p>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>cassava <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">K =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">25</span>, <span class="dv">50</span>, <span class="dv">75</span>, <span class="dv">100</span>, <span class="dv">125</span>),</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>                      <span class="at">yield =</span> <span class="fu">c</span>(<span class="fl">18.2</span>, <span class="fl">20.1</span>, <span class="fl">22.8</span>, <span class="fl">24.0</span>, <span class="fl">26.5</span>, <span class="fl">27.9</span>))</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>fk <span class="ot">&lt;-</span> <span class="fu">lm</span>(yield <span class="sc">~</span> K, <span class="at">data =</span> cassava)</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>hk <span class="ot">&lt;-</span> <span class="fu">hatvalues</span>(fk); ek <span class="ot">&lt;-</span> <span class="fu">resid</span>(fk)</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">data.frame</span>(<span class="at">e =</span> ek, <span class="at">h =</span> hk, <span class="at">d =</span> ek <span class="sc">/</span> <span class="fu">sigma</span>(fk), <span class="at">r =</span> <span class="fu">rstandard</span>(fk),</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>                 <span class="at">t =</span> <span class="fu">rstudent</span>(fk), <span class="at">press =</span> ek <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> hk)), <span class="dv">4</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt;         e      h       d       r       t   press
+#&gt; 1 -0.1286 0.5238 -0.3443 -0.4990 -0.4462 -0.2700
+#&gt; 2 -0.1971 0.2952 -0.5280 -0.6289 -0.5738 -0.2797
+#&gt; 3  0.5343 0.1810  1.4309  1.5810  2.2357  0.6523
+#&gt; 4 -0.2343 0.1810 -0.6274 -0.6933 -0.6401 -0.2860
+#&gt; 5  0.2971 0.2952  0.7958  0.9479  0.9323  0.4216
+#&gt; 6 -0.2714 0.5238 -0.7269 -1.0534 -1.0732 -0.5700</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>PRESSk <span class="ot">&lt;-</span> <span class="fu">sum</span>((ek <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> hk))<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">PRESS =</span> PRESSk, <span class="at">R2pred =</span> <span class="dv">1</span> <span class="sc">-</span> PRESSk <span class="sc">/</span> <span class="fu">sum</span>((cassava<span class="sc">$</span>yield <span class="sc">-</span> <span class="fu">mean</span>(cassava<span class="sc">$</span>yield))<span class="sc">^</span><span class="dv">2</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt;     PRESS    R2pred 
+#&gt; 1.1611648 0.9830177</code></pre>
+</div>
+</div>
+</section>
+<section id="practical-8.2-lack-of-fit-with-replicated-doses" class="level3" data-number="8.8.2">
+<h3 data-number="8.8.2" class="anchored" data-anchor-id="practical-8.2-lack-of-fit-with-replicated-doses"><span class="header-section-number">8.8.2</span> Practical 8.2: Lack of fit with replicated doses</h3>
+<p>Fodder yield (t/ha) of hybrid napier at four nitrogen levels, each replicated twice, is given below. Fit a straight line and test for lack of fit.</p>
+<div id="tbl-res-p2" class="bordered quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-res-p2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;8.4: Nitrogen and napier fodder yield
+</figcaption>
+<div aria-describedby="tbl-res-p2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="table-bordered caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">N (kg/ha)</th>
+<th style="text-align: center;">50</th>
+<th style="text-align: center;">50</th>
+<th style="text-align: center;">100</th>
+<th style="text-align: center;">100</th>
+<th style="text-align: center;">150</th>
+<th style="text-align: center;">150</th>
+<th style="text-align: center;">200</th>
+<th style="text-align: center;">200</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Yield</td>
+<td style="text-align: center;">42</td>
+<td style="text-align: center;">45</td>
+<td style="text-align: center;">58</td>
+<td style="text-align: center;">61</td>
+<td style="text-align: center;">66</td>
+<td style="text-align: center;">68</td>
+<td style="text-align: center;">69</td>
+<td style="text-align: center;">70</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p><strong>Solution</strong></p>
+<p>The straight line gives <span class="math inline">\(SS_{Res}=103.8500\)</span> on 6 df. Pure error from the replicates is <span class="math inline">\(SS_{PE}=\sum\sum(y_{ij}-\bar y_i)^2=11.50\)</span> on <span class="math inline">\(8-4=4\)</span> df, so <span class="math inline">\(SS_{LOF}=92.3500\)</span> on <span class="math inline">\(4-2=2\)</span> df. By <a href="#eq-res-lofF" class="quarto-xref">Equation&nbsp;<span>8.9</span></a>,</p>
+<p><span class="math display">\[F_0=\frac{92.3500/2}{11.50/4}=16.06,\]</span></p>
+<p>compared with <span class="math inline">\(F_{0.05}(2,4)=6.94\)</span>. The straight line shows significant lack of fit: the response is curved, and a quadratic should be tried.</p>
+<p><strong>Doing it in R</strong></p>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>napier <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">N =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="dv">50</span>, <span class="dv">100</span>, <span class="dv">150</span>, <span class="dv">200</span>), <span class="at">each =</span> <span class="dv">2</span>),</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>                     <span class="at">y =</span> <span class="fu">c</span>(<span class="dv">42</span>, <span class="dv">45</span>, <span class="dv">58</span>, <span class="dv">61</span>, <span class="dv">66</span>, <span class="dv">68</span>, <span class="dv">69</span>, <span class="dv">70</span>))</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>line <span class="ot">&lt;-</span> <span class="fu">lm</span>(y <span class="sc">~</span> N, <span class="at">data =</span> napier)</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>pure <span class="ot">&lt;-</span> <span class="fu">lm</span>(y <span class="sc">~</span> <span class="fu">factor</span>(N), <span class="at">data =</span> napier)</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(line, pure)                              <span class="co"># lack-of-fit F test</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; Analysis of Variance Table
+#&gt; 
+#&gt; Model 1: y ~ N
+#&gt; Model 2: y ~ factor(N)
+#&gt;   Res.Df    RSS Df Sum of Sq      F  Pr(&gt;F)  
+#&gt; 1      6 103.85                              
+#&gt; 2      4  11.50  2     92.35 16.061 0.01226 *
+#&gt; ---
+#&gt; Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(<span class="fu">lm</span>(y <span class="sc">~</span> N <span class="sc">+</span> <span class="fu">I</span>(N<span class="sc">^</span><span class="dv">2</span>), <span class="at">data =</span> napier), pure) <span class="co"># does a quadratic fit?</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; Analysis of Variance Table
+#&gt; 
+#&gt; Model 1: y ~ N + I(N^2)
+#&gt; Model 2: y ~ factor(N)
+#&gt;   Res.Df    RSS Df Sum of Sq      F Pr(&gt;F)
+#&gt; 1      5 12.725                           
+#&gt; 2      4 11.500  1     1.225 0.4261 0.5495</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="chapter-summary" class="level2" data-number="8.9">
+<h2 data-number="8.9" class="anchored" data-anchor-id="chapter-summary"><span class="header-section-number">8.9</span> Chapter Summary</h2>
 <section id="fill-in-the-blanks" class="level3 unnumbered">
 <h3 class="unnumbered anchored" data-anchor-id="fill-in-the-blanks">Fill in the blanks</h3>
 <p>Answers are given at the end of the chapter.</p>

@@ -188,6 +188,63 @@ Before computers, adding a variable to a regression meant inverting a larger mat
 **- Attributed to Albert Einstein**
 :::
 
+## Practical exercises {#sec-sel-practical}
+
+### Practical 15.1: Choosing a subset from summary statistics
+
+A crop–weather study ($n=20$) with four candidate regressors (maximum temperature $T$, rainfall $R$, relative humidity $H$ and sunshine hours $S$) gave $SS_T=480$ and the residual sums of squares below. Compute $\bar R^2$, $C_p$ and AIC for each model and choose the best subset.
+
+: Residual sums of squares of subset models {#tbl-sel-p1 .bordered}
+
+| Model | $p$ | $SS_{Res}$ |
+|:---|:---:|:---:|
+| R | 2 | 260 |
+| T, R | 3 | 150 |
+| R, S | 3 | 190 |
+| T, R, S | 4 | 128 |
+| T, R, H | 4 | 146 |
+| T, R, H, S (full) | 5 | 124 |
+
+```{r}
+#| include: false
+p15 <- data.frame(model = c("R", "T, R", "R, S", "T, R, S", "T, R, H", "T, R, H, S"),
+                  p = c(2, 3, 3, 4, 4, 5), SS = c(260, 150, 190, 128, 146, 124))
+p15n <- 20; p15SST <- 480; p15s2 <- 124 / 15
+p15$R2a <- 1 - (p15$SS / (p15n - p15$p)) / (p15SST / (p15n - 1))
+p15$Cp <- p15$SS / p15s2 - (p15n - 2 * p15$p)
+p15$AIC <- p15n * log(p15$SS / p15n) + 2 * p15$p
+```
+
+**Solution**
+
+$\hat\sigma^2=124/15=`r f3(p15s2,4)`$ from the full model. Using @eq-inf-r2adj, @eq-sel-cp and @eq-sel-aic:
+
+```{r}
+#| echo: false
+#| label: tbl-sel-p1res
+#| tbl-cap: "Selection criteria for Practical 15.1"
+kable(data.frame(Model = p15$model, p = p15$p, SS = p15$SS, R2a = f3(p15$R2a, 4), Cp = f3(p15$Cp, 2), AIC = f3(p15$AIC, 2)),
+      col.names = c("Model", "$p$", "$SS_{Res}$", "$\\bar R^2$", "$C_p$", "AIC"), align = "lccccc", escape = FALSE)
+```
+
+The model {`r p15$model[which.min(p15$Cp)]`} has the smallest $C_p$ (`r f3(min(p15$Cp),2)`, close to $p=`r p15$p[which.min(p15$Cp)]`$), the smallest AIC (`r p15$model[which.min(p15$AIC)]`) and the largest $\bar R^2$ (`r p15$model[which.max(p15$R2a)]`). Humidity adds nothing once T, R and S are in the model. The two-variable model {T, R} has $C_p=`r f3(p15$Cp[2],2)`>p=3$, indicating bias from omitting sunshine.
+
+**Doing it in R**
+
+```{r}
+#| echo: true
+sub <- data.frame(model = c("R", "T,R", "R,S", "T,R,S", "T,R,H", "T,R,H,S"),
+                  p = c(2, 3, 3, 4, 4, 5), SSres = c(260, 150, 190, 128, 146, 124))
+n <- 20; SST <- 480; s2full <- 124 / (n - 5)
+within(sub, {
+  AIC  <- n * log(SSres / n) + 2 * p
+  Cp   <- SSres / s2full - (n - 2 * p)
+  adjR2 <- 1 - (SSres / (n - p)) / (SST / (n - 1))
+})
+# With raw data: step(lm(y ~ 1, data), scope = ~ T + R + H + S, direction = "both")
+```
+
+
 ## Chapter Summary
 
 ### Fill in the blanks {.unnumbered}

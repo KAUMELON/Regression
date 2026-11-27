@@ -96,8 +96,8 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-b53751a350365c71b6c909e95f209ed1.css" rel="prefetch" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-8f359c8961032c77232987adfa63b820.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-ebf8a89725ddd43957fe38c8055a2064.min.css" rel="prefetch" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-14d45d5865983c484571b3011c49cb52.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-e079c24babc59074c7e26f7d47dfbf50.min.css" rel="prefetch" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -454,7 +454,11 @@ window.Quarto = {
   <li><a href="#testing-equality-of-regression-lines" id="toc-testing-equality-of-regression-lines" class="nav-link" data-scroll-target="#testing-equality-of-regression-lines"><span class="header-section-number">14.4</span> Testing equality of regression lines</a></li>
   <li><a href="#other-uses-of-indicator-variables" id="toc-other-uses-of-indicator-variables" class="nav-link" data-scroll-target="#other-uses-of-indicator-variables"><span class="header-section-number">14.5</span> Other uses of indicator variables</a></li>
   <li><a href="#r-practical" id="toc-r-practical" class="nav-link" data-scroll-target="#r-practical"><span class="header-section-number">14.6</span> R practical</a></li>
-  <li><a href="#chapter-summary" id="toc-chapter-summary" class="nav-link" data-scroll-target="#chapter-summary"><span class="header-section-number">14.7</span> Chapter Summary</a>
+  <li><a href="#sec-dum-practical" id="toc-sec-dum-practical" class="nav-link" data-scroll-target="#sec-dum-practical"><span class="header-section-number">14.7</span> Practical exercises</a>
+  <ul class="collapse">
+  <li><a href="#practical-14.1-drip-versus-flood-irrigation" id="toc-practical-14.1-drip-versus-flood-irrigation" class="nav-link" data-scroll-target="#practical-14.1-drip-versus-flood-irrigation"><span class="header-section-number">14.7.1</span> Practical 14.1: Drip versus flood irrigation</a></li>
+  </ul></li>
+  <li><a href="#chapter-summary" id="toc-chapter-summary" class="nav-link" data-scroll-target="#chapter-summary"><span class="header-section-number">14.8</span> Chapter Summary</a>
   <ul class="collapse">
   <li><a href="#fill-in-the-blanks" id="toc-fill-in-the-blanks" class="nav-link" data-scroll-target="#fill-in-the-blanks">Fill in the blanks</a></li>
   <li><a href="#short-answer-questions" id="toc-short-answer-questions" class="nav-link" data-scroll-target="#short-answer-questions">Short-answer questions</a></li>
@@ -790,8 +794,98 @@ Quotes to Inspire
 </div>
 </div>
 </section>
-<section id="chapter-summary" class="level2" data-number="14.7">
-<h2 data-number="14.7" class="anchored" data-anchor-id="chapter-summary"><span class="header-section-number">14.7</span> Chapter Summary</h2>
+<section id="sec-dum-practical" class="level2" data-number="14.7">
+<h2 data-number="14.7" class="anchored" data-anchor-id="sec-dum-practical"><span class="header-section-number">14.7</span> Practical exercises</h2>
+<section id="practical-14.1-drip-versus-flood-irrigation" class="level3" data-number="14.7.1">
+<h3 data-number="14.7.1" class="anchored" data-anchor-id="practical-14.1-drip-versus-flood-irrigation"><span class="header-section-number">14.7.1</span> Practical 14.1: Drip versus flood irrigation</h3>
+<p>Banana bunch weight (kg) at three nitrogen levels (g/plant) under flood and drip irrigation, two plants each, is given below. Using an indicator variable for drip, test whether the response lines are parallel and whether drip gives a higher bunch weight.</p>
+<div id="tbl-dum-p1" class="bordered quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-dum-p1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;14.3: Bunch weight under two irrigation methods
+</figcaption>
+<div aria-describedby="tbl-dum-p1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="table-bordered caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">N (g/plant)</th>
+<th style="text-align: center;">100</th>
+<th style="text-align: center;">100</th>
+<th style="text-align: center;">200</th>
+<th style="text-align: center;">200</th>
+<th style="text-align: center;">300</th>
+<th style="text-align: center;">300</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Flood</td>
+<td style="text-align: center;">9.8</td>
+<td style="text-align: center;">10.4</td>
+<td style="text-align: center;">12.1</td>
+<td style="text-align: center;">12.6</td>
+<td style="text-align: center;">14.0</td>
+<td style="text-align: center;">14.5</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Drip</td>
+<td style="text-align: center;">11.2</td>
+<td style="text-align: center;">11.6</td>
+<td style="text-align: center;">13.4</td>
+<td style="text-align: center;">13.9</td>
+<td style="text-align: center;">15.6</td>
+<td style="text-align: center;">15.9</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p><strong>Solution</strong></p>
+<p>Code <span class="math inline">\(D=1\)</span> for drip and <span class="math inline">\(D=0\)</span> for flood. The separate-lines model <span class="math inline">\(y=\beta_0+\beta_1N+\beta_2D+\beta_3ND+\varepsilon\)</span> gives <span class="math inline">\(SS_{Res}=0.7283\)</span> (8 df); the parallel-lines model gives <span class="math inline">\(SS_{Res}=0.7483\)</span> (9 df). The parallelism test is <span class="math inline">\(F=0.220\)</span> on (1, 8) df (<span class="math inline">\(p=0.652\)</span>): the slopes do not differ, so the parallel model is used:</p>
+<p><span class="math display">\[\hat y=7.983+0.02125N+1.367D.\]</span></p>
+<p>At every N level, drip raises bunch weight by 1.37 kg (<span class="math inline">\(t=8.21\)</span>, <span class="math inline">\(p&lt;0.001\)</span>), and each additional 100 g N adds 2.12 kg under both methods.</p>
+<p><strong>Doing it in R</strong></p>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>banana <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">N =</span> <span class="fu">rep</span>(<span class="fu">rep</span>(<span class="fu">c</span>(<span class="dv">100</span>, <span class="dv">200</span>, <span class="dv">300</span>), <span class="at">each =</span> <span class="dv">2</span>), <span class="dv">2</span>),</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>                     <span class="at">method =</span> <span class="fu">factor</span>(<span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"flood"</span>, <span class="st">"drip"</span>), <span class="at">each =</span> <span class="dv">6</span>), <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"flood"</span>, <span class="st">"drip"</span>)),</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>                     <span class="at">y =</span> <span class="fu">c</span>(<span class="fl">9.8</span>, <span class="fl">10.4</span>, <span class="fl">12.1</span>, <span class="fl">12.6</span>, <span class="fl">14.0</span>, <span class="fl">14.5</span>, <span class="fl">11.2</span>, <span class="fl">11.6</span>, <span class="fl">13.4</span>, <span class="fl">13.9</span>, <span class="fl">15.6</span>, <span class="fl">15.9</span>))</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>sepl <span class="ot">&lt;-</span> <span class="fu">lm</span>(y <span class="sc">~</span> N <span class="sc">*</span> method, <span class="at">data =</span> banana)</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>parl <span class="ot">&lt;-</span> <span class="fu">lm</span>(y <span class="sc">~</span> N <span class="sc">+</span> method, <span class="at">data =</span> banana)</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(parl, sepl)                       <span class="co"># test of parallelism</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; Analysis of Variance Table
+#&gt; 
+#&gt; Model 1: y ~ N + method
+#&gt; Model 2: y ~ N * method
+#&gt;   Res.Df     RSS Df Sum of Sq      F Pr(&gt;F)
+#&gt; 1      9 0.74833                           
+#&gt; 2      8 0.72833  1      0.02 0.2197 0.6518</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(parl)<span class="sc">$</span>coef                      <span class="co"># 'methoddrip' is the dummy coefficient</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt;             Estimate  Std. Error   t value     Pr(&gt;|t|)
+#&gt; (Intercept) 7.983333 0.235440223 33.908111 8.323090e-11
+#&gt; N           0.021250 0.001019486 20.843836 6.304334e-09
+#&gt; methoddrip  1.366667 0.166481378  8.209126 1.800056e-05</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(<span class="fu">lm</span>(y <span class="sc">~</span> N, <span class="at">data =</span> banana), parl)   <span class="co"># test of equal intercepts</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; Analysis of Variance Table
+#&gt; 
+#&gt; Model 1: y ~ N
+#&gt; Model 2: y ~ N + method
+#&gt;   Res.Df    RSS Df Sum of Sq     F  Pr(&gt;F)    
+#&gt; 1     10 6.3517                               
+#&gt; 2      9 0.7483  1    5.6033 67.39 1.8e-05 ***
+#&gt; ---
+#&gt; Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="chapter-summary" class="level2" data-number="14.8">
+<h2 data-number="14.8" class="anchored" data-anchor-id="chapter-summary"><span class="header-section-number">14.8</span> Chapter Summary</h2>
 <section id="fill-in-the-blanks" class="level3 unnumbered">
 <h3 class="unnumbered anchored" data-anchor-id="fill-in-the-blanks">Fill in the blanks</h3>
 <p>Answers are given at the end of the chapter.</p>

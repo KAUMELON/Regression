@@ -157,6 +157,51 @@ Indicator variables were popularized in econometrics by Daniel Suits in a short 
 **- John W. Tukey**
 :::
 
+## Practical exercises {#sec-dum-practical}
+
+### Practical 14.1: Drip versus flood irrigation
+
+Banana bunch weight (kg) at three nitrogen levels (g/plant) under flood and drip irrigation, two plants each, is given below. Using an indicator variable for drip, test whether the response lines are parallel and whether drip gives a higher bunch weight.
+
+: Bunch weight under two irrigation methods {#tbl-dum-p1 .bordered}
+
+| N (g/plant) | 100 | 100 | 200 | 200 | 300 | 300 |
+|:---|:---:|:---:|:---:|:---:|:---:|:---:|
+| Flood | 9.8 | 10.4 | 12.1 | 12.6 | 14.0 | 14.5 |
+| Drip | 11.2 | 11.6 | 13.4 | 13.9 | 15.6 | 15.9 |
+
+```{r}
+#| include: false
+p14 <- data.frame(N = rep(rep(c(100, 200, 300), each = 2), 2),
+                  D = rep(c(0, 1), each = 6),
+                  y = c(9.8, 10.4, 12.1, 12.6, 14.0, 14.5, 11.2, 11.6, 13.4, 13.9, 15.6, 15.9))
+p14a <- lm(y ~ N * D, data = p14); p14b <- lm(y ~ N + D, data = p14)
+p14t1 <- anova(p14b, p14a); p14c <- summary(p14b)$coef
+```
+
+**Solution**
+
+Code $D=1$ for drip and $D=0$ for flood. The separate-lines model $y=\beta_0+\beta_1N+\beta_2D+\beta_3ND+\varepsilon$ gives $SS_{Res}=`r f3(deviance(p14a),4)`$ (8 df); the parallel-lines model gives $SS_{Res}=`r f3(deviance(p14b),4)`$ (9 df). The parallelism test is $F=`r f3(p14t1$F[2],3)`$ on (1, 8) df ($p=`r f3(p14t1[2,"Pr(>F)"],3)`$): the slopes do not differ, so the parallel model is used:
+
+$$\hat y=`r f3(p14c[1,1],3)`+`r f3(p14c[2,1],5)`N+`r f3(p14c[3,1],3)`D.$$
+
+At every N level, drip raises bunch weight by `r f3(p14c[3,1],2)` kg ($t=`r f3(p14c[3,3],2)`$, $p<0.001$), and each additional 100 g N adds `r f3(100*p14c[2,1],2)` kg under both methods.
+
+**Doing it in R**
+
+```{r}
+#| echo: true
+banana <- data.frame(N = rep(rep(c(100, 200, 300), each = 2), 2),
+                     method = factor(rep(c("flood", "drip"), each = 6), levels = c("flood", "drip")),
+                     y = c(9.8, 10.4, 12.1, 12.6, 14.0, 14.5, 11.2, 11.6, 13.4, 13.9, 15.6, 15.9))
+sepl <- lm(y ~ N * method, data = banana)
+parl <- lm(y ~ N + method, data = banana)
+anova(parl, sepl)                       # test of parallelism
+summary(parl)$coef                      # 'methoddrip' is the dummy coefficient
+anova(lm(y ~ N, data = banana), parl)   # test of equal intercepts
+```
+
+
 ## Chapter Summary
 
 ### Fill in the blanks {.unnumbered}

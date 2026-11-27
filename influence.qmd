@@ -238,6 +238,57 @@ Regression diagnostics became a field of its own in the late 1970s, when compute
 **- Adapted from R. Dennis Cook**
 :::
 
+## Practical exercises {#sec-inf-practical-influence}
+
+### Practical 9.1: A farm with an unusual irrigation level
+
+Paddy yield (t/ha) and number of irrigations for nine farms are given below. Farm 9 used far more irrigations than the others. Compute $h_{ii}$, Cook's $D$, DFFITS, DFBETAS for the slope and COVRATIO, and decide whether farm 9 is a leverage point, an influential point, or both.
+
+: Irrigations and paddy yield {#tbl-infl-p1 .bordered}
+
+| Farm | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+|:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| Irrigations ($x$) | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 20 |
+| Yield ($y$) | 3.1 | 3.4 | 3.6 | 4.0 | 4.1 | 4.5 | 4.6 | 5.0 | 4.2 |
+
+```{r}
+#| include: false
+p9 <- data.frame(x = c(1:8, 20), y = c(3.1, 3.4, 3.6, 4.0, 4.1, 4.5, 4.6, 5.0, 4.2))
+p9f <- lm(y ~ x, data = p9); p9h <- hatvalues(p9f); p9D <- cooks.distance(p9f)
+p9ff <- dffits(p9f); p9db <- dfbetas(p9f)[, 2]; p9cv <- covratio(p9f)
+p9w <- lm(y ~ x, data = p9[-9, ])
+```
+
+**Solution**
+
+Cut-offs with $n=9$, $p=2$: $h>2p/n=`r f3(4/9,3)`$; $D>1$; $|DFFITS|>2\sqrt{2/9}=`r f3(2*sqrt(2/9),3)`$; $|DFBETAS|>2/3=0.667$; COVRATIO outside $1\pm6/9$.
+
+```{r}
+#| echo: false
+#| label: tbl-infl-p1res
+#| tbl-cap: "Influence measures for the irrigation data"
+kable(data.frame(Farm = 1:9, h = f3(p9h), r = f3(rstandard(p9f)), D = f3(p9D), DFFITS = f3(p9ff),
+                 DFB = f3(p9db), CVR = f3(p9cv)),
+      col.names = c("Farm", "$h_{ii}$", "$r_i$", "$D_i$", "DFFITS", "DFBETAS (slope)", "COVRATIO"),
+      align = "c", escape = FALSE)
+```
+
+Farm 9 has $h_{99}=`r f3(p9h[9])`$, far above `r f3(4/9,3)`: it is a leverage point. Its Cook's distance is $D_9=`r f3(p9D[9])`$ `r ifelse(p9D[9] > 1, ">1", "")`, DFFITS $`r f3(p9ff[9])`$ and DFBETAS for the slope $`r f3(p9db[9])`$: it is also highly influential. With farm 9 the slope is `r f3(coef(p9f)[2],4)` t/ha per irrigation; without it the slope is `r f3(coef(p9w)[2],4)`. The yield of the heavily irrigated farm does not follow the trend of the others (perhaps waterlogging), and a straight line through all nine farms misrepresents both.
+
+**Doing it in R**
+
+```{r}
+#| echo: true
+irr <- data.frame(x = c(1:8, 20), y = c(3.1, 3.4, 3.6, 4.0, 4.1, 4.5, 4.6, 5.0, 4.2))
+fi <- lm(y ~ x, data = irr)
+round(data.frame(h = hatvalues(fi), D = cooks.distance(fi), dffits = dffits(fi),
+                 dfb_slope = dfbetas(fi)[, 2], covratio = covratio(fi)), 3)
+summary(influence.measures(fi))
+rbind(all = coef(fi), without9 = coef(lm(y ~ x, data = irr[-9, ])))
+plot(y ~ x, data = irr, pch = 19); abline(fi); abline(lm(y ~ x, data = irr[-9, ]), lty = 2)
+```
+
+
 ## Chapter Summary
 
 ### Fill in the blanks {.unnumbered}

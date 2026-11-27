@@ -96,8 +96,8 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-b53751a350365c71b6c909e95f209ed1.css" rel="prefetch" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-8f359c8961032c77232987adfa63b820.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-ebf8a89725ddd43957fe38c8055a2064.min.css" rel="prefetch" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-14d45d5865983c484571b3011c49cb52.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-e079c24babc59074c7e26f7d47dfbf50.min.css" rel="prefetch" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -460,7 +460,12 @@ window.Quarto = {
   <li><a href="#the-cochraneorcutt-iterative-procedure" id="toc-the-cochraneorcutt-iterative-procedure" class="nav-link" data-scroll-target="#the-cochraneorcutt-iterative-procedure"><span class="header-section-number">10.5.1</span> The Cochrane–Orcutt iterative procedure</a></li>
   </ul></li>
   <li><a href="#r-practical" id="toc-r-practical" class="nav-link" data-scroll-target="#r-practical"><span class="header-section-number">10.6</span> R practical</a></li>
-  <li><a href="#chapter-summary" id="toc-chapter-summary" class="nav-link" data-scroll-target="#chapter-summary"><span class="header-section-number">10.7</span> Chapter Summary</a>
+  <li><a href="#sec-ac-practical" id="toc-sec-ac-practical" class="nav-link" data-scroll-target="#sec-ac-practical"><span class="header-section-number">10.7</span> Practical exercises</a>
+  <ul class="collapse">
+  <li><a href="#practical-10.1-durbinwatson-test-from-residuals" id="toc-practical-10.1-durbinwatson-test-from-residuals" class="nav-link" data-scroll-target="#practical-10.1-durbinwatson-test-from-residuals"><span class="header-section-number">10.7.1</span> Practical 10.1: Durbin–Watson test from residuals</a></li>
+  <li><a href="#practical-10.2-removing-autocorrelation-by-generalized-differencing" id="toc-practical-10.2-removing-autocorrelation-by-generalized-differencing" class="nav-link" data-scroll-target="#practical-10.2-removing-autocorrelation-by-generalized-differencing"><span class="header-section-number">10.7.2</span> Practical 10.2: Removing autocorrelation by generalized differencing</a></li>
+  </ul></li>
+  <li><a href="#chapter-summary" id="toc-chapter-summary" class="nav-link" data-scroll-target="#chapter-summary"><span class="header-section-number">10.8</span> Chapter Summary</a>
   <ul class="collapse">
   <li><a href="#fill-in-the-blanks" id="toc-fill-in-the-blanks" class="nav-link" data-scroll-target="#fill-in-the-blanks">Fill in the blanks</a></li>
   <li><a href="#short-answer-questions" id="toc-short-answer-questions" class="nav-link" data-scroll-target="#short-answer-questions">Short-answer questions</a></li>
@@ -877,8 +882,187 @@ Quotes to Inspire
 </div>
 </div>
 </section>
-<section id="chapter-summary" class="level2" data-number="10.7">
-<h2 data-number="10.7" class="anchored" data-anchor-id="chapter-summary"><span class="header-section-number">10.7</span> Chapter Summary</h2>
+<section id="sec-ac-practical" class="level2" data-number="10.7">
+<h2 data-number="10.7" class="anchored" data-anchor-id="sec-ac-practical"><span class="header-section-number">10.7</span> Practical exercises</h2>
+<section id="practical-10.1-durbinwatson-test-from-residuals" class="level3" data-number="10.7.1">
+<h3 data-number="10.7.1" class="anchored" data-anchor-id="practical-10.1-durbinwatson-test-from-residuals"><span class="header-section-number">10.7.1</span> Practical 10.1: Durbin–Watson test from residuals</h3>
+<p>A regression of annual black pepper production on area for 15 years (<span class="math inline">\(k=1\)</span>) gave the residuals below (in time order). Compute the Durbin–Watson statistic, estimate <span class="math inline">\(\rho\)</span>, and test for autocorrelation at 5%.</p>
+<div id="tbl-ac-p1" class="bordered quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ac-p1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;10.4: OLS residuals of the pepper production model
+</figcaption>
+<div aria-describedby="tbl-ac-p1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="table-bordered caption-top table">
+<colgroup>
+<col style="width: 5%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><span class="math inline">\(t\)</span></th>
+<th style="text-align: center;">1</th>
+<th style="text-align: center;">2</th>
+<th style="text-align: center;">3</th>
+<th style="text-align: center;">4</th>
+<th style="text-align: center;">5</th>
+<th style="text-align: center;">6</th>
+<th style="text-align: center;">7</th>
+<th style="text-align: center;">8</th>
+<th style="text-align: center;">9</th>
+<th style="text-align: center;">10</th>
+<th style="text-align: center;">11</th>
+<th style="text-align: center;">12</th>
+<th style="text-align: center;">13</th>
+<th style="text-align: center;">14</th>
+<th style="text-align: center;">15</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(e_t\)</span></td>
+<td style="text-align: center;">1.2</td>
+<td style="text-align: center;">0.8</td>
+<td style="text-align: center;">1.5</td>
+<td style="text-align: center;">0.9</td>
+<td style="text-align: center;">-0.2</td>
+<td style="text-align: center;">-0.8</td>
+<td style="text-align: center;">-1.1</td>
+<td style="text-align: center;">-0.6</td>
+<td style="text-align: center;">0.3</td>
+<td style="text-align: center;">0.7</td>
+<td style="text-align: center;">1.0</td>
+<td style="text-align: center;">0.4</td>
+<td style="text-align: center;">-0.5</td>
+<td style="text-align: center;">-1.2</td>
+<td style="text-align: center;">-0.9</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p><strong>Solution</strong></p>
+<p><span class="math inline">\(\sum_{t=2}^{15}(e_t-e_{t-1})^2=5.73\)</span> and <span class="math inline">\(\sum e_t^2=11.63\)</span>. By <a href="#eq-ac-dw" class="quarto-xref">Equation&nbsp;<span>10.2</span></a>,</p>
+<p><span class="math display">\[d=\frac{5.73}{11.63}=0.493,\qquad \hat\rho=\frac{\sum e_te_{t-1}}{\sum e_t^2}=0.657\approx1-\frac d2=0.754.\]</span></p>
+<p>From <a href="#tbl-ac-dwtab" class="quarto-xref">Table&nbsp;<span>10.2</span></a>, for <span class="math inline">\(n=15\)</span>, <span class="math inline">\(k=1\)</span>: <span class="math inline">\(d_L=1.08\)</span>, <span class="math inline">\(d_U=1.36\)</span>. Since <span class="math inline">\(d=0.493&lt;1.08\)</span>, <span class="math inline">\(H_0:\rho=0\)</span> is rejected: the errors are positively autocorrelated, as the long runs of same-signed residuals suggest.</p>
+<p><strong>Doing it in R</strong></p>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>e <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">1.2</span>, <span class="fl">0.8</span>, <span class="fl">1.5</span>, <span class="fl">0.9</span>, <span class="sc">-</span><span class="fl">0.2</span>, <span class="sc">-</span><span class="fl">0.8</span>, <span class="sc">-</span><span class="fl">1.1</span>, <span class="sc">-</span><span class="fl">0.6</span>, <span class="fl">0.3</span>, <span class="fl">0.7</span>, <span class="fl">1.0</span>, <span class="fl">0.4</span>, <span class="sc">-</span><span class="fl">0.5</span>, <span class="sc">-</span><span class="fl">1.2</span>, <span class="sc">-</span><span class="fl">0.9</span>)</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>d   <span class="ot">&lt;-</span> <span class="fu">sum</span>(<span class="fu">diff</span>(e)<span class="sc">^</span><span class="dv">2</span>) <span class="sc">/</span> <span class="fu">sum</span>(e<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>rho <span class="ot">&lt;-</span> <span class="fu">sum</span>(e[<span class="sc">-</span><span class="dv">1</span>] <span class="sc">*</span> e[<span class="sc">-</span><span class="fu">length</span>(e)]) <span class="sc">/</span> <span class="fu">sum</span>(e<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">d =</span> d, <span class="at">rho =</span> rho, <span class="at">approx_rho =</span> <span class="dv">1</span> <span class="sc">-</span> d <span class="sc">/</span> <span class="dv">2</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt;          d        rho approx_rho 
+#&gt;  0.4926913  0.6569218  0.7536543</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(<span class="fu">diff</span>(<span class="fu">sign</span>(e)) <span class="sc">!=</span> <span class="dv">0</span>) <span class="sc">+</span> <span class="dv">1</span>                 <span class="co"># number of runs</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; [1] 4</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(e, <span class="at">type =</span> <span class="st">"b"</span>, <span class="at">pch =</span> <span class="dv">19</span>, <span class="at">xlab =</span> <span class="st">"Year"</span>, <span class="at">ylab =</span> <span class="st">"Residual"</span>); <span class="fu">abline</span>(<span class="at">h =</span> <span class="dv">0</span>, <span class="at">lty =</span> <span class="dv">2</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="autocorrelation_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># With the original data, lmtest::dwtest(model) gives the exact p-value</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="practical-10.2-removing-autocorrelation-by-generalized-differencing" class="level3" data-number="10.7.2">
+<h3 data-number="10.7.2" class="anchored" data-anchor-id="practical-10.2-removing-autocorrelation-by-generalized-differencing"><span class="header-section-number">10.7.2</span> Practical 10.2: Removing autocorrelation by generalized differencing</h3>
+<p>Using <span class="math inline">\(\hat\rho=0.6\)</span>, transform the following series of yield (<span class="math inline">\(y_t\)</span>) and rainfall (<span class="math inline">\(x_t\)</span>) and fit the transformed regression. Recover the original intercept.</p>
+<div id="tbl-ac-p2" class="bordered quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ac-p2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;10.5: Yield and rainfall series
+</figcaption>
+<div aria-describedby="tbl-ac-p2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="table-bordered caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><span class="math inline">\(t\)</span></th>
+<th style="text-align: center;">1</th>
+<th style="text-align: center;">2</th>
+<th style="text-align: center;">3</th>
+<th style="text-align: center;">4</th>
+<th style="text-align: center;">5</th>
+<th style="text-align: center;">6</th>
+<th style="text-align: center;">7</th>
+<th style="text-align: center;">8</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(y_t\)</span></td>
+<td style="text-align: center;">20</td>
+<td style="text-align: center;">23</td>
+<td style="text-align: center;">25</td>
+<td style="text-align: center;">24</td>
+<td style="text-align: center;">27</td>
+<td style="text-align: center;">30</td>
+<td style="text-align: center;">31</td>
+<td style="text-align: center;">33</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(x_t\)</span></td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">12</td>
+<td style="text-align: center;">13</td>
+<td style="text-align: center;">12</td>
+<td style="text-align: center;">14</td>
+<td style="text-align: center;">16</td>
+<td style="text-align: center;">16</td>
+<td style="text-align: center;">18</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p><strong>Solution</strong></p>
+<p>By <a href="#eq-ac-gd" class="quarto-xref">Equation&nbsp;<span>10.4</span></a>, <span class="math inline">\(y_t'=y_t-0.6y_{t-1}\)</span> and <span class="math inline">\(x_t'=x_t-0.6x_{t-1}\)</span>, giving <span class="math inline">\(y'=(11.0,\ 11.2,\ 9.0,\ 12.6,\ 13.8,\ 13.0,\ 14.4)\)</span> and <span class="math inline">\(x'=(6.0,\ 5.8,\ 4.2,\ 6.8,\ 7.6,\ 6.4,\ 8.4)\)</span> (<span class="math inline">\(n=7\)</span>). OLS on the transformed data gives <span class="math inline">\(\hat y'=3.510+1.3370x'\)</span>. The slope estimates <span class="math inline">\(\beta_1\)</span> directly; the original intercept is <span class="math inline">\(\hat\beta_0=3.510/(1-0.6)=8.774\)</span>.</p>
+<p><strong>Doing it in R</strong></p>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>yt <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">20</span>, <span class="dv">23</span>, <span class="dv">25</span>, <span class="dv">24</span>, <span class="dv">27</span>, <span class="dv">30</span>, <span class="dv">31</span>, <span class="dv">33</span>); xt <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">12</span>, <span class="dv">13</span>, <span class="dv">12</span>, <span class="dv">14</span>, <span class="dv">16</span>, <span class="dv">16</span>, <span class="dv">18</span>)</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>rho <span class="ot">&lt;-</span> <span class="fl">0.6</span>; n <span class="ot">&lt;-</span> <span class="fu">length</span>(yt)</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>ys <span class="ot">&lt;-</span> yt[<span class="sc">-</span><span class="dv">1</span>] <span class="sc">-</span> rho <span class="sc">*</span> yt[<span class="sc">-</span>n]; xs <span class="ot">&lt;-</span> xt[<span class="sc">-</span><span class="dv">1</span>] <span class="sc">-</span> rho <span class="sc">*</span> xt[<span class="sc">-</span>n]</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>ft <span class="ot">&lt;-</span> <span class="fu">lm</span>(ys <span class="sc">~</span> xs)</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">beta0 =</span> <span class="fu">unname</span>(<span class="fu">coef</span>(ft)[<span class="dv">1</span>] <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> rho)), <span class="at">beta1 =</span> <span class="fu">unname</span>(<span class="fu">coef</span>(ft)[<span class="dv">2</span>]))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt;    beta0    beta1 
+#&gt; 8.774295 1.336991</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>lmtest<span class="sc">::</span><span class="fu">dwtest</span>(ft)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; 
+#&gt;  Durbin-Watson test
+#&gt; 
+#&gt; data:  ft
+#&gt; DW = 1.9323, p-value = 0.3963
+#&gt; alternative hypothesis: true autocorrelation is greater than 0</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="chapter-summary" class="level2" data-number="10.8">
+<h2 data-number="10.8" class="anchored" data-anchor-id="chapter-summary"><span class="header-section-number">10.8</span> Chapter Summary</h2>
 <section id="fill-in-the-blanks" class="level3 unnumbered">
 <h3 class="unnumbered anchored" data-anchor-id="fill-in-the-blanks">Fill in the blanks</h3>
 <p>Answers are given at the end of the chapter.</p>
