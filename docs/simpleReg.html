@@ -531,21 +531,32 @@ Figure&nbsp;3.1: The least squares idea (illustrative data). Each vertical resid
 </div>
 </div>
 <p><u><strong>Step 1: differentiate.</strong></u> Using the chain rule,</p>
-<p><span class="math display">\[\frac{\partial S}{\partial\beta_0}=-2\sum_{i=1}^n(y_i-\beta_0-\beta_1x_i),\qquad
-\frac{\partial S}{\partial\beta_1}=-2\sum_{i=1}^n x_i(y_i-\beta_0-\beta_1x_i).\]</span></p>
+<p><span class="math display">\[\begin{aligned}
+\frac{\partial S}{\partial\beta_0}&amp;=-2\sum_{i=1}^n(y_i-\beta_0-\beta_1x_i)\\
+\frac{\partial S}{\partial\beta_1}&amp;=-2\sum_{i=1}^n x_i(y_i-\beta_0-\beta_1x_i)
+\end{aligned}\]</span></p>
 <p><u><strong>Step 2: set the derivatives to zero.</strong></u> Writing <span class="math inline">\(\hat\beta_0,\hat\beta_1\)</span> for the values that make both derivatives zero and expanding the sums gives the <strong>normal equations</strong></p>
-<p><span id="eq-slr-normal"><span class="math display">\[n\hat\beta_0+\hat\beta_1\sum x_i=\sum y_i,\qquad \hat\beta_0\sum x_i+\hat\beta_1\sum x_i^2=\sum x_iy_i. \tag{3.2}\]</span></span></p>
+<p><span id="eq-slr-normal"><span class="math display">\[\begin{aligned}
+n\hat\beta_0+\hat\beta_1\sum x_i&amp;=\sum y_i\\
+\hat\beta_0\sum x_i+\hat\beta_1\sum x_i^2&amp;=\sum x_iy_i
+\end{aligned} \tag{3.2}\]</span></span></p>
 <p><u><strong>Step 3: solve.</strong></u> Dividing the first equation by <span class="math inline">\(n\)</span> gives <span class="math inline">\(\hat\beta_0+\hat\beta_1\bar x=\bar y\)</span>, that is,</p>
 <p><span class="math display">\[\hat\beta_0=\bar y-\hat\beta_1\bar x.\]</span></p>
 <p>Substituting this in the second equation and using <span class="math inline">\(\sum x_i=n\bar x\)</span>:</p>
-<p><span class="math display">\[(\bar y-\hat\beta_1\bar x)\,n\bar x+\hat\beta_1\sum x_i^2=\sum x_iy_i
-\;\Longrightarrow\;
-\hat\beta_1\left(\sum x_i^2-n\bar x^2\right)=\sum x_iy_i-n\bar x\bar y.\]</span></p>
+<p><span class="math display">\[\begin{aligned}
+(\bar y-\hat\beta_1\bar x)\,n\bar x+\hat\beta_1\sum x_i^2&amp;=\sum x_iy_i\\
+\hat\beta_1\left(\sum x_i^2-n\bar x^2\right)&amp;=\sum x_iy_i-n\bar x\bar y
+\end{aligned}\]</span></p>
 <p>The bracket on the left is <span class="math inline">\(S_{xx}\)</span> and the right-hand side is <span class="math inline">\(S_{xy}\)</span>, where</p>
-<p><span class="math display">\[S_{xx}=\sum(x_i-\bar x)^2=\sum x_i^2-\frac{(\sum x_i)^2}{n},\qquad
-S_{xy}=\sum(x_i-\bar x)(y_i-\bar y)=\sum x_iy_i-\frac{\sum x_i\sum y_i}{n}.\]</span></p>
+<p><span class="math display">\[\begin{aligned}
+S_{xx}&amp;=\sum(x_i-\bar x)^2=\sum x_i^2-\frac{(\sum x_i)^2}{n}\\
+S_{xy}&amp;=\sum(x_i-\bar x)(y_i-\bar y)=\sum x_iy_i-\frac{\sum x_i\sum y_i}{n}
+\end{aligned}\]</span></p>
 <p>Hence the least squares estimates are</p>
-<p><span id="eq-slr-est"><span class="math display">\[\hat\beta_1=\frac{S_{xy}}{S_{xx}}=\frac{\sum(x_i-\bar x)(y_i-\bar y)}{\sum(x_i-\bar x)^2},\qquad \hat\beta_0=\bar y-\hat\beta_1\bar x. \tag{3.3}\]</span></span></p>
+<p><span id="eq-slr-est"><span class="math display">\[\begin{aligned}
+\hat\beta_1&amp;=\frac{S_{xy}}{S_{xx}}=\frac{\sum(x_i-\bar x)(y_i-\bar y)}{\sum(x_i-\bar x)^2}\\
+\hat\beta_0&amp;=\bar y-\hat\beta_1\bar x
+\end{aligned} \tag{3.3}\]</span></span></p>
 <p><u><strong>Step 4: check that this is a minimum.</strong></u> The matrix of second derivatives is</p>
 <p><span class="math display">\[\begin{bmatrix}\dfrac{\partial^2S}{\partial\beta_0^2}&amp;\dfrac{\partial^2S}{\partial\beta_0\partial\beta_1}\\[2mm]\dfrac{\partial^2S}{\partial\beta_1\partial\beta_0}&amp;\dfrac{\partial^2S}{\partial\beta_1^2}\end{bmatrix}
 =\begin{bmatrix}2n&amp;2\sum x_i\\ 2\sum x_i&amp;2\sum x_i^2\end{bmatrix}.\]</span></p>
@@ -563,21 +574,41 @@ S_{xy}=\sum(x_i-\bar x)(y_i-\bar y)=\sum x_iy_i-\frac{\sum x_i\sum y_i}{n}.\]</s
 <p><u><strong><span class="math inline">\(\hat\beta_1\)</span> as a linear combination of the <span class="math inline">\(y_i\)</span>.</strong></u> Because <span class="math inline">\(\sum(x_i-\bar x)\bar y=\bar y\sum(x_i-\bar x)=0\)</span>, we can drop <span class="math inline">\(\bar y\)</span> from <span class="math inline">\(S_{xy}\)</span> and write <span class="math inline">\(S_{xy}=\sum(x_i-\bar x)y_i\)</span>. Hence</p>
 <p><span class="math display">\[\hat\beta_1=\sum_{i=1}^n c_iy_i,\qquad c_i=\frac{x_i-\bar x}{S_{xx}}.\]</span></p>
 <p>The weights <span class="math inline">\(c_i\)</span> depend only on the <span class="math inline">\(x\)</span> values (which are fixed), and they have three properties that drive every result below:</p>
-<p><span class="math display">\[\sum c_i=\frac{\sum(x_i-\bar x)}{S_{xx}}=0,\qquad
-\sum c_ix_i=\frac{\sum(x_i-\bar x)x_i}{S_{xx}}=\frac{S_{xx}}{S_{xx}}=1,\qquad
-\sum c_i^2=\frac{\sum(x_i-\bar x)^2}{S_{xx}^2}=\frac{1}{S_{xx}}.\]</span></p>
+<p><span class="math display">\[\begin{aligned}
+\sum c_i&amp;=\frac{\sum(x_i-\bar x)}{S_{xx}}=0\\
+\sum c_ix_i&amp;=\frac{\sum(x_i-\bar x)x_i}{S_{xx}}=\frac{S_{xx}}{S_{xx}}=1\\
+\sum c_i^2&amp;=\frac{\sum(x_i-\bar x)^2}{S_{xx}^2}=\frac{1}{S_{xx}}
+\end{aligned}\]</span></p>
 <p><u><strong>Mean and variance of <span class="math inline">\(\hat\beta_1\)</span>.</strong></u> Since <span class="math inline">\(E(y_i)=\beta_0+\beta_1x_i\)</span>,</p>
-<p><span class="math display">\[E(\hat\beta_1)=\sum c_i(\beta_0+\beta_1x_i)=\beta_0\underbrace{\sum c_i}_{0}+\beta_1\underbrace{\sum c_ix_i}_{1}=\beta_1.\]</span></p>
+<p><span class="math display">\[\begin{aligned}
+E(\hat\beta_1)&amp;=\sum c_i(\beta_0+\beta_1x_i)\\
+&amp;=\beta_0\underbrace{\sum c_i}_{0}+\beta_1\underbrace{\sum c_ix_i}_{1}=\beta_1
+\end{aligned}\]</span></p>
 <p>Because the <span class="math inline">\(y_i\)</span> are uncorrelated with common variance <span class="math inline">\(\sigma^2\)</span>, the variance of a linear combination is the sum of squared weights times <span class="math inline">\(\sigma^2\)</span>:</p>
-<p><span id="eq-slr-varb1"><span class="math display">\[E(\hat\beta_1)=\beta_1,\qquad V(\hat\beta_1)=\sigma^2\sum c_i^2=\frac{\sigma^2}{S_{xx}}. \tag{3.4}\]</span></span></p>
+<p><span id="eq-slr-varb1"><span class="math display">\[E(\hat\beta_1)=\beta_1,\qquad V(\hat\beta_1)=\frac{\sigma^2}{S_{xx}} \tag{3.4}\]</span></span></p>
 <p><u><strong>A useful lemma: <span class="math inline">\(\bar y\)</span> and <span class="math inline">\(\hat\beta_1\)</span> are uncorrelated.</strong></u></p>
-<p><span class="math display">\[Cov(\bar y,\hat\beta_1)=Cov\!\left(\sum\frac1n y_i,\ \sum c_iy_i\right)=\sum\frac1n\,c_i\,\sigma^2=\frac{\sigma^2}{n}\sum c_i=0.\]</span></p>
+<p><span class="math display">\[\begin{aligned}
+Cov(\bar y,\hat\beta_1)&amp;=Cov\!\left(\sum\frac1n y_i,\ \sum c_iy_i\right)\\
+&amp;=\frac{\sigma^2}{n}\sum c_i=0
+\end{aligned}\]</span></p>
 <p><u><strong>Mean and variance of <span class="math inline">\(\hat\beta_0\)</span>, and the covariance.</strong></u> From <span class="math inline">\(\hat\beta_0=\bar y-\hat\beta_1\bar x\)</span>:</p>
-<p><span class="math display">\[E(\hat\beta_0)=E(\bar y)-\bar x\,E(\hat\beta_1)=(\beta_0+\beta_1\bar x)-\beta_1\bar x=\beta_0,\]</span></p>
-<p><span class="math display">\[V(\hat\beta_0)=V(\bar y)+\bar x^2V(\hat\beta_1)-2\bar x\,\underbrace{Cov(\bar y,\hat\beta_1)}_{0}=\frac{\sigma^2}{n}+\frac{\bar x^2\sigma^2}{S_{xx}},\]</span></p>
-<p><span class="math display">\[Cov(\hat\beta_0,\hat\beta_1)=Cov(\bar y-\hat\beta_1\bar x,\ \hat\beta_1)=0-\bar x\,V(\hat\beta_1)=-\frac{\bar x\sigma^2}{S_{xx}}.\]</span></p>
+<p><span class="math display">\[\begin{aligned}
+E(\hat\beta_0)&amp;=E(\bar y)-\bar x\,E(\hat\beta_1)\\
+&amp;=(\beta_0+\beta_1\bar x)-\beta_1\bar x=\beta_0
+\end{aligned}\]</span></p>
+<p><span class="math display">\[\begin{aligned}
+V(\hat\beta_0)&amp;=V(\bar y)+\bar x^2V(\hat\beta_1)-2\bar x\,Cov(\bar y,\hat\beta_1)\\
+&amp;=\frac{\sigma^2}{n}+\frac{\bar x^2\sigma^2}{S_{xx}}-0
+\end{aligned}\]</span></p>
+<p><span class="math display">\[\begin{aligned}
+Cov(\hat\beta_0,\hat\beta_1)&amp;=Cov(\bar y-\hat\beta_1\bar x,\ \hat\beta_1)\\
+&amp;=0-\bar x\,V(\hat\beta_1)=-\frac{\bar x\sigma^2}{S_{xx}}
+\end{aligned}\]</span></p>
 <p>Collecting the results,</p>
-<p><span id="eq-slr-varb0"><span class="math display">\[E(\hat\beta_0)=\beta_0,\qquad V(\hat\beta_0)=\sigma^2\left(\frac1n+\frac{\bar x^2}{S_{xx}}\right),\qquad Cov(\hat\beta_0,\hat\beta_1)=-\frac{\bar x\sigma^2}{S_{xx}}. \tag{3.5}\]</span></span></p>
+<p><span id="eq-slr-varb0"><span class="math display">\[\begin{aligned}
+E(\hat\beta_0)&amp;=\beta_0,\qquad V(\hat\beta_0)=\sigma^2\left(\frac1n+\frac{\bar x^2}{S_{xx}}\right)\\
+Cov(\hat\beta_0,\hat\beta_1)&amp;=-\frac{\bar x\sigma^2}{S_{xx}}
+\end{aligned} \tag{3.5}\]</span></span></p>
 <p>Both estimators are linear in <span class="math inline">\(y\)</span> and unbiased. The Gauss–Markov theorem (<a href="mleGaussMarkov.html" class="quarto-xref"><span>Chapter 5</span></a>) shows that they have the smallest variance among all linear unbiased estimators. Two practical messages follow from these formulae:</p>
 <ul>
 <li>The slope is estimated most precisely when the <span class="math inline">\(x\)</span> values are spread widely (large <span class="math inline">\(S_{xx}\)</span>). In a fertilizer trial, doses spread from zero to the maximum give a better slope than doses bunched in the middle.</li>
@@ -589,14 +620,23 @@ S_{xy}=\sum(x_i-\bar x)(y_i-\bar y)=\sum x_iy_i-\frac{\sum x_i\sum y_i}{n}.\]</s
 <p><u><strong>The partition of the total sum of squares.</strong></u> Every deviation from the mean splits into an explained part and a residual part,</p>
 <p><span class="math display">\[y_i-\bar y=(\hat y_i-\bar y)+(y_i-\hat y_i).\]</span></p>
 <p>Squaring and summing over <span class="math inline">\(i\)</span>,</p>
-<p><span class="math display">\[\sum(y_i-\bar y)^2=\sum(\hat y_i-\bar y)^2+\sum(y_i-\hat y_i)^2+2\sum(\hat y_i-\bar y)e_i.\]</span></p>
+<p><span class="math display">\[\begin{aligned}
+\sum(y_i-\bar y)^2&amp;=\sum(\hat y_i-\bar y)^2+\sum(y_i-\hat y_i)^2\\
+&amp;\quad+2\sum(\hat y_i-\bar y)e_i
+\end{aligned}\]</span></p>
 <p>The cross-product term is <span class="math inline">\(2\sum\hat y_ie_i-2\bar y\sum e_i=0\)</span> by properties 1 and 2 of the fitted line, so</p>
 <p><span id="eq-slr-partition"><span class="math display">\[\underbrace{\sum(y_i-\bar y)^2}_{SS_T}=\underbrace{\sum(\hat y_i-\bar y)^2}_{SS_R}+\underbrace{\sum(y_i-\hat y_i)^2}_{SS_{Res}} \tag{3.6}\]</span></span></p>
 <p>Since <span class="math inline">\(\hat y_i-\bar y=\hat\beta_1(x_i-\bar x)\)</span>, <span class="math inline">\(SS_R=\hat\beta_1^2S_{xx}=\hat\beta_1S_{xy}\)</span>. Also <span class="math inline">\(SS_T=S_{yy}\)</span>, so <span class="math inline">\(SS_{Res}=S_{yy}-\hat\beta_1S_{xy}\)</span>.</p>
 <p><u><strong>Expected values of the sums of squares.</strong></u> Using <span class="math inline">\(E(\hat\beta_1^2)=V(\hat\beta_1)+[E(\hat\beta_1)]^2\)</span>,</p>
-<p><span class="math display">\[E(SS_R)=S_{xx}\,E(\hat\beta_1^2)=S_{xx}\left(\frac{\sigma^2}{S_{xx}}+\beta_1^2\right)=\sigma^2+\beta_1^2S_{xx}.\]</span></p>
+<p><span class="math display">\[\begin{aligned}
+E(SS_R)&amp;=S_{xx}\,E(\hat\beta_1^2)=S_{xx}\left(\frac{\sigma^2}{S_{xx}}+\beta_1^2\right)\\
+&amp;=\sigma^2+\beta_1^2S_{xx}
+\end{aligned}\]</span></p>
 <p>For the total, <span class="math inline">\(y_i-\bar y=\beta_1(x_i-\bar x)+(\varepsilon_i-\bar\varepsilon)\)</span> and <span class="math inline">\(E\sum(\varepsilon_i-\bar\varepsilon)^2=(n-1)\sigma^2\)</span>, so <span class="math inline">\(E(SS_T)=\beta_1^2S_{xx}+(n-1)\sigma^2\)</span>. Subtracting,</p>
-<p><span class="math display">\[E(SS_{Res})=E(SS_T)-E(SS_R)=(n-1)\sigma^2-\sigma^2=(n-2)\sigma^2.\]</span></p>
+<p><span class="math display">\[\begin{aligned}
+E(SS_{Res})&amp;=E(SS_T)-E(SS_R)\\
+&amp;=(n-1)\sigma^2-\sigma^2=(n-2)\sigma^2
+\end{aligned}\]</span></p>
 <p>An unbiased estimate of <span class="math inline">\(\sigma^2\)</span> is therefore</p>
 <p><span id="eq-slr-sigma"><span class="math display">\[\hat\sigma^2=MS_{Res}=\frac{SS_{Res}}{n-2}. \tag{3.7}\]</span></span></p>
 <p>Two degrees of freedom are lost because two parameters were estimated; equivalently, the residuals satisfy the two constraints <span class="math inline">\(\sum e_i=0\)</span> and <span class="math inline">\(\sum x_ie_i=0\)</span>. The results also explain the <span class="math inline">\(F\)</span> test: <span class="math inline">\(E(MS_{Res})=\sigma^2\)</span> always, while <span class="math inline">\(E(MS_R)=\sigma^2+\beta_1^2S_{xx}\)</span> exceeds <span class="math inline">\(\sigma^2\)</span> unless <span class="math inline">\(\beta_1=0\)</span>. A ratio <span class="math inline">\(MS_R/MS_{Res}\)</span> much larger than 1 is evidence that <span class="math inline">\(\beta_1\neq0\)</span>.</p>
@@ -664,7 +704,10 @@ Table&nbsp;3.1: Analysis of variance for simple linear regression
 <h3 data-number="3.5.1" class="anchored" data-anchor-id="sampling-distributions-under-normality"><span class="header-section-number">3.5.1</span> Sampling distributions under normality</h3>
 <p>Assume now that <span class="math inline">\(\varepsilon_i\sim N(0,\sigma^2)\)</span> independently. Then:</p>
 <ol type="1">
-<li><strong><span class="math inline">\(\hat\beta_0\)</span> and <span class="math inline">\(\hat\beta_1\)</span> are normal.</strong> Each is a linear combination of the normal <span class="math inline">\(y_i\)</span>, so with the means and variances derived above, <span class="math display">\[\hat\beta_1\sim N\!\left(\beta_1,\frac{\sigma^2}{S_{xx}}\right),\qquad \hat\beta_0\sim N\!\left(\beta_0,\ \sigma^2\left(\frac1n+\frac{\bar x^2}{S_{xx}}\right)\right).\]</span></li>
+<li><strong><span class="math inline">\(\hat\beta_0\)</span> and <span class="math inline">\(\hat\beta_1\)</span> are normal.</strong> Each is a linear combination of the normal <span class="math inline">\(y_i\)</span>, so with the means and variances derived above, <span class="math display">\[\begin{aligned}
+\hat\beta_1&amp;\sim N\!\left(\beta_1,\ \frac{\sigma^2}{S_{xx}}\right)\\
+\hat\beta_0&amp;\sim N\!\left(\beta_0,\ \sigma^2\left(\frac1n+\frac{\bar x^2}{S_{xx}}\right)\right)
+\end{aligned}\]</span></li>
 <li><strong><span class="math inline">\(SS_{Res}/\sigma^2\sim\chi^2_{n-2}\)</span>.</strong> The residual sum of squares behaves like a sum of <span class="math inline">\(n-2\)</span> independent squared standard normal variables, one for each residual degree of freedom.</li>
 <li><strong><span class="math inline">\(SS_{Res}\)</span> is independent of <span class="math inline">\((\hat\beta_0,\hat\beta_1)\)</span>.</strong> Each residual is uncorrelated with <span class="math inline">\(\hat\beta_1\)</span>. Writing <span class="math inline">\(e_i=y_i-\bar y-\hat\beta_1(x_i-\bar x)\)</span> and using <span class="math inline">\(Cov(y_i,\hat\beta_1)=c_i\sigma^2\)</span>, <span class="math inline">\(Cov(\bar y,\hat\beta_1)=0\)</span> and <span class="math inline">\(V(\hat\beta_1)(x_i-\bar x)=c_i\sigma^2\)</span>, <span class="math display">\[Cov(e_i,\hat\beta_1)=c_i\sigma^2-0-c_i\sigma^2=0.\]</span> In the same way <span class="math inline">\(Cov(e_i,\bar y)=0\)</span>. For jointly normal variables zero correlation means independence, so the residuals, and hence <span class="math inline">\(SS_{Res}\)</span>, are independent of <span class="math inline">\(\bar y\)</span> and <span class="math inline">\(\hat\beta_1\)</span>, and therefore of <span class="math inline">\(\hat\beta_0\)</span>. The general proof in matrix form is given in <a href="inference.html" class="quarto-xref"><span>Chapter 7</span></a>.</li>
 </ol>
@@ -674,15 +717,18 @@ Table&nbsp;3.1: Analysis of variance for simple linear regression
 <p>Standardizing <span class="math inline">\(\hat\beta_1\)</span> gives</p>
 <p><span class="math display">\[Z=\frac{\hat\beta_1-\beta_1}{\sigma/\sqrt{S_{xx}}}\sim N(0,1).\]</span></p>
 <p><span class="math inline">\(Z\)</span> cannot be used directly because <span class="math inline">\(\sigma\)</span> is unknown. Replacing <span class="math inline">\(\sigma^2\)</span> by <span class="math inline">\(MS_{Res}\)</span> amounts to dividing <span class="math inline">\(Z\)</span> by <span class="math inline">\(\sqrt{\chi^2_{n-2}/(n-2)}\)</span>:</p>
-<p><span class="math display">\[T=\frac{Z}{\sqrt{\dfrac{SS_{Res}/\sigma^2}{n-2}}}
-=\frac{(\hat\beta_1-\beta_1)\big/(\sigma/\sqrt{S_{xx}})}{\sqrt{MS_{Res}}\big/\sigma}
-=\frac{\hat\beta_1-\beta_1}{\sqrt{MS_{Res}/S_{xx}}}.\]</span></p>
+<p><span class="math display">\[\begin{aligned}
+T&amp;=\frac{Z}{\sqrt{\dfrac{SS_{Res}/\sigma^2}{n-2}}}
+=\frac{(\hat\beta_1-\beta_1)\big/(\sigma/\sqrt{S_{xx}})}{\sqrt{MS_{Res}}\big/\sigma}\\[1mm]
+&amp;=\frac{\hat\beta_1-\beta_1}{\sqrt{MS_{Res}/S_{xx}}}
+\end{aligned}\]</span></p>
 <p>The unknown <span class="math inline">\(\sigma\)</span> cancels. A standard normal divided by the square root of an independent <span class="math inline">\(\chi^2\)</span> over its degrees of freedom has Student’s <span class="math inline">\(t\)</span> distribution, so</p>
 <p><span class="math display">\[T=\frac{\hat\beta_1-\beta_1}{SE(\hat\beta_1)}\sim t_{n-2},\qquad SE(\hat\beta_1)=\sqrt{\frac{MS_{Res}}{S_{xx}}}.\]</span></p>
 <p><span class="math inline">\(T\)</span> is a <strong>pivot</strong>: it involves the unknown <span class="math inline">\(\beta_1\)</span>, but its distribution (<span class="math inline">\(t_{n-2}\)</span>) does not depend on any unknown quantity. The price of estimating <span class="math inline">\(\sigma\)</span> is that the normal distribution is replaced by the heavier-tailed <span class="math inline">\(t\)</span>, so the intervals are a little wider. With large <span class="math inline">\(n\)</span> the two are almost the same.</p>
-<p><u><strong>Test of a hypothesis about the slope.</strong></u> Putting <span class="math inline">\(\beta_1=\beta_{10}\)</span> in <span class="math inline">\(T\)</span> gives the test statistic</p>
-<p><span id="eq-slr-tb1"><span class="math display">\[t=\frac{\hat\beta_1-\beta_{10}}{\sqrt{MS_{Res}/S_{xx}}}\sim t_{n-2}\quad\text{under }H_0:\beta_1=\beta_{10}. \tag{3.8}\]</span></span></p>
-<p><span class="math inline">\(H_0\)</span> is rejected at level <span class="math inline">\(\alpha\)</span> when <span class="math inline">\(|t|&gt;t_{\alpha/2,n-2}\)</span>. For <span class="math inline">\(\beta_{10}=0\)</span>, <span class="math inline">\(t^2=\hat\beta_1^2S_{xx}/MS_{Res}=SS_R/MS_{Res}=F\)</span> of <a href="#tbl-slr-anova" class="quarto-xref">Table&nbsp;<span>3.1</span></a>, so the two tests are identical. For the intercept, <span class="math inline">\(t=(\hat\beta_0-\beta_{00})/SE(\hat\beta_0)\)</span> with <span class="math inline">\(SE(\hat\beta_0)=\sqrt{MS_{Res}(1/n+\bar x^2/S_{xx})}\)</span>.</p>
+<p><u><strong>Test of the slope.</strong></u> The usual question is whether <span class="math inline">\(y\)</span> depends on <span class="math inline">\(x\)</span> at all, <span class="math inline">\(H_0:\beta_1=0\)</span>. Putting <span class="math inline">\(\beta_1=0\)</span> in <span class="math inline">\(T\)</span> gives</p>
+<p><span id="eq-slr-tb1"><span class="math display">\[t=\frac{\hat\beta_1}{SE(\hat\beta_1)}=\frac{\hat\beta_1}{\sqrt{MS_{Res}/S_{xx}}}\sim t_{n-2}\quad\text{when }H_0\text{ is true.} \tag{3.8}\]</span></span></p>
+<p>Reject <span class="math inline">\(H_0\)</span> at level <span class="math inline">\(\alpha\)</span> when <span class="math inline">\(|t|&gt;t_{\alpha/2,n-2}\)</span>. Squaring, <span class="math inline">\(t^2=\hat\beta_1^2S_{xx}/MS_{Res}=SS_R/MS_{Res}=F\)</span> of <a href="#tbl-slr-anova" class="quarto-xref">Table&nbsp;<span>3.1</span></a>, so the <span class="math inline">\(t\)</span> test and the <span class="math inline">\(F\)</span> test are the same test.</p>
+<p>To test some other value, say an earlier study’s slope of 0.02, simply subtract it in the numerator: <span class="math inline">\(t=(\hat\beta_1-0.02)/SE(\hat\beta_1)\)</span>. The intercept is tested the same way with <span class="math inline">\(t=\hat\beta_0/SE(\hat\beta_0)\)</span>.</p>
 </section>
 <section id="confidence-interval-for-the-slope" class="level3" data-number="3.5.3">
 <h3 data-number="3.5.3" class="anchored" data-anchor-id="confidence-interval-for-the-slope"><span class="header-section-number">3.5.3</span> Confidence interval for the slope</h3>
@@ -702,13 +748,17 @@ Figure&nbsp;3.2: The <span class="math inline">\(t_{8}\)</span> distribution of 
 </div>
 </div>
 <p><u><strong>Derivation.</strong></u> Since <span class="math inline">\(T\sim t_{n-2}\)</span>,</p>
-<p><span class="math display">\[P\left(-t_{\alpha/2,n-2}\le\frac{\hat\beta_1-\beta_1}{SE(\hat\beta_1)}\le t_{\alpha/2,n-2}\right)=1-\alpha.\]</span></p>
+<p><span class="math display">\[P\left(-t_{\alpha/2,n-2}\le\frac{\hat\beta_1-\beta_1}{SE(\hat\beta_1)}\le t_{\alpha/2,n-2}\right)=1-\alpha\]</span></p>
 <p>Multiply each part of the inequality by <span class="math inline">\(SE(\hat\beta_1)&gt;0\)</span>:</p>
-<p><span class="math display">\[P\left(-t_{\alpha/2,n-2}\,SE(\hat\beta_1)\le\hat\beta_1-\beta_1\le t_{\alpha/2,n-2}\,SE(\hat\beta_1)\right)=1-\alpha.\]</span></p>
+<p><span class="math display">\[P\left(-t\,SE(\hat\beta_1)\le\hat\beta_1-\beta_1\le t\,SE(\hat\beta_1)\right)=1-\alpha,\]</span></p>
+<p>writing <span class="math inline">\(t\)</span> for <span class="math inline">\(t_{\alpha/2,n-2}\)</span> to keep the lines short.</p>
 <p>Subtract <span class="math inline">\(\hat\beta_1\)</span> throughout and multiply by <span class="math inline">\(-1\)</span>, which reverses both inequalities:</p>
-<p><span class="math display">\[P\left(\hat\beta_1-t_{\alpha/2,n-2}\,SE(\hat\beta_1)\le\beta_1\le\hat\beta_1+t_{\alpha/2,n-2}\,SE(\hat\beta_1)\right)=1-\alpha.\]</span></p>
+<p><span class="math display">\[P\left(\hat\beta_1-t\,SE(\hat\beta_1)\le\beta_1\le\hat\beta_1+t\,SE(\hat\beta_1)\right)=1-\alpha.\]</span></p>
 <p>The interval is <span class="math inline">\(\text{estimate}\pm(\text{table value})\times(\text{standard error})\)</span>. The same steps applied to <span class="math inline">\(\hat\beta_0\)</span> give its interval. The <span class="math inline">\(100(1-\alpha)\%\)</span> confidence intervals are</p>
-<p><span id="eq-slr-ci"><span class="math display">\[\hat\beta_1\pm t_{\alpha/2,n-2}\sqrt{\frac{MS_{Res}}{S_{xx}}},\qquad \hat\beta_0\pm t_{\alpha/2,n-2}\sqrt{MS_{Res}\left(\frac1n+\frac{\bar x^2}{S_{xx}}\right)}. \tag{3.9}\]</span></span></p>
+<p><span id="eq-slr-ci"><span class="math display">\[\begin{aligned}
+\beta_1&amp;:\ \hat\beta_1\pm t_{\alpha/2,n-2}\sqrt{\frac{MS_{Res}}{S_{xx}}}\\
+\beta_0&amp;:\ \hat\beta_0\pm t_{\alpha/2,n-2}\sqrt{MS_{Res}\left(\frac1n+\frac{\bar x^2}{S_{xx}}\right)}
+\end{aligned} \tag{3.9}\]</span></span></p>
 <p><u><strong>What “95% confidence” means.</strong></u> In the probability statement above it is the <em>end points</em> that are random, not <span class="math inline">\(\beta_1\)</span>, which is a fixed unknown constant. If the experiment were repeated many times and an interval computed each time, about 95% of those intervals would contain the true <span class="math inline">\(\beta_1\)</span>. <a href="#fig-slr-coverage" class="quarto-xref">Figure&nbsp;<span>3.3</span></a> shows this by simulation. Once the data are in hand and the interval is computed, it either contains <span class="math inline">\(\beta_1\)</span> or it does not; the 95% describes the reliability of the method, not a probability for one particular interval.</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
@@ -743,7 +793,7 @@ Note
 </ul>
 </div>
 </div>
-<p><u><strong>Interval and test are two sides of one coin.</strong></u> <span class="math inline">\(H_0:\beta_1=\beta_{10}\)</span> is rejected at level <span class="math inline">\(\alpha\)</span> by <a href="#eq-slr-tb1" class="quarto-xref">Equation&nbsp;<span>3.8</span></a> exactly when <span class="math inline">\(\beta_{10}\)</span> lies outside the <span class="math inline">\(100(1-\alpha)\%\)</span> interval. The interval therefore contains every value of <span class="math inline">\(\beta_1\)</span> that the data cannot reject. An interval for <span class="math inline">\(\beta_1\)</span> that excludes 0 means a significant regression.</p>
+<p><u><strong>Interval and test are two sides of one coin.</strong></u> A hypothesised value of <span class="math inline">\(\beta_1\)</span> is rejected by the <span class="math inline">\(t\)</span> test at level <span class="math inline">\(\alpha\)</span> exactly when it lies outside the <span class="math inline">\(100(1-\alpha)\%\)</span> interval. The interval therefore contains every value of <span class="math inline">\(\beta_1\)</span> that the data cannot reject. An interval for <span class="math inline">\(\beta_1\)</span> that excludes 0 means a significant regression.</p>
 <p><u><strong>What makes an interval narrow.</strong></u> The half-width <span class="math inline">\(t_{\alpha/2,n-2}\sqrt{MS_{Res}/S_{xx}}\)</span> is small when (i) <span class="math inline">\(n\)</span> is large (smaller <span class="math inline">\(t\)</span> value, and a better estimate of <span class="math inline">\(\sigma^2\)</span>), (ii) the scatter about the line is small (<span class="math inline">\(MS_{Res}\)</span>), and (iii) the <span class="math inline">\(x\)</span> values are well spread (<span class="math inline">\(S_{xx}\)</span>). Only the last is under the experimenter’s full control at the design stage.</p>
 <p><u><strong>Interval for the intercept.</strong></u> <span class="math inline">\(\beta_0\)</span> is the mean response at <span class="math inline">\(x=0\)</span>. Its interval is useful only when <span class="math inline">\(x=0\)</span> is inside or near the range of the data, as with a zero-nitrogen control plot. Otherwise <span class="math inline">\(\beta_0\)</span> is an extrapolation with little practical meaning.</p>
 </section>
@@ -770,13 +820,19 @@ Note
 <p><u><strong>Variance of the estimated mean response.</strong></u> Substituting <span class="math inline">\(\hat\beta_0=\bar y-\hat\beta_1\bar x\)</span>,</p>
 <p><span class="math display">\[\hat y_0=\bar y+\hat\beta_1(x_0-\bar x).\]</span></p>
 <p>This form is convenient because <span class="math inline">\(\bar y\)</span> and <span class="math inline">\(\hat\beta_1\)</span> are uncorrelated (the lemma above). Hence <span class="math inline">\(E(\hat y_0)=\beta_0+\beta_1\bar x+\beta_1(x_0-\bar x)=\beta_0+\beta_1x_0\)</span> and</p>
-<p><span class="math display">\[V(\hat y_0)=V(\bar y)+(x_0-\bar x)^2V(\hat\beta_1)=\sigma^2\left[\frac1n+\frac{(x_0-\bar x)^2}{S_{xx}}\right].\]</span></p>
-<p>The first term is the uncertainty in the height of the line at <span class="math inline">\(\bar x\)</span>; the second is the uncertainty in its slope, magnified by the distance from <span class="math inline">\(\bar x\)</span>. Replacing <span class="math inline">\(\sigma^2\)</span> by <span class="math inline">\(MS_{Res}\)</span> and repeating the pivot argument,</p>
-<p><span id="eq-slr-cimean"><span class="math display">\[\text{CI for }E(y\mid x_0):\ \hat y_0\pm t_{\alpha/2,n-2}\sqrt{MS_{Res}\left[\frac1n+\frac{(x_0-\bar x)^2}{S_{xx}}\right]} \tag{3.11}\]</span></span></p>
+<p><span class="math display">\[\begin{aligned}
+V(\hat y_0)&amp;=V(\bar y)+(x_0-\bar x)^2V(\hat\beta_1)\\
+&amp;=\sigma^2\left[\frac1n+\frac{(x_0-\bar x)^2}{S_{xx}}\right]
+\end{aligned}\]</span></p>
+<p>The first term is the uncertainty in the height of the line at <span class="math inline">\(\bar x\)</span>; the second is the uncertainty in its slope, magnified by the distance from <span class="math inline">\(\bar x\)</span>. Replacing <span class="math inline">\(\sigma^2\)</span> by <span class="math inline">\(MS_{Res}\)</span> and repeating the pivot argument, the <strong>confidence interval for the mean response</strong> <span class="math inline">\(E(y\mid x_0)\)</span> is</p>
+<p><span id="eq-slr-cimean"><span class="math display">\[\hat y_0\pm t_{\alpha/2,n-2}\sqrt{MS_{Res}\left[\frac1n+\frac{(x_0-\bar x)^2}{S_{xx}}\right]} \tag{3.11}\]</span></span></p>
 <p><u><strong>Variance of the prediction error.</strong></u> To predict a new <span class="math inline">\(y_0\)</span> we look at the prediction error <span class="math inline">\(y_0-\hat y_0\)</span>. Its mean is <span class="math inline">\((\beta_0+\beta_1x_0)-(\beta_0+\beta_1x_0)=0\)</span>. The new observation is independent of the sample used to fit the line, so its error <span class="math inline">\(\varepsilon_0\)</span> is independent of <span class="math inline">\(\hat y_0\)</span> and the variances add:</p>
-<p><span class="math display">\[V(y_0-\hat y_0)=V(\varepsilon_0)+V(\hat y_0)=\sigma^2\left[1+\frac1n+\frac{(x_0-\bar x)^2}{S_{xx}}\right].\]</span></p>
-<p>The extra “1” is the natural plot-to-plot variability of a single observation. Again <span class="math inline">\((y_0-\hat y_0)/\sqrt{MS_{Res}[\cdots]}\sim t_{n-2}\)</span>, which gives the <strong>prediction interval</strong></p>
-<p><span id="eq-slr-pi"><span class="math display">\[\text{PI for }y_0:\ \hat y_0\pm t_{\alpha/2,n-2}\sqrt{MS_{Res}\left[1+\frac1n+\frac{(x_0-\bar x)^2}{S_{xx}}\right]} \tag{3.12}\]</span></span></p>
+<p><span class="math display">\[\begin{aligned}
+V(y_0-\hat y_0)&amp;=V(\varepsilon_0)+V(\hat y_0)\\
+&amp;=\sigma^2\left[1+\frac1n+\frac{(x_0-\bar x)^2}{S_{xx}}\right]
+\end{aligned}\]</span></p>
+<p>The extra “1” is the natural plot-to-plot variability of a single observation. Again <span class="math inline">\((y_0-\hat y_0)/\sqrt{MS_{Res}[\cdots]}\sim t_{n-2}\)</span>, which gives the <strong>prediction interval for a new observation</strong> <span class="math inline">\(y_0\)</span>:</p>
+<p><span id="eq-slr-pi"><span class="math display">\[\hat y_0\pm t_{\alpha/2,n-2}\sqrt{MS_{Res}\left[1+\frac1n+\frac{(x_0-\bar x)^2}{S_{xx}}\right]} \tag{3.12}\]</span></span></p>
 <p><a href="#fig-slr-twodist" class="quarto-xref">Figure&nbsp;<span>3.4</span></a> shows the difference. The estimated mean <span class="math inline">\(\hat y_0\)</span> varies only because the fitted line varies from sample to sample, so its distribution is narrow. A new observation has that uncertainty plus its own error, so its distribution is wide.</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
@@ -797,7 +853,7 @@ Figure&nbsp;3.4: Data of <a href="#exm-slr" class="quarto-xref">Example&nbsp;<sp
 <section id="simultaneous-confidence-band-for-the-whole-line" class="level3" data-number="3.5.7">
 <h3 data-number="3.5.7" class="anchored" data-anchor-id="simultaneous-confidence-band-for-the-whole-line"><span class="header-section-number">3.5.7</span> Simultaneous confidence band for the whole line</h3>
 <p>The interval <a href="#eq-slr-cimean" class="quarto-xref">Equation&nbsp;<span>3.11</span></a> is <strong>pointwise</strong>: it has 95% coverage at one chosen <span class="math inline">\(x_0\)</span>. If we draw it for every <span class="math inline">\(x_0\)</span> and claim that the <em>whole</em> true line lies inside the band, the joint confidence is less than 95%. The <strong>Working–Hotelling</strong> band gives 95% confidence for all <span class="math inline">\(x_0\)</span> at once by replacing the <span class="math inline">\(t\)</span> value with</p>
-<p><span id="eq-slr-wh"><span class="math display">\[W=\sqrt{2F_{\alpha,2,n-2}},\qquad \hat y_0\pm W\sqrt{MS_{Res}\left[\frac1n+\frac{(x_0-\bar x)^2}{S_{xx}}\right]}. \tag{3.13}\]</span></span></p>
+<p><span id="eq-slr-wh"><span class="math display">\[\hat y_0\pm W\sqrt{MS_{Res}\left[\frac1n+\frac{(x_0-\bar x)^2}{S_{xx}}\right]},\qquad W=\sqrt{2F_{\alpha,2,n-2}} \tag{3.13}\]</span></span></p>
 <p>The 2 is the number of parameters in the line. <span class="math inline">\(W\)</span> is always larger than <span class="math inline">\(t_{\alpha/2,n-2}\)</span>, so the simultaneous band is wider than the pointwise one (<a href="#fig-slr-width" class="quarto-xref">Figure&nbsp;<span>3.5</span></a>).</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
@@ -1014,7 +1070,10 @@ Table&nbsp;3.3: Nitrogen dose and rice grain yield
 <p><strong>Solution</strong></p>
 <p><u><strong>Step 1: summary quantities.</strong></u> From <a href="#tbl-slr-data" class="quarto-xref">Table&nbsp;<span>3.3</span></a>, <span class="math inline">\(n=10\)</span>, <span class="math inline">\(\bar x=90\)</span>, <span class="math inline">\(\bar y=4.390\)</span>, <span class="math inline">\(S_{xx}=33000\)</span>, <span class="math inline">\(S_{xy}=569.000\)</span> and <span class="math inline">\(S_{yy}=9.8490\)</span>.</p>
 <p><u><strong>Step 2: estimates.</strong></u> By <a href="#eq-slr-est" class="quarto-xref">Equation&nbsp;<span>3.3</span></a>,</p>
-<p><span class="math display">\[\hat\beta_1=\frac{569.000}{33000}=0.01724,\qquad \hat\beta_0=4.390-0.01724\times90=2.8382.\]</span></p>
+<p><span class="math display">\[\begin{aligned}
+\hat\beta_1&amp;=\frac{569.000}{33000}=0.01724\\
+\hat\beta_0&amp;=4.390-0.01724\times90=2.8382
+\end{aligned}\]</span></p>
 <p>The fitted line is <span class="math inline">\(\hat y=2.8382+0.01724x\)</span>: every additional kg of N raises yield by about 17.2 kg/ha within the range studied.</p>
 <p><u><strong>Step 3: ANOVA.</strong></u> <span class="math inline">\(SS_R=\hat\beta_1S_{xy}=0.01724\times569.000=9.8109\)</span>, <span class="math inline">\(SS_{Res}=9.8490-9.8109=0.0381\)</span>, <span class="math inline">\(MS_{Res}=0.0381/8=0.004758\)</span>.</p>
 <div id="tbl-slr-anovaex" class="bordered quarto-float quarto-figure quarto-figure-center anchored">
@@ -1062,23 +1121,40 @@ Table&nbsp;3.4: ANOVA for <a href="#exm-slr" class="quarto-xref">Example&nbsp;<s
 </div>
 <p><span class="math inline">\(F=2062.2\)</span> far exceeds <span class="math inline">\(F_{0.05}(1,8)=5.32\)</span>, so the regression is highly significant.</p>
 <p><u><strong>Step 4: <span class="math inline">\(t\)</span> test and interval for the slope.</strong></u></p>
-<p><span class="math display">\[SE(\hat\beta_1)=\sqrt{\frac{MS_{Res}}{S_{xx}}}=\sqrt{\frac{0.004758}{33000}}=0.000380,\qquad t=\frac{0.01724}{0.000380}=45.41.\]</span></p>
+<p><span class="math display">\[\begin{aligned}
+SE(\hat\beta_1)&amp;=\sqrt{\frac{MS_{Res}}{S_{xx}}}=\sqrt{\frac{0.004758}{33000}}=0.000380\\
+t&amp;=\frac{0.01724}{0.000380}=45.41
+\end{aligned}\]</span></p>
 <p><span class="math inline">\(t^2=2062.2=F\)</span>, as it should be. The table value is <span class="math inline">\(t_{0.025,8}=2.306\)</span>, so the margin of error is <span class="math inline">\(2.306\times0.000380=0.000876\)</span> and</p>
 <p><span class="math display">\[\beta_1:\ 0.01724\pm0.00088=(0.01637,\ 0.01812).\]</span></p>
 <p>We are 95% confident that each extra kg of N raises mean yield by between 16.4 and 18.1 kg/ha. The interval excludes 0, in agreement with the <span class="math inline">\(F\)</span> test.</p>
 <p><u><strong>Step 5: interval for the intercept.</strong></u></p>
-<p><span class="math display">\[SE(\hat\beta_0)=\sqrt{0.004758\left(\frac{1}{10}+\frac{90^2}{33000}\right)}=\sqrt{0.004758\times0.34545}=0.04054,\]</span></p>
-<p><span class="math display">\[\beta_0:\ 2.8382\pm2.306\times0.04054=2.8382\pm0.0935=(2.745,\ 2.932).\]</span></p>
+<p><span class="math display">\[\begin{aligned}
+SE(\hat\beta_0)&amp;=\sqrt{0.004758\left(\frac{1}{10}+\frac{90^2}{33000}\right)}\\
+&amp;=\sqrt{0.004758\times0.34545}=0.04054
+\end{aligned}\]</span></p>
+<p><span class="math display">\[\begin{aligned}
+\beta_0:\ &amp;2.8382\pm2.306\times0.04054\\
+&amp;=2.8382\pm0.0935=(2.745,\ 2.932)
+\end{aligned}\]</span></p>
 <p>Because the trial included a zero-N control, <span class="math inline">\(\beta_0\)</span> (the mean yield without nitrogen) is meaningful here.</p>
 <p><u><strong>Step 6: interval for <span class="math inline">\(\sigma^2\)</span>.</strong></u> With 8 df, <span class="math inline">\(\chi^2_{0.025,8}=17.535\)</span> and <span class="math inline">\(\chi^2_{0.975,8}=2.180\)</span>. By <a href="#eq-slr-cisigma" class="quarto-xref">Equation&nbsp;<span>3.10</span></a>,</p>
-<p><span class="math display">\[\frac{0.0381}{17.535}\le\sigma^2\le\frac{0.0381}{2.180}\quad\Longrightarrow\quad(0.00217,\ 0.01746),\]</span></p>
+<p><span class="math display">\[\frac{0.0381}{17.535}\le\sigma^2\le\frac{0.0381}{2.180},\quad\text{i.e. }(0.00217,\ 0.01746)\]</span></p>
 <p>so <span class="math inline">\(\sigma\)</span> lies between 0.047 and 0.132 t/ha. Note that <span class="math inline">\(MS_{Res}=0.00476\)</span> is not at the centre of the interval.</p>
 <p><u><strong>Step 7: joint (Bonferroni) intervals.</strong></u> For at least 95% joint confidence in both coefficients use <span class="math inline">\(t_{0.05/4,8}=t_{0.0125,8}=2.752\)</span>: <span class="math inline">\(\beta_1\in(0.01620,\ 0.01829)\)</span> and <span class="math inline">\(\beta_0\in(2.727,\ 2.950)\)</span>.</p>
 <p><u><strong>Step 8: mean response and prediction at <span class="math inline">\(x_0=100\)</span>.</strong></u> <span class="math inline">\(\hat y_0=2.8382+0.01724\times100=4.562\)</span> t/ha, and <span class="math inline">\((x_0-\bar x)^2/S_{xx}=(100-90)^2/33000=0.00303\)</span>.</p>
 <p><em>Mean yield of all plots at 100 kg N/ha</em> (<a href="#eq-slr-cimean" class="quarto-xref">Equation&nbsp;<span>3.11</span></a>):</p>
-<p><span class="math display">\[SE(\hat y_0)=\sqrt{0.004758\,(0.1+0.00303)}=0.02214,\qquad 4.562\pm2.306\times0.02214=4.562\pm0.051=(4.511,\ 4.613).\]</span></p>
+<p><span class="math display">\[\begin{aligned}
+SE(\hat y_0)&amp;=\sqrt{0.004758\,(0.1+0.00303)}=0.02214\\
+\text{CI}&amp;=4.562\pm2.306\times0.02214\\
+&amp;=4.562\pm0.051=(4.511,\ 4.613)
+\end{aligned}\]</span></p>
 <p><em>Yield of a single new plot at 100 kg N/ha</em> (<a href="#eq-slr-pi" class="quarto-xref">Equation&nbsp;<span>3.12</span></a>):</p>
-<p><span class="math display">\[SE(y_0-\hat y_0)=\sqrt{0.004758\,(1+0.1+0.00303)}=0.07244,\qquad 4.562\pm2.306\times0.07244=4.562\pm0.167=(4.395,\ 4.729).\]</span></p>
+<p><span class="math display">\[\begin{aligned}
+SE(y_0-\hat y_0)&amp;=\sqrt{0.004758\,(1+0.1+0.00303)}=0.07244\\
+\text{PI}&amp;=4.562\pm2.306\times0.07244\\
+&amp;=4.562\pm0.167=(4.395,\ 4.729)
+\end{aligned}\]</span></p>
 <p>The prediction interval is about 3.3 times as wide as the confidence interval: the average yield at 100 kg N is pinned down closely, but an individual plot can deviate from it by the usual plot-to-plot error. <a href="#tbl-slr-ciall" class="quarto-xref">Table&nbsp;<span>3.5</span></a> repeats the calculation at several doses; both intervals are narrowest at <span class="math inline">\(\bar x=90\)</span>.</p>
 <div class="cell" data-layout-align="center">
 <div id="tbl-slr-ciall" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-layout-align="center">
@@ -1168,7 +1244,10 @@ Table&nbsp;3.5: 95% intervals for <a href="#exm-slr" class="quarto-xref">Example
 <section id="the-two-regression-lines" class="level2" data-number="3.8">
 <h2 data-number="3.8" class="anchored" data-anchor-id="the-two-regression-lines"><span class="header-section-number">3.8</span> The two regression lines</h2>
 <p>When both variables are random (as in correlation analysis), one may regress <span class="math inline">\(y\)</span> on <span class="math inline">\(x\)</span> or <span class="math inline">\(x\)</span> on <span class="math inline">\(y\)</span>:</p>
-<p><span class="math display">\[y-\bar y=b_{yx}(x-\bar x),\quad b_{yx}=r\frac{s_y}{s_x};\qquad x-\bar x=b_{xy}(y-\bar y),\quad b_{xy}=r\frac{s_x}{s_y}.\]</span></p>
+<p><span class="math display">\[\begin{aligned}
+y-\bar y&amp;=b_{yx}(x-\bar x),\qquad b_{yx}=r\frac{s_y}{s_x}\\
+x-\bar x&amp;=b_{xy}(y-\bar y),\qquad b_{xy}=r\frac{s_x}{s_y}
+\end{aligned}\]</span></p>
 <p>Both lines pass through <span class="math inline">\((\bar x,\bar y)\)</span>, <span class="math inline">\(b_{yx}b_{xy}=r^2\)</span>, and the lines coincide only when <span class="math inline">\(r=\pm1\)</span>. The line of <span class="math inline">\(y\)</span> on <span class="math inline">\(x\)</span> is used to predict <span class="math inline">\(y\)</span> from <span class="math inline">\(x\)</span>; it is not the inverse of the line of <span class="math inline">\(x\)</span> on <span class="math inline">\(y\)</span>.</p>
 </section>
 <section id="r-practical" class="level2" data-number="3.9">
@@ -1526,12 +1605,18 @@ t=\frac{\hat\beta_1}{\sqrt{MS_{Res}/S_{xx}}}\sim t_{n-2}
 \]</span></p>
 <p>Confidence interval for <span class="math inline">\(\beta_1\)</span> and for <span class="math inline">\(\sigma^2\)</span>:</p>
 <p><span class="math display">\[
-\hat\beta_1\pm t_{\alpha/2,n-2}\sqrt{\frac{MS_{Res}}{S_{xx}}},\qquad \left(\frac{SS_{Res}}{\chi^2_{\alpha/2,n-2}},\ \frac{SS_{Res}}{\chi^2_{1-\alpha/2,n-2}}\right)
+\hat\beta_1\pm t_{\alpha/2,n-2}\sqrt{\frac{MS_{Res}}{S_{xx}}}
+\]</span></p>
+<p><span class="math display">\[
+\frac{SS_{Res}}{\chi^2_{\alpha/2,n-2}}\le\sigma^2\le\frac{SS_{Res}}{\chi^2_{1-\alpha/2,n-2}}
 \]</span></p>
 <p>Working–Hotelling band: replace <span class="math inline">\(t_{\alpha/2,n-2}\)</span> in the CI for the mean response by <span class="math inline">\(\sqrt{2F_{\alpha,2,n-2}}\)</span>.</p>
 <p>Confidence and prediction intervals at <span class="math inline">\(x_0\)</span>:</p>
 <p><span class="math display">\[
-\hat y_0\pm t_{\alpha/2,n-2}\sqrt{MS_{Res}\left[\frac1n+\frac{(x_0-\bar x)^2}{S_{xx}}\right]},\qquad \hat y_0\pm t_{\alpha/2,n-2}\sqrt{MS_{Res}\left[1+\frac1n+\frac{(x_0-\bar x)^2}{S_{xx}}\right]}
+\text{CI: }\hat y_0\pm t_{\alpha/2,n-2}\sqrt{MS_{Res}\left[\frac1n+\frac{(x_0-\bar x)^2}{S_{xx}}\right]}
+\]</span></p>
+<p><span class="math display">\[
+\text{PI: }\hat y_0\pm t_{\alpha/2,n-2}\sqrt{MS_{Res}\left[1+\frac1n+\frac{(x_0-\bar x)^2}{S_{xx}}\right]}
 \]</span></p>
 </section>
 <section id="quick-revision" class="level3 unnumbered">
