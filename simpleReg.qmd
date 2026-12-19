@@ -127,23 +127,59 @@ $$\begin{aligned}
 \sum c_i^2&=\frac{\sum(x_i-\bar x)^2}{S_{xx}^2}=\frac{1}{S_{xx}}
 \end{aligned}$$
 
-[**Mean and variance of $\hat\beta_1$.**]{.underline} Since $E(y_i)=\beta_0+\beta_1x_i$,
+[**Two rules for linear combinations.**]{.underline} The derivations below use only two facts about uncorrelated variables. Let $y_1,\ldots,y_n$ have $V(y_i)=\sigma^2$ and $Cov(y_i,y_j)=0$ for $i\neq j$, and let $a_i$ and $b_i$ be constants. Then
+
+**Rule 1** (variance of a linear combination):
 
 $$\begin{aligned}
-E(\hat\beta_1)&=\sum c_i(\beta_0+\beta_1x_i)\\
-&=\beta_0\underbrace{\sum c_i}_{0}+\beta_1\underbrace{\sum c_ix_i}_{1}=\beta_1
+V\Big(\sum a_iy_i\Big)&=\sum_i a_i^2V(y_i)+\sum_{i\neq j}a_ia_j\,Cov(y_i,y_j)\\
+&=\sigma^2\sum a_i^2
 \end{aligned}$$
 
-Because the $y_i$ are uncorrelated with common variance $\sigma^2$, the variance of a linear combination is the sum of squared weights times $\sigma^2$:
+**Rule 2** (covariance of two linear combinations):
+
+$$\begin{aligned}
+Cov\Big(\sum a_iy_i,\ \sum b_jy_j\Big)&=\sum_i\sum_j a_ib_j\,Cov(y_i,y_j)\\
+&=\sigma^2\sum a_ib_i
+\end{aligned}$$
+
+In both rules every term with $i\neq j$ vanishes because the observations are uncorrelated, and only the terms with $i=j$, where $Cov(y_i,y_i)=V(y_i)=\sigma^2$, remain.
+
+[**Mean of $\hat\beta_1$.**]{.underline} Taking expectations term by term and using $E(y_i)=\beta_0+\beta_1x_i$:
+
+$$\begin{aligned}
+E(\hat\beta_1)=E\Big(\sum c_iy_i\Big)&=\sum c_i\,E(y_i)=\sum c_i(\beta_0+\beta_1x_i)\\
+&=\beta_0\underbrace{\sum c_i}_{=\,0}+\beta_1\underbrace{\sum c_ix_i}_{=\,1}=\beta_1
+\end{aligned}$$
+
+[**Variance of $\hat\beta_1$.**]{.underline} The $c_i$ are constants because the $x_i$ are fixed, so Rule 1 applies with $a_i=c_i$:
+
+$$\begin{aligned}
+V(\hat\beta_1)=V\Big(\sum c_iy_i\Big)&=\sigma^2\sum c_i^2\\
+&=\sigma^2\sum\frac{(x_i-\bar x)^2}{S_{xx}^2}=\sigma^2\,\frac{S_{xx}}{S_{xx}^2}=\frac{\sigma^2}{S_{xx}}
+\end{aligned}$$
+
+Together these give
 
 $$E(\hat\beta_1)=\beta_1,\qquad V(\hat\beta_1)=\frac{\sigma^2}{S_{xx}}$$ {#eq-slr-varb1}
 
-[**A useful lemma: $\bar y$ and $\hat\beta_1$ are uncorrelated.**]{.underline}
+Note that the derivation needs only $V(y_i)=\sigma^2$ and $Cov(y_i,y_j)=0$; normality is not used.
+
+[**Lemma: $\bar y$ and $\hat\beta_1$ are uncorrelated.**]{.underline} Both are linear combinations of the same $y_i$:
 
 $$\begin{aligned}
-Cov(\bar y,\hat\beta_1)&=Cov\!\left(\sum\frac1n y_i,\ \sum c_iy_i\right)\\
-&=\frac{\sigma^2}{n}\sum c_i=0
+\bar y&=\sum a_iy_i,\qquad a_i=\frac1n\\
+\hat\beta_1&=\sum b_iy_i,\qquad b_i=c_i=\frac{x_i-\bar x}{S_{xx}}
 \end{aligned}$$
+
+By Rule 2,
+
+$$\begin{aligned}
+Cov(\bar y,\hat\beta_1)&=\sigma^2\sum a_ib_i=\sigma^2\sum\frac1n\cdot\frac{x_i-\bar x}{S_{xx}}\\
+&=\frac{\sigma^2}{nS_{xx}}\underbrace{\sum(x_i-\bar x)}_{=\,0}=0
+\end{aligned}$$
+
+The result rests entirely on deviations from the mean summing to zero. In words, $\bar y$ measures the *height* of the fitted line at its centre $\bar x$, while $\hat\beta_1$ measures its *tilt*; with the $x$ values centred at $\bar x$ the two carry separate pieces of information. This lemma simplifies every variance involving $\bar y$ and $\hat\beta_1$ together, because the covariance term drops out.
 
 [**Mean and variance of $\hat\beta_0$, and the covariance.**]{.underline} From $\hat\beta_0=\bar y-\hat\beta_1\bar x$:
 
@@ -151,6 +187,8 @@ $$\begin{aligned}
 E(\hat\beta_0)&=E(\bar y)-\bar x\,E(\hat\beta_1)\\
 &=(\beta_0+\beta_1\bar x)-\beta_1\bar x=\beta_0
 \end{aligned}$$
+
+Using $V(U-cW)=V(U)+c^2V(W)-2c\,Cov(U,W)$ with $U=\bar y$, $W=\hat\beta_1$, $c=\bar x$, and $V(\bar y)=\sigma^2/n$ (Rule 1 with $a_i=1/n$):
 
 $$\begin{aligned}
 V(\hat\beta_0)&=V(\bar y)+\bar x^2V(\hat\beta_1)-2\bar x\,Cov(\bar y,\hat\beta_1)\\
@@ -217,8 +255,8 @@ Two degrees of freedom are lost because two parameters were estimated; equivalen
 
 | Source | df | SS | MS | $E(MS)$ | $F$ |
 |:---|:---:|:---:|:---:|:---:|:---:|
-| Regression | 1 | $SS_R$ | $MS_R=SS_R$ | $\sigma^2+\beta_1^2S_{xx}$ | $MS_R/MS_{Res}$ |
-| Residual | $n-2$ | $SS_{Res}$ | $MS_{Res}=SS_{Res}/(n-2)$ | $\sigma^2$ | |
+| Regression | 1 | $SS_R$ | $SS_R$ | $\sigma^2+\beta_1^2S_{xx}$ | $\dfrac{MS_R}{MS_{Res}}$ |
+| Residual | $n-2$ | $SS_{Res}$ | $\dfrac{SS_{Res}}{n-2}$ | $\sigma^2$ | |
 | Total | $n-1$ | $SS_T$ | | | |
 
 Under $H_0:\beta_1=0$ and normal errors, $F\sim F_{1,n-2}$.
@@ -241,33 +279,58 @@ Assume now that $\varepsilon_i\sim N(0,\sigma^2)$ independently. Then:
     $$Cov(e_i,\hat\beta_1)=c_i\sigma^2-0-c_i\sigma^2=0.$$
     In the same way $Cov(e_i,\bar y)=0$. For jointly normal variables zero correlation means independence, so the residuals, and hence $SS_{Res}$, are independent of $\bar y$ and $\hat\beta_1$, and therefore of $\hat\beta_0$. The general proof in matrix form is given in @sec-inference.
 
-### From the normal distribution to the $t$ pivot
+### Standard deviation and standard error
 
-Standardizing $\hat\beta_1$ gives
+Two related quantities must be kept apart.
+
+-   The **standard deviation** of an estimator is the square root of its true variance, for example $SD(\hat\beta_1)=\sqrt{V(\hat\beta_1)}=\sigma/\sqrt{S_{xx}}$. It measures how much $\hat\beta_1$ would vary over repeated experiments, but it cannot be calculated because $\sigma$ is unknown.
+-   The **standard error** is the *estimate* of that standard deviation, obtained by replacing $\sigma^2$ by its unbiased estimate $MS_{Res}$: $SE(\hat\beta_1)=\sqrt{MS_{Res}/S_{xx}}$. It is computed from the data.
+
+So every standard error in this chapter comes from one recipe: take the variance already derived, replace $\sigma^2$ by $MS_{Res}$, and take the square root.
+
+: Standard errors in simple linear regression (each is the square root of the variance with $\sigma^2$ replaced by $MS_{Res}$) {#tbl-slr-se .bordered}
+
+| Estimator | Standard error |
+|:---|:---:|
+| Slope $\hat\beta_1$ | $\sqrt{\dfrac{MS_{Res}}{S_{xx}}}$ |
+| Intercept $\hat\beta_0$ | $\sqrt{MS_{Res}\left(\dfrac1n+\dfrac{\bar x^2}{S_{xx}}\right)}$ |
+| Mean response $\hat y_0$ | $\sqrt{MS_{Res}\left[\dfrac1n+\dfrac{(x_0-\bar x)^2}{S_{xx}}\right]}$ |
+| Prediction error $y_0-\hat y_0$ | $\sqrt{MS_{Res}\left[1+\dfrac1n+\dfrac{(x_0-\bar x)^2}{S_{xx}}\right]}$ |
+
+The last two rows are derived later in this section.
+
+### From the normal distribution to the $t$ distribution
+
+Standardizing $\hat\beta_1$ with its true standard deviation gives
 
 $$Z=\frac{\hat\beta_1-\beta_1}{\sigma/\sqrt{S_{xx}}}\sim N(0,1).$$
 
-$Z$ cannot be used directly because $\sigma$ is unknown. Replacing $\sigma^2$ by $MS_{Res}$ amounts to dividing $Z$ by $\sqrt{\chi^2_{n-2}/(n-2)}$:
+$Z$ cannot be used because $\sigma$ is unknown. Replace the standard deviation by the standard error:
 
-$$\begin{aligned}
-T&=\frac{Z}{\sqrt{\dfrac{SS_{Res}/\sigma^2}{n-2}}}
-=\frac{(\hat\beta_1-\beta_1)\big/(\sigma/\sqrt{S_{xx}})}{\sqrt{MS_{Res}}\big/\sigma}\\[1mm]
-&=\frac{\hat\beta_1-\beta_1}{\sqrt{MS_{Res}/S_{xx}}}
-\end{aligned}$$
+$$T=\frac{\hat\beta_1-\beta_1}{SE(\hat\beta_1)}=\frac{\hat\beta_1-\beta_1}{\sqrt{MS_{Res}/S_{xx}}}.$$
 
-The unknown $\sigma$ cancels. A standard normal divided by the square root of an independent $\chi^2$ over its degrees of freedom has Student's $t$ distribution, so
+To find the distribution of $T$, divide its numerator and denominator by $\sigma/\sqrt{S_{xx}}$:
 
-$$T=\frac{\hat\beta_1-\beta_1}{SE(\hat\beta_1)}\sim t_{n-2},\qquad SE(\hat\beta_1)=\sqrt{\frac{MS_{Res}}{S_{xx}}}.$$
+$$T=\frac{\dfrac{\hat\beta_1-\beta_1}{\sigma/\sqrt{S_{xx}}}}{\sqrt{\dfrac{MS_{Res}}{\sigma^2}}}
+=\frac{Z}{\sqrt{\dfrac{SS_{Res}/\sigma^2}{n-2}}}.$$
 
-$T$ is a **pivot**: it involves the unknown $\beta_1$, but its distribution ($t_{n-2}$) does not depend on any unknown quantity. The price of estimating $\sigma$ is that the normal distribution is replaced by the heavier-tailed $t$, so the intervals are a little wider. With large $n$ the two are almost the same.
+The numerator is $N(0,1)$; inside the square root, $SS_{Res}/\sigma^2\sim\chi^2_{n-2}$ divided by its degrees of freedom; and the two are independent (results 1–3 above). By definition, a standard normal divided by the square root of an independent $\chi^2$ variable over its degrees of freedom has Student's $t$ distribution. Hence
+
+$$T=\frac{\hat\beta_1-\beta_1}{SE(\hat\beta_1)}\sim t_{n-2}.$$
+
+Exactly the same argument, with the variance of @tbl-slr-se in place of $\sigma^2/S_{xx}$, gives
+
+$$\frac{\hat\beta_0-\beta_0}{SE(\hat\beta_0)}\sim t_{n-2},\qquad \frac{\hat y_0-E(y\mid x_0)}{SE(\hat y_0)}\sim t_{n-2}.$$
+
+Each ratio is a **pivot**: it contains the unknown parameter, but its distribution ($t_{n-2}$) contains nothing unknown. Using $SE$ instead of the true standard deviation costs something: the normal distribution is replaced by the heavier-tailed $t$, so the intervals are a little wider. The degrees of freedom are those of $MS_{Res}$, namely $n-2$.
 
 [**Test of the slope.**]{.underline} The usual question is whether $y$ depends on $x$ at all, $H_0:\beta_1=0$. Putting $\beta_1=0$ in $T$ gives
 
-$$t=\frac{\hat\beta_1}{SE(\hat\beta_1)}=\frac{\hat\beta_1}{\sqrt{MS_{Res}/S_{xx}}}\sim t_{n-2}\quad\text{when }H_0\text{ is true.}$$ {#eq-slr-tb1}
+$$t=\frac{\hat\beta_1}{SE(\hat\beta_1)}\sim t_{n-2}\quad\text{when }H_0\text{ is true.}$$ {#eq-slr-tb1}
 
 Reject $H_0$ at level $\alpha$ when $|t|>t_{\alpha/2,n-2}$. Squaring, $t^2=\hat\beta_1^2S_{xx}/MS_{Res}=SS_R/MS_{Res}=F$ of @tbl-slr-anova, so the $t$ test and the $F$ test are the same test.
 
-To test some other value, say an earlier study's slope of 0.02, simply subtract it in the numerator: $t=(\hat\beta_1-0.02)/SE(\hat\beta_1)$. The intercept is tested the same way with $t=\hat\beta_0/SE(\hat\beta_0)$.
+To test some other value, say an earlier study's slope of 0.02, subtract it in the numerator: $t=(\hat\beta_1-0.02)/SE(\hat\beta_1)$. The intercept is tested the same way with $t=\hat\beta_0/SE(\hat\beta_0)$.
 
 ### Confidence interval for the slope
 
@@ -276,7 +339,7 @@ To test some other value, say an earlier study's slope of 0.02, simply subtract 
 ```{r}
 #| echo: false
 #| label: fig-slr-tpivot
-#| fig-cap: "The $t_{8}$ distribution of the pivot $T$. The central 95% lies between $-t_{0.025,8}$ and $t_{0.025,8}$; each tail holds 2.5%."
+#| fig-cap: "The $t_{8}$ distribution of $T$. The central 95% lies between $-t_{0.025,8}$ and $t_{0.025,8}$; each tail holds 2.5%."
 #| fig-width: 6.5
 #| fig-height: 3.6
 par(mar = c(4, 1, 1, 1))
@@ -295,30 +358,23 @@ text(0, 0.15, "area = 0.95", font = 2)
 text(c(-3.6, 3.6), 0.04, "0.025", col = "firebrick")
 ```
 
-[**Derivation.**]{.underline} Since $T\sim t_{n-2}$,
+[**Derivation.**]{.underline} Write $t$ for $t_{\alpha/2,n-2}$ to keep the lines short. Since $T\sim t_{n-2}$,
 
-$$P\left(-t_{\alpha/2,n-2}\le\frac{\hat\beta_1-\beta_1}{SE(\hat\beta_1)}\le t_{\alpha/2,n-2}\right)=1-\alpha$$
+$$P\left(-t\le\frac{\hat\beta_1-\beta_1}{SE(\hat\beta_1)}\le t\right)=1-\alpha.$$
 
-Multiply each part of the inequality by $SE(\hat\beta_1)>0$:
+Multiply each part by $SE(\hat\beta_1)$, which is positive, so the inequalities keep their direction:
 
-$$P\left(-t\,SE(\hat\beta_1)\le\hat\beta_1-\beta_1\le t\,SE(\hat\beta_1)\right)=1-\alpha,$$
+$$P\left(-t\,SE(\hat\beta_1)\le\hat\beta_1-\beta_1\le t\,SE(\hat\beta_1)\right)=1-\alpha.$$
 
-writing $t$ for $t_{\alpha/2,n-2}$ to keep the lines short.
-
-Subtract $\hat\beta_1$ throughout and multiply by $-1$, which reverses both inequalities:
+Subtract $\hat\beta_1$ from each part and multiply by $-1$, which reverses both inequalities:
 
 $$P\left(\hat\beta_1-t\,SE(\hat\beta_1)\le\beta_1\le\hat\beta_1+t\,SE(\hat\beta_1)\right)=1-\alpha.$$
 
-Every interval in this chapter has the same simple form, **estimate $\pm\ t\times SE(\text{estimate})$**. The same steps applied to $\hat\beta_0$ give its interval. The $100(1-\alpha)\%$ confidence intervals are
+The event has not changed at any step, only been rewritten, so its probability stays $1-\alpha$. The same steps with the pivot for $\hat\beta_0$ give its interval. The $100(1-\alpha)\%$ confidence intervals are therefore
 
 $$\hat\beta_1\pm t_{\alpha/2,n-2}\,SE(\hat\beta_1),\qquad \hat\beta_0\pm t_{\alpha/2,n-2}\,SE(\hat\beta_0)$$ {#eq-slr-ci}
 
-with
-
-$$\begin{aligned}
-SE(\hat\beta_1)&=\sqrt{\frac{MS_{Res}}{S_{xx}}}\\
-SE(\hat\beta_0)&=\sqrt{MS_{Res}\left(\frac1n+\frac{\bar x^2}{S_{xx}}\right)}
-\end{aligned}$$
+with the standard errors of @tbl-slr-se. Every $t$-based interval in this chapter has this form, **estimate $\pm\,t_{\alpha/2,n-2}\times$ standard error**; only the standard error changes.
 
 [**What "95% confidence" means.**]{.underline} In the probability statement above it is the *end points* that are random, not $\beta_1$, which is a fixed unknown constant. If the experiment were repeated many times and an interval computed each time, about 95% of those intervals would contain the true $\beta_1$. @fig-slr-coverage shows this by simulation. Once the data are in hand and the interval is computed, it either contains $\beta_1$ or it does not; the 95% describes the reliability of the method, not a probability for one particular interval.
 
@@ -355,7 +411,7 @@ In this simulation `r ncov` of the 50 intervals (`r round(100*ncov/50)`%) contai
 
 [**Interval and test are two sides of one coin.**]{.underline} A hypothesised value of $\beta_1$ is rejected by the $t$ test at level $\alpha$ exactly when it lies outside the $100(1-\alpha)\%$ interval. The interval therefore contains every value of $\beta_1$ that the data cannot reject. An interval for $\beta_1$ that excludes 0 means a significant regression.
 
-[**What makes an interval narrow.**]{.underline} The half-width $t_{\alpha/2,n-2}\sqrt{MS_{Res}/S_{xx}}$ is small when (i) $n$ is large (smaller $t$ value, and a better estimate of $\sigma^2$), (ii) the scatter about the line is small ($MS_{Res}$), and (iii) the $x$ values are well spread ($S_{xx}$). Only the last is under the experimenter's full control at the design stage.
+[**What makes an interval narrow.**]{.underline} The half-width $t_{\alpha/2,n-2}\,SE(\hat\beta_1)=t_{\alpha/2,n-2}\sqrt{MS_{Res}/S_{xx}}$ is small when (i) $n$ is large (smaller $t$ value, and a better estimate of $\sigma^2$), (ii) the scatter about the line is small ($MS_{Res}$), and (iii) the $x$ values are well spread ($S_{xx}$). Only the last is under the experimenter's full control at the design stage.
 
 [**Interval for the intercept.**]{.underline} $\beta_0$ is the mean response at $x=0$. Its interval is useful only when $x=0$ is inside or near the range of the data, as with a zero-nitrogen control plot. Otherwise $\beta_0$ is an extrapolation with little practical meaning.
 
@@ -388,14 +444,14 @@ Both are estimated by the same number, $\hat y_0=\hat\beta_0+\hat\beta_1x_0$, bu
 
 $$\hat y_0=\bar y+\hat\beta_1(x_0-\bar x).$$
 
-This form is convenient because $\bar y$ and $\hat\beta_1$ are uncorrelated (the lemma above). Hence $E(\hat y_0)=\beta_0+\beta_1\bar x+\beta_1(x_0-\bar x)=\beta_0+\beta_1x_0$ and
+Its mean is $E(\hat y_0)=(\beta_0+\beta_1\bar x)+\beta_1(x_0-\bar x)=\beta_0+\beta_1x_0=E(y\mid x_0)$, so $\hat y_0$ is unbiased. For the variance, $x_0-\bar x$ is a constant and, by the lemma, $Cov(\bar y,\hat\beta_1)=0$, so the covariance term drops out:
 
 $$\begin{aligned}
-V(\hat y_0)&=V(\bar y)+(x_0-\bar x)^2V(\hat\beta_1)\\
-&=\sigma^2\left[\frac1n+\frac{(x_0-\bar x)^2}{S_{xx}}\right]
+V(\hat y_0)&=V(\bar y)+(x_0-\bar x)^2V(\hat\beta_1)+2(x_0-\bar x)\underbrace{Cov(\bar y,\hat\beta_1)}_{=\,0}\\
+&=\frac{\sigma^2}{n}+\frac{(x_0-\bar x)^2\sigma^2}{S_{xx}}=\sigma^2\left[\frac1n+\frac{(x_0-\bar x)^2}{S_{xx}}\right]
 \end{aligned}$$
 
-The first term is the uncertainty in the height of the line at $\bar x$; the second is the uncertainty in its slope, magnified by the distance from $\bar x$. Replacing $\sigma^2$ by $MS_{Res}$ and repeating the pivot argument, the **confidence interval for the mean response** $E(y\mid x_0)$ is
+The first term is the uncertainty in the height of the line at $\bar x$; the second is the uncertainty in its slope, magnified by the distance from $\bar x$. Replacing $\sigma^2$ by $MS_{Res}$ gives $SE(\hat y_0)$ (@tbl-slr-se). From the pivot $\{\hat y_0-E(y\mid x_0)\}/SE(\hat y_0)\sim t_{n-2}$ and the same three steps as for the slope, the **confidence interval for the mean response** $E(y\mid x_0)$ is
 
 $$\begin{aligned}
 \text{CI}&=\hat y_0\pm t_{\alpha/2,n-2}\,SE(\hat y_0)\\
@@ -409,7 +465,15 @@ V(y_0-\hat y_0)&=V(\varepsilon_0)+V(\hat y_0)\\
 &=\sigma^2\left[1+\frac1n+\frac{(x_0-\bar x)^2}{S_{xx}}\right]
 \end{aligned}$$
 
-The extra "1" is the natural plot-to-plot variability of a single observation. Write $SE(y_0-\hat y_0)$ for the square root of this variance with $\sigma^2$ replaced by $MS_{Res}$. Again $(y_0-\hat y_0)/SE(y_0-\hat y_0)\sim t_{n-2}$, which gives the **prediction interval for a new observation** $y_0$:
+The extra "1" is the natural plot-to-plot variability of a single observation. Replacing $\sigma^2$ by $MS_{Res}$ gives the standard error of prediction $SE(y_0-\hat y_0)$ (@tbl-slr-se), and by the same argument as before
+
+$$\frac{y_0-\hat y_0}{SE(y_0-\hat y_0)}\sim t_{n-2},$$
+
+so that
+
+$$P\big(\hat y_0-t\,SE(y_0-\hat y_0)\le y_0\le\hat y_0+t\,SE(y_0-\hat y_0)\big)=1-\alpha.$$
+
+Here both the target $y_0$ and the end points are random, which is why this is called a **prediction interval** rather than a confidence interval: it is an interval for a future observation, not for a parameter. The **prediction interval for a new observation** $y_0$ is
 
 $$\begin{aligned}
 \text{PI}&=\hat y_0\pm t_{\alpha/2,n-2}\,SE(y_0-\hat y_0)\\
@@ -477,16 +541,16 @@ legend("top", c("prediction", "Working-Hotelling", "pointwise CI"), lwd = 2, lty
        col = c("firebrick", "steelblue", "darkgreen"), bty = "n", cex = 0.8, ncol = 3)
 ```
 
-: Summary of interval estimates in simple linear regression {#tbl-slr-intervals .bordered}
+: Summary of interval estimates in simple linear regression (standard errors from @tbl-slr-se) {#tbl-slr-intervals .bordered}
 
-| Target | Estimate | $SE$ | Multiplier (in place of $t$) |
-|:---|:---:|:---:|:---:|
-| Slope $\beta_1$ | $\hat\beta_1$ | $\sqrt{MS_{Res}/S_{xx}}$ | $t_{\alpha/2,n-2}$ |
-| Intercept $\beta_0$ | $\hat\beta_0$ | $\sqrt{MS_{Res}(1/n+\bar x^2/S_{xx})}$ | $t_{\alpha/2,n-2}$ |
-| Mean response at $x_0$ | $\hat y_0$ | $\sqrt{MS_{Res}[1/n+(x_0-\bar x)^2/S_{xx}]}$ | $t_{\alpha/2,n-2}$ |
-| Whole line (simultaneous) | $\hat y_0$ | $SE(\hat y_0)$ as above | $\sqrt{2F_{\alpha}(2,n-2)}$ |
-| New observation at $x_0$ | $\hat y_0$ | $\sqrt{MS_{Res}[1+1/n+(x_0-\bar x)^2/S_{xx}]}$ | $t_{\alpha/2,n-2}$ |
-| $\sigma^2$ | $MS_{Res}$ | not of this form | $SS_{Res}/\chi^2_{\alpha/2,n-2}$ to $SS_{Res}/\chi^2_{1-\alpha/2,n-2}$ |
+| Target | $100(1-\alpha)\%$ interval |
+|:---|:---:|
+| Slope $\beta_1$ | $\hat\beta_1\pm t_{\alpha/2,n-2}\,SE(\hat\beta_1)$ |
+| Intercept $\beta_0$ | $\hat\beta_0\pm t_{\alpha/2,n-2}\,SE(\hat\beta_0)$ |
+| Mean response $E(y\mid x_0)$ | $\hat y_0\pm t_{\alpha/2,n-2}\,SE(\hat y_0)$ |
+| Whole line (simultaneous) | $\hat y_0\pm\sqrt{2F_{\alpha}(2,n-2)}\,SE(\hat y_0)$ |
+| New observation $y_0$ | $\hat y_0\pm t_{\alpha/2,n-2}\,SE(y_0-\hat y_0)$ |
+| Error variance $\sigma^2$ | $\left(\dfrac{SS_{Res}}{\chi^2_{\alpha/2,n-2}},\ \dfrac{SS_{Res}}{\chi^2_{1-\alpha/2,n-2}}\right)$ |
 
 ## Coefficient of determination
 
