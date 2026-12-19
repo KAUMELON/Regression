@@ -754,11 +754,13 @@ Figure&nbsp;3.2: The <span class="math inline">\(t_{8}\)</span> distribution of 
 <p>writing <span class="math inline">\(t\)</span> for <span class="math inline">\(t_{\alpha/2,n-2}\)</span> to keep the lines short.</p>
 <p>Subtract <span class="math inline">\(\hat\beta_1\)</span> throughout and multiply by <span class="math inline">\(-1\)</span>, which reverses both inequalities:</p>
 <p><span class="math display">\[P\left(\hat\beta_1-t\,SE(\hat\beta_1)\le\beta_1\le\hat\beta_1+t\,SE(\hat\beta_1)\right)=1-\alpha.\]</span></p>
-<p>The interval is <span class="math inline">\(\text{estimate}\pm(\text{table value})\times(\text{standard error})\)</span>. The same steps applied to <span class="math inline">\(\hat\beta_0\)</span> give its interval. The <span class="math inline">\(100(1-\alpha)\%\)</span> confidence intervals are</p>
-<p><span id="eq-slr-ci"><span class="math display">\[\begin{aligned}
-\beta_1&amp;:\ \hat\beta_1\pm t_{\alpha/2,n-2}\sqrt{\frac{MS_{Res}}{S_{xx}}}\\
-\beta_0&amp;:\ \hat\beta_0\pm t_{\alpha/2,n-2}\sqrt{MS_{Res}\left(\frac1n+\frac{\bar x^2}{S_{xx}}\right)}
-\end{aligned} \tag{3.9}\]</span></span></p>
+<p>Every interval in this chapter has the same simple form, <strong>estimate <span class="math inline">\(\pm\ t\times SE(\text{estimate})\)</span></strong>. The same steps applied to <span class="math inline">\(\hat\beta_0\)</span> give its interval. The <span class="math inline">\(100(1-\alpha)\%\)</span> confidence intervals are</p>
+<p><span id="eq-slr-ci"><span class="math display">\[\hat\beta_1\pm t_{\alpha/2,n-2}\,SE(\hat\beta_1),\qquad \hat\beta_0\pm t_{\alpha/2,n-2}\,SE(\hat\beta_0) \tag{3.9}\]</span></span></p>
+<p>with</p>
+<p><span class="math display">\[\begin{aligned}
+SE(\hat\beta_1)&amp;=\sqrt{\frac{MS_{Res}}{S_{xx}}}\\
+SE(\hat\beta_0)&amp;=\sqrt{MS_{Res}\left(\frac1n+\frac{\bar x^2}{S_{xx}}\right)}
+\end{aligned}\]</span></p>
 <p><u><strong>What “95% confidence” means.</strong></u> In the probability statement above it is the <em>end points</em> that are random, not <span class="math inline">\(\beta_1\)</span>, which is a fixed unknown constant. If the experiment were repeated many times and an interval computed each time, about 95% of those intervals would contain the true <span class="math inline">\(\beta_1\)</span>. <a href="#fig-slr-coverage" class="quarto-xref">Figure&nbsp;<span>3.3</span></a> shows this by simulation. Once the data are in hand and the interval is computed, it either contains <span class="math inline">\(\beta_1\)</span> or it does not; the 95% describes the reliability of the method, not a probability for one particular interval.</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
@@ -825,14 +827,20 @@ V(\hat y_0)&amp;=V(\bar y)+(x_0-\bar x)^2V(\hat\beta_1)\\
 &amp;=\sigma^2\left[\frac1n+\frac{(x_0-\bar x)^2}{S_{xx}}\right]
 \end{aligned}\]</span></p>
 <p>The first term is the uncertainty in the height of the line at <span class="math inline">\(\bar x\)</span>; the second is the uncertainty in its slope, magnified by the distance from <span class="math inline">\(\bar x\)</span>. Replacing <span class="math inline">\(\sigma^2\)</span> by <span class="math inline">\(MS_{Res}\)</span> and repeating the pivot argument, the <strong>confidence interval for the mean response</strong> <span class="math inline">\(E(y\mid x_0)\)</span> is</p>
-<p><span id="eq-slr-cimean"><span class="math display">\[\hat y_0\pm t_{\alpha/2,n-2}\sqrt{MS_{Res}\left[\frac1n+\frac{(x_0-\bar x)^2}{S_{xx}}\right]} \tag{3.11}\]</span></span></p>
+<p><span id="eq-slr-cimean"><span class="math display">\[\begin{aligned}
+\text{CI}&amp;=\hat y_0\pm t_{\alpha/2,n-2}\,SE(\hat y_0)\\
+SE(\hat y_0)&amp;=\sqrt{MS_{Res}\left[\frac1n+\frac{(x_0-\bar x)^2}{S_{xx}}\right]}
+\end{aligned} \tag{3.11}\]</span></span></p>
 <p><u><strong>Variance of the prediction error.</strong></u> To predict a new <span class="math inline">\(y_0\)</span> we look at the prediction error <span class="math inline">\(y_0-\hat y_0\)</span>. Its mean is <span class="math inline">\((\beta_0+\beta_1x_0)-(\beta_0+\beta_1x_0)=0\)</span>. The new observation is independent of the sample used to fit the line, so its error <span class="math inline">\(\varepsilon_0\)</span> is independent of <span class="math inline">\(\hat y_0\)</span> and the variances add:</p>
 <p><span class="math display">\[\begin{aligned}
 V(y_0-\hat y_0)&amp;=V(\varepsilon_0)+V(\hat y_0)\\
 &amp;=\sigma^2\left[1+\frac1n+\frac{(x_0-\bar x)^2}{S_{xx}}\right]
 \end{aligned}\]</span></p>
-<p>The extra “1” is the natural plot-to-plot variability of a single observation. Again <span class="math inline">\((y_0-\hat y_0)/\sqrt{MS_{Res}[\cdots]}\sim t_{n-2}\)</span>, which gives the <strong>prediction interval for a new observation</strong> <span class="math inline">\(y_0\)</span>:</p>
-<p><span id="eq-slr-pi"><span class="math display">\[\hat y_0\pm t_{\alpha/2,n-2}\sqrt{MS_{Res}\left[1+\frac1n+\frac{(x_0-\bar x)^2}{S_{xx}}\right]} \tag{3.12}\]</span></span></p>
+<p>The extra “1” is the natural plot-to-plot variability of a single observation. Write <span class="math inline">\(SE(y_0-\hat y_0)\)</span> for the square root of this variance with <span class="math inline">\(\sigma^2\)</span> replaced by <span class="math inline">\(MS_{Res}\)</span>. Again <span class="math inline">\((y_0-\hat y_0)/SE(y_0-\hat y_0)\sim t_{n-2}\)</span>, which gives the <strong>prediction interval for a new observation</strong> <span class="math inline">\(y_0\)</span>:</p>
+<p><span id="eq-slr-pi"><span class="math display">\[\begin{aligned}
+\text{PI}&amp;=\hat y_0\pm t_{\alpha/2,n-2}\,SE(y_0-\hat y_0)\\
+SE(y_0-\hat y_0)&amp;=\sqrt{MS_{Res}\left[1+\frac1n+\frac{(x_0-\bar x)^2}{S_{xx}}\right]}
+\end{aligned} \tag{3.12}\]</span></span></p>
 <p><a href="#fig-slr-twodist" class="quarto-xref">Figure&nbsp;<span>3.4</span></a> shows the difference. The estimated mean <span class="math inline">\(\hat y_0\)</span> varies only because the fitted line varies from sample to sample, so its distribution is narrow. A new observation has that uncertainty plus its own error, so its distribution is wide.</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
@@ -853,7 +861,7 @@ Figure&nbsp;3.4: Data of <a href="#exm-slr" class="quarto-xref">Example&nbsp;<sp
 <section id="simultaneous-confidence-band-for-the-whole-line" class="level3" data-number="3.5.7">
 <h3 data-number="3.5.7" class="anchored" data-anchor-id="simultaneous-confidence-band-for-the-whole-line"><span class="header-section-number">3.5.7</span> Simultaneous confidence band for the whole line</h3>
 <p>The interval <a href="#eq-slr-cimean" class="quarto-xref">Equation&nbsp;<span>3.11</span></a> is <strong>pointwise</strong>: it has 95% coverage at one chosen <span class="math inline">\(x_0\)</span>. If we draw it for every <span class="math inline">\(x_0\)</span> and claim that the <em>whole</em> true line lies inside the band, the joint confidence is less than 95%. The <strong>Working–Hotelling</strong> band gives 95% confidence for all <span class="math inline">\(x_0\)</span> at once by replacing the <span class="math inline">\(t\)</span> value with</p>
-<p><span id="eq-slr-wh"><span class="math display">\[\hat y_0\pm W\sqrt{MS_{Res}\left[\frac1n+\frac{(x_0-\bar x)^2}{S_{xx}}\right]},\qquad W=\sqrt{2F_{\alpha,2,n-2}} \tag{3.13}\]</span></span></p>
+<p><span id="eq-slr-wh"><span class="math display">\[\hat y_0\pm W\,SE(\hat y_0),\qquad W=\sqrt{2F_{\alpha}(2,n-2)} \tag{3.13}\]</span></span></p>
 <p>The 2 is the number of parameters in the line. <span class="math inline">\(W\)</span> is always larger than <span class="math inline">\(t_{\alpha/2,n-2}\)</span>, so the simultaneous band is wider than the pointwise one (<a href="#fig-slr-width" class="quarto-xref">Figure&nbsp;<span>3.5</span></a>).</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
@@ -886,8 +894,8 @@ Table&nbsp;3.2: Summary of interval estimates in simple linear regression
 <tr class="header">
 <th style="text-align: left;">Target</th>
 <th style="text-align: center;">Estimate</th>
-<th style="text-align: center;">Standard error (estimated)</th>
-<th style="text-align: center;">Table value</th>
+<th style="text-align: center;"><span class="math inline">\(SE\)</span></th>
+<th style="text-align: center;">Multiplier (in place of <span class="math inline">\(t\)</span>)</th>
 </tr>
 </thead>
 <tbody>
@@ -912,8 +920,8 @@ Table&nbsp;3.2: Summary of interval estimates in simple linear regression
 <tr class="even">
 <td style="text-align: left;">Whole line (simultaneous)</td>
 <td style="text-align: center;"><span class="math inline">\(\hat y_0\)</span></td>
-<td style="text-align: center;">as above</td>
-<td style="text-align: center;"><span class="math inline">\(\sqrt{2F_{\alpha,2,n-2}}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(SE(\hat y_0)\)</span> as above</td>
+<td style="text-align: center;"><span class="math inline">\(\sqrt{2F_{\alpha}(2,n-2)}\)</span></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">New observation at <span class="math inline">\(x_0\)</span></td>
@@ -924,8 +932,8 @@ Table&nbsp;3.2: Summary of interval estimates in simple linear regression
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(\sigma^2\)</span></td>
 <td style="text-align: center;"><span class="math inline">\(MS_{Res}\)</span></td>
-<td style="text-align: center;">—</td>
-<td style="text-align: center;"><span class="math inline">\(SS_{Res}/\chi^2_{\alpha/2}\)</span> to <span class="math inline">\(SS_{Res}/\chi^2_{1-\alpha/2}\)</span></td>
+<td style="text-align: center;">not of this form</td>
+<td style="text-align: center;"><span class="math inline">\(SS_{Res}/\chi^2_{\alpha/2,n-2}\)</span> to <span class="math inline">\(SS_{Res}/\chi^2_{1-\alpha/2,n-2}\)</span></td>
 </tr>
 </tbody>
 </table>
@@ -937,7 +945,7 @@ Table&nbsp;3.2: Summary of interval estimates in simple linear regression
 <section id="coefficient-of-determination" class="level2" data-number="3.6">
 <h2 data-number="3.6" class="anchored" data-anchor-id="coefficient-of-determination"><span class="header-section-number">3.6</span> Coefficient of determination</h2>
 <p><span id="eq-slr-r2"><span class="math display">\[R^2=\frac{SS_R}{SS_T}=1-\frac{SS_{Res}}{SS_T} \tag{3.14}\]</span></span></p>
-<p>is the proportion of the variation in <span class="math inline">\(y\)</span> explained by the regression. In simple linear regression <span class="math inline">\(R^2=r_{xy}^2\)</span>, because <span class="math inline">\(SS_R/SS_T=\hat\beta_1S_{xy}/S_{yy}=S_{xy}^2/(S_{xx}S_{yy})=r_{xy}^2\)</span>.</p>
+<p>is the proportion of the variation in <span class="math inline">\(y\)</span> explained by the regression. In simple linear regression <span class="math inline">\(R^2=r^2\)</span>, where <span class="math inline">\(r\)</span> is the correlation coefficient between <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span>, because <span class="math inline">\(SS_R/SS_T=\hat\beta_1S_{xy}/S_{yy}=S_{xy}^2/(S_{xx}S_{yy})=r^2\)</span>.</p>
 <div id="exm-slr" class="theorem example">
 <p><span class="theorem-title"><strong>Example 3.1</strong></span> Rice grain yield (t/ha) at ten nitrogen doses (kg/ha) is given in <a href="#tbl-slr-data" class="quarto-xref">Table&nbsp;<span>3.3</span></a> (<code>csv/nitrogen.csv</code>). Fit a simple linear regression, test its significance, obtain 95% confidence intervals for the coefficients and for <span class="math inline">\(\sigma^2\)</span>, and estimate the mean yield and predict the yield of a new plot at 100 kg N/ha.</p>
 <div class="cell" data-layout-align="center">
@@ -1125,8 +1133,11 @@ Table&nbsp;3.4: ANOVA for <a href="#exm-slr" class="quarto-xref">Example&nbsp;<s
 SE(\hat\beta_1)&amp;=\sqrt{\frac{MS_{Res}}{S_{xx}}}=\sqrt{\frac{0.004758}{33000}}=0.000380\\
 t&amp;=\frac{0.01724}{0.000380}=45.41
 \end{aligned}\]</span></p>
-<p><span class="math inline">\(t^2=2062.2=F\)</span>, as it should be. The table value is <span class="math inline">\(t_{0.025,8}=2.306\)</span>, so the margin of error is <span class="math inline">\(2.306\times0.000380=0.000876\)</span> and</p>
-<p><span class="math display">\[\beta_1:\ 0.01724\pm0.00088=(0.01637,\ 0.01812).\]</span></p>
+<p><span class="math inline">\(t^2=2062.2=F\)</span>, as it should be. The table value is <span class="math inline">\(t_{0.025,8}=2.306\)</span>. Using <span class="math inline">\(\hat\beta_1\pm t\,SE(\hat\beta_1)\)</span>:</p>
+<p><span class="math display">\[\begin{aligned}
+\beta_1:\ &amp;0.01724\pm2.306\times0.000380\\
+&amp;=0.01724\pm0.00088=(0.01637,\ 0.01812)
+\end{aligned}\]</span></p>
 <p>We are 95% confident that each extra kg of N raises mean yield by between 16.4 and 18.1 kg/ha. The interval excludes 0, in agreement with the <span class="math inline">\(F\)</span> test.</p>
 <p><u><strong>Step 5: interval for the intercept.</strong></u></p>
 <p><span class="math display">\[\begin{aligned}
@@ -1231,7 +1242,7 @@ Table&nbsp;3.5: 95% intervals for <a href="#exm-slr" class="quarto-xref">Example
 </figure>
 </div>
 </div>
-<p>For the Working–Hotelling column, <span class="math inline">\(W=\sqrt{2F_{0.05,2,8}}=\sqrt{2\times4.459}=2.986\)</span>, larger than <span class="math inline">\(t_{0.025,8}=2.306\)</span>.</p>
+<p>For the Working–Hotelling column, <span class="math inline">\(W=\sqrt{2F_{0.05}(2,8)}=\sqrt{2\times4.459}=2.986\)</span>, larger than <span class="math inline">\(t_{0.025,8}=2.306\)</span>.</p>
 <p><u><strong>Step 9: <span class="math inline">\(R^2\)</span>.</strong></u> <span class="math inline">\(R^2=9.8109/9.8490=0.9961\)</span>: nitrogen explains 99.6% of the variation in yield.</p>
 </div>
 </section>
@@ -1599,24 +1610,30 @@ SS_T=SS_R+SS_{Res},\qquad SS_R=\hat\beta_1S_{xy}
 <p><span class="math display">\[
 MS_{Res}=\frac{SS_{Res}}{n-2}
 \]</span></p>
-<p>Test of slope:</p>
+<p>Standard errors and test of slope:</p>
 <p><span class="math display">\[
-t=\frac{\hat\beta_1}{\sqrt{MS_{Res}/S_{xx}}}\sim t_{n-2}
+SE(\hat\beta_1)=\sqrt{\frac{MS_{Res}}{S_{xx}}},\qquad t=\frac{\hat\beta_1}{SE(\hat\beta_1)}\sim t_{n-2}
 \]</span></p>
 <p>Confidence interval for <span class="math inline">\(\beta_1\)</span> and for <span class="math inline">\(\sigma^2\)</span>:</p>
 <p><span class="math display">\[
-\hat\beta_1\pm t_{\alpha/2,n-2}\sqrt{\frac{MS_{Res}}{S_{xx}}}
+\hat\beta_1\pm t_{\alpha/2,n-2}\,SE(\hat\beta_1),\qquad \hat\beta_0\pm t_{\alpha/2,n-2}\,SE(\hat\beta_0)
 \]</span></p>
 <p><span class="math display">\[
 \frac{SS_{Res}}{\chi^2_{\alpha/2,n-2}}\le\sigma^2\le\frac{SS_{Res}}{\chi^2_{1-\alpha/2,n-2}}
 \]</span></p>
-<p>Working–Hotelling band: replace <span class="math inline">\(t_{\alpha/2,n-2}\)</span> in the CI for the mean response by <span class="math inline">\(\sqrt{2F_{\alpha,2,n-2}}\)</span>.</p>
+<p>Working–Hotelling band: <span class="math inline">\(\hat y_0\pm\sqrt{2F_{\alpha}(2,n-2)}\,SE(\hat y_0)\)</span>.</p>
 <p>Confidence and prediction intervals at <span class="math inline">\(x_0\)</span>:</p>
 <p><span class="math display">\[
-\text{CI: }\hat y_0\pm t_{\alpha/2,n-2}\sqrt{MS_{Res}\left[\frac1n+\frac{(x_0-\bar x)^2}{S_{xx}}\right]}
+\begin{aligned}
+\text{CI}&amp;=\hat y_0\pm t_{\alpha/2,n-2}\,SE(\hat y_0)\\
+SE(\hat y_0)&amp;=\sqrt{MS_{Res}\left[\frac1n+\frac{(x_0-\bar x)^2}{S_{xx}}\right]}
+\end{aligned}
 \]</span></p>
 <p><span class="math display">\[
-\text{PI: }\hat y_0\pm t_{\alpha/2,n-2}\sqrt{MS_{Res}\left[1+\frac1n+\frac{(x_0-\bar x)^2}{S_{xx}}\right]}
+\begin{aligned}
+\text{PI}&amp;=\hat y_0\pm t_{\alpha/2,n-2}\,SE(y_0-\hat y_0)\\
+SE(y_0-\hat y_0)&amp;=\sqrt{MS_{Res}\left[1+\frac1n+\frac{(x_0-\bar x)^2}{S_{xx}}\right]}
+\end{aligned}
 \]</span></p>
 </section>
 <section id="quick-revision" class="level3 unnumbered">
@@ -1636,7 +1653,7 @@ t=\frac{\hat\beta_1}{\sqrt{MS_{Res}/S_{xx}}}\sim t_{n-2}
 <section id="answers-to-fill-in-the-blanks" class="level3 unnumbered">
 <h3 class="unnumbered anchored" data-anchor-id="answers-to-fill-in-the-blanks">Answers to fill in the blanks</h3>
 <div class="answer-key">
-<p><code>1.</code> <span class="math inline">\(S_{xy}/S_{xx}\)</span> <code>2.</code> <span class="math inline">\((\bar x,\bar y)\)</span> <code>3.</code> Zero <code>4.</code> <span class="math inline">\(\sigma^2/S_{xx}\)</span> <code>5.</code> <span class="math inline">\(n-2\)</span> <code>6.</code> <span class="math inline">\(t\)</span> <code>7.</code> Wider <code>8.</code> <span class="math inline">\(\bar x\)</span> <code>9.</code> <span class="math inline">\(r_{xy}\)</span> <code>10.</code> <span class="math inline">\(\sum x_iy_i/\sum x_i^2\)</span></p>
+<p><code>1.</code> <span class="math inline">\(S_{xy}/S_{xx}\)</span> <code>2.</code> <span class="math inline">\((\bar x,\bar y)\)</span> <code>3.</code> Zero <code>4.</code> <span class="math inline">\(\sigma^2/S_{xx}\)</span> <code>5.</code> <span class="math inline">\(n-2\)</span> <code>6.</code> <span class="math inline">\(t\)</span> <code>7.</code> Wider <code>8.</code> <span class="math inline">\(\bar x\)</span> <code>9.</code> <span class="math inline">\(r\)</span> (the correlation coefficient) <code>10.</code> <span class="math inline">\(\sum x_iy_i/\sum x_i^2\)</span></p>
 </div>
 </section>
 <section id="solutions-to-numerical-and-conceptual-questions" class="level3 unnumbered">
@@ -1649,7 +1666,7 @@ t=\frac{\hat\beta_1}{\sqrt{MS_{Res}/S_{xx}}}\sim t_{n-2}
 <li><p><span class="math inline">\(\hat y_0=24\)</span>; by <a href="#eq-slr-cimean" class="quarto-xref">Equation&nbsp;<span>3.11</span></a>, <span class="math inline">\(24\pm2.447\sqrt{5.333(0.125+4/42)}=24\pm2.652\)</span>, i.e.&nbsp;<span class="math inline">\((21.35,\ 26.65)\)</span>.</p></li>
 <li><p>By <a href="#eq-slr-pi" class="quarto-xref">Equation&nbsp;<span>3.12</span></a>, <span class="math inline">\(24\pm2.447\sqrt{5.333(1.125+4/42)}=24\pm6.242\)</span>, i.e.&nbsp;<span class="math inline">\((17.76,\ 30.24)\)</span>.</p></li>
 <li><p><span class="math inline">\(b_{yx}=0.8(5/2)=2.0\)</span>, <span class="math inline">\(b_{xy}=0.8(2/5)=0.32\)</span>.</p></li>
-<li><p><span class="math inline">\(F=t^2=17.64\)</span> with (1, 10) df.</p></li>
+<li><p><span class="math inline">\(F=t^2=4.2^2=17.64\)</span>, compared with <span class="math inline">\(F_{0.05}(1,10)\)</span>.</p></li>
 <li><p>Two parameters (<span class="math inline">\(\beta_0,\beta_1\)</span>) are estimated, imposing two linear constraints (<span class="math inline">\(\sum e_i=0\)</span>, <span class="math inline">\(\sum x_ie_i=0\)</span>) on the residuals.</p></li>
 <li><p>No.&nbsp;<span class="math inline">\(S_{xx}=0\)</span>, so <span class="math inline">\(\hat\beta_1=S_{xy}/S_{xx}\)</span> is undefined; the <span class="math inline">\(\mathbf X\)</span> matrix is not of full rank.</p></li>
 </ol>

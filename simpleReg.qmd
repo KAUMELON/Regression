@@ -309,12 +309,16 @@ Subtract $\hat\beta_1$ throughout and multiply by $-1$, which reverses both ineq
 
 $$P\left(\hat\beta_1-t\,SE(\hat\beta_1)\le\beta_1\le\hat\beta_1+t\,SE(\hat\beta_1)\right)=1-\alpha.$$
 
-The interval is $\text{estimate}\pm(\text{table value})\times(\text{standard error})$. The same steps applied to $\hat\beta_0$ give its interval. The $100(1-\alpha)\%$ confidence intervals are
+Every interval in this chapter has the same simple form, **estimate $\pm\ t\times SE(\text{estimate})$**. The same steps applied to $\hat\beta_0$ give its interval. The $100(1-\alpha)\%$ confidence intervals are
+
+$$\hat\beta_1\pm t_{\alpha/2,n-2}\,SE(\hat\beta_1),\qquad \hat\beta_0\pm t_{\alpha/2,n-2}\,SE(\hat\beta_0)$$ {#eq-slr-ci}
+
+with
 
 $$\begin{aligned}
-\beta_1&:\ \hat\beta_1\pm t_{\alpha/2,n-2}\sqrt{\frac{MS_{Res}}{S_{xx}}}\\
-\beta_0&:\ \hat\beta_0\pm t_{\alpha/2,n-2}\sqrt{MS_{Res}\left(\frac1n+\frac{\bar x^2}{S_{xx}}\right)}
-\end{aligned}$$ {#eq-slr-ci}
+SE(\hat\beta_1)&=\sqrt{\frac{MS_{Res}}{S_{xx}}}\\
+SE(\hat\beta_0)&=\sqrt{MS_{Res}\left(\frac1n+\frac{\bar x^2}{S_{xx}}\right)}
+\end{aligned}$$
 
 [**What "95% confidence" means.**]{.underline} In the probability statement above it is the *end points* that are random, not $\beta_1$, which is a fixed unknown constant. If the experiment were repeated many times and an interval computed each time, about 95% of those intervals would contain the true $\beta_1$. @fig-slr-coverage shows this by simulation. Once the data are in hand and the interval is computed, it either contains $\beta_1$ or it does not; the 95% describes the reliability of the method, not a probability for one particular interval.
 
@@ -393,7 +397,10 @@ V(\hat y_0)&=V(\bar y)+(x_0-\bar x)^2V(\hat\beta_1)\\
 
 The first term is the uncertainty in the height of the line at $\bar x$; the second is the uncertainty in its slope, magnified by the distance from $\bar x$. Replacing $\sigma^2$ by $MS_{Res}$ and repeating the pivot argument, the **confidence interval for the mean response** $E(y\mid x_0)$ is
 
-$$\hat y_0\pm t_{\alpha/2,n-2}\sqrt{MS_{Res}\left[\frac1n+\frac{(x_0-\bar x)^2}{S_{xx}}\right]}$$ {#eq-slr-cimean}
+$$\begin{aligned}
+\text{CI}&=\hat y_0\pm t_{\alpha/2,n-2}\,SE(\hat y_0)\\
+SE(\hat y_0)&=\sqrt{MS_{Res}\left[\frac1n+\frac{(x_0-\bar x)^2}{S_{xx}}\right]}
+\end{aligned}$$ {#eq-slr-cimean}
 
 [**Variance of the prediction error.**]{.underline} To predict a new $y_0$ we look at the prediction error $y_0-\hat y_0$. Its mean is $(\beta_0+\beta_1x_0)-(\beta_0+\beta_1x_0)=0$. The new observation is independent of the sample used to fit the line, so its error $\varepsilon_0$ is independent of $\hat y_0$ and the variances add:
 
@@ -402,9 +409,12 @@ V(y_0-\hat y_0)&=V(\varepsilon_0)+V(\hat y_0)\\
 &=\sigma^2\left[1+\frac1n+\frac{(x_0-\bar x)^2}{S_{xx}}\right]
 \end{aligned}$$
 
-The extra "1" is the natural plot-to-plot variability of a single observation. Again $(y_0-\hat y_0)/\sqrt{MS_{Res}[\cdots]}\sim t_{n-2}$, which gives the **prediction interval for a new observation** $y_0$:
+The extra "1" is the natural plot-to-plot variability of a single observation. Write $SE(y_0-\hat y_0)$ for the square root of this variance with $\sigma^2$ replaced by $MS_{Res}$. Again $(y_0-\hat y_0)/SE(y_0-\hat y_0)\sim t_{n-2}$, which gives the **prediction interval for a new observation** $y_0$:
 
-$$\hat y_0\pm t_{\alpha/2,n-2}\sqrt{MS_{Res}\left[1+\frac1n+\frac{(x_0-\bar x)^2}{S_{xx}}\right]}$$ {#eq-slr-pi}
+$$\begin{aligned}
+\text{PI}&=\hat y_0\pm t_{\alpha/2,n-2}\,SE(y_0-\hat y_0)\\
+SE(y_0-\hat y_0)&=\sqrt{MS_{Res}\left[1+\frac1n+\frac{(x_0-\bar x)^2}{S_{xx}}\right]}
+\end{aligned}$$ {#eq-slr-pi}
 
 @fig-slr-twodist shows the difference. The estimated mean $\hat y_0$ varies only because the fitted line varies from sample to sample, so its distribution is narrow. A new observation has that uncertainty plus its own error, so its distribution is wide.
 
@@ -437,7 +447,7 @@ legend("topleft", c("mean response (CI)", "new observation (PI)"), col = c("dark
 
 The interval @eq-slr-cimean is **pointwise**: it has 95% coverage at one chosen $x_0$. If we draw it for every $x_0$ and claim that the *whole* true line lies inside the band, the joint confidence is less than 95%. The **Working–Hotelling** band gives 95% confidence for all $x_0$ at once by replacing the $t$ value with
 
-$$\hat y_0\pm W\sqrt{MS_{Res}\left[\frac1n+\frac{(x_0-\bar x)^2}{S_{xx}}\right]},\qquad W=\sqrt{2F_{\alpha,2,n-2}}$$ {#eq-slr-wh}
+$$\hat y_0\pm W\,SE(\hat y_0),\qquad W=\sqrt{2F_{\alpha}(2,n-2)}$$ {#eq-slr-wh}
 
 The 2 is the number of parameters in the line. $W$ is always larger than $t_{\alpha/2,n-2}$, so the simultaneous band is wider than the pointwise one (@fig-slr-width).
 
@@ -469,20 +479,20 @@ legend("top", c("prediction", "Working-Hotelling", "pointwise CI"), lwd = 2, lty
 
 : Summary of interval estimates in simple linear regression {#tbl-slr-intervals .bordered}
 
-| Target | Estimate | Standard error (estimated) | Table value |
+| Target | Estimate | $SE$ | Multiplier (in place of $t$) |
 |:---|:---:|:---:|:---:|
 | Slope $\beta_1$ | $\hat\beta_1$ | $\sqrt{MS_{Res}/S_{xx}}$ | $t_{\alpha/2,n-2}$ |
 | Intercept $\beta_0$ | $\hat\beta_0$ | $\sqrt{MS_{Res}(1/n+\bar x^2/S_{xx})}$ | $t_{\alpha/2,n-2}$ |
 | Mean response at $x_0$ | $\hat y_0$ | $\sqrt{MS_{Res}[1/n+(x_0-\bar x)^2/S_{xx}]}$ | $t_{\alpha/2,n-2}$ |
-| Whole line (simultaneous) | $\hat y_0$ | as above | $\sqrt{2F_{\alpha,2,n-2}}$ |
+| Whole line (simultaneous) | $\hat y_0$ | $SE(\hat y_0)$ as above | $\sqrt{2F_{\alpha}(2,n-2)}$ |
 | New observation at $x_0$ | $\hat y_0$ | $\sqrt{MS_{Res}[1+1/n+(x_0-\bar x)^2/S_{xx}]}$ | $t_{\alpha/2,n-2}$ |
-| $\sigma^2$ | $MS_{Res}$ | — | $SS_{Res}/\chi^2_{\alpha/2}$ to $SS_{Res}/\chi^2_{1-\alpha/2}$ |
+| $\sigma^2$ | $MS_{Res}$ | not of this form | $SS_{Res}/\chi^2_{\alpha/2,n-2}$ to $SS_{Res}/\chi^2_{1-\alpha/2,n-2}$ |
 
 ## Coefficient of determination
 
 $$R^2=\frac{SS_R}{SS_T}=1-\frac{SS_{Res}}{SS_T}$$ {#eq-slr-r2}
 
-is the proportion of the variation in $y$ explained by the regression. In simple linear regression $R^2=r_{xy}^2$, because $SS_R/SS_T=\hat\beta_1S_{xy}/S_{yy}=S_{xy}^2/(S_{xx}S_{yy})=r_{xy}^2$.
+is the proportion of the variation in $y$ explained by the regression. In simple linear regression $R^2=r^2$, where $r$ is the correlation coefficient between $x$ and $y$, because $SS_R/SS_T=\hat\beta_1S_{xy}/S_{yy}=S_{xy}^2/(S_{xx}S_{yy})=r^2$.
 
 ::: {#exm-slr}
 Rice grain yield (t/ha) at ten nitrogen doses (kg/ha) is given in @tbl-slr-data (`csv/nitrogen.csv`). Fit a simple linear regression, test its significance, obtain 95% confidence intervals for the coefficients and for $\sigma^2$, and estimate the mean yield and predict the yield of a new plot at 100 kg N/ha.
@@ -531,9 +541,12 @@ SE(\hat\beta_1)&=\sqrt{\frac{MS_{Res}}{S_{xx}}}=\sqrt{\frac{`r f3(MSE,6)`}{`r f3
 t&=\frac{`r f3(b1,5)`}{`r f3(se1,6)`}=`r f3(b1/se1,2)`
 \end{aligned}$$
 
-$t^2=`r f3((b1/se1)^2,1)`=F$, as it should be. The table value is $t_{0.025,8}=`r f3(tc)`$, so the margin of error is $`r f3(tc)`\times`r f3(se1,6)`=`r f3(tc*se1,6)`$ and
+$t^2=`r f3((b1/se1)^2,1)`=F$, as it should be. The table value is $t_{0.025,8}=`r f3(tc)`$. Using $\hat\beta_1\pm t\,SE(\hat\beta_1)$:
 
-$$\beta_1:\ `r f3(b1,5)`\pm`r f3(tc*se1,5)`=(`r f3(b1-tc*se1,5)`,\ `r f3(b1+tc*se1,5)`).$$
+$$\begin{aligned}
+\beta_1:\ &`r f3(b1,5)`\pm`r f3(tc)`\times`r f3(se1,6)`\\
+&=`r f3(b1,5)`\pm`r f3(tc*se1,5)`=(`r f3(b1-tc*se1,5)`,\ `r f3(b1+tc*se1,5)`)
+\end{aligned}$$
 
 We are 95% confident that each extra kg of N raises mean yield by between `r f3(1000*(b1-tc*se1),1)` and `r f3(1000*(b1+tc*se1),1)` kg/ha. The interval excludes 0, in agreement with the $F$ test.
 
@@ -595,7 +608,7 @@ kable(data.frame(`$x_0$` = xx0, `$\\hat y_0$` = f3(yh0),
                  check.names = FALSE), align = "c", escape = FALSE)
 ```
 
-For the Working–Hotelling column, $W=\sqrt{2F_{0.05,2,8}}=\sqrt{2\times`r f3(Fwh)`}=`r f3(wh)`$, larger than $t_{0.025,8}=`r f3(tc)`$.
+For the Working–Hotelling column, $W=\sqrt{2F_{0.05}(2,8)}=\sqrt{2\times`r f3(Fwh)`}=`r f3(wh)`$, larger than $t_{0.025,8}=`r f3(tc)`$.
 
 [**Step 9: $R^2$.**]{.underline} $R^2=`r f3(SSR,4)`/`r f3(Syy,4)`=`r f3(SSR/Syy,4)`$: nitrogen explains `r f3(100*SSR/Syy,1)`% of the variation in yield.
 :::
@@ -830,32 +843,38 @@ $$
 MS_{Res}=\frac{SS_{Res}}{n-2}
 $$
 
-Test of slope:
+Standard errors and test of slope:
 
 $$
-t=\frac{\hat\beta_1}{\sqrt{MS_{Res}/S_{xx}}}\sim t_{n-2}
+SE(\hat\beta_1)=\sqrt{\frac{MS_{Res}}{S_{xx}}},\qquad t=\frac{\hat\beta_1}{SE(\hat\beta_1)}\sim t_{n-2}
 $$
 
 Confidence interval for $\beta_1$ and for $\sigma^2$:
 
 $$
-\hat\beta_1\pm t_{\alpha/2,n-2}\sqrt{\frac{MS_{Res}}{S_{xx}}}
+\hat\beta_1\pm t_{\alpha/2,n-2}\,SE(\hat\beta_1),\qquad \hat\beta_0\pm t_{\alpha/2,n-2}\,SE(\hat\beta_0)
 $$
 
 $$
 \frac{SS_{Res}}{\chi^2_{\alpha/2,n-2}}\le\sigma^2\le\frac{SS_{Res}}{\chi^2_{1-\alpha/2,n-2}}
 $$
 
-Working–Hotelling band: replace $t_{\alpha/2,n-2}$ in the CI for the mean response by $\sqrt{2F_{\alpha,2,n-2}}$.
+Working–Hotelling band: $\hat y_0\pm\sqrt{2F_{\alpha}(2,n-2)}\,SE(\hat y_0)$.
 
 Confidence and prediction intervals at $x_0$:
 
 $$
-\text{CI: }\hat y_0\pm t_{\alpha/2,n-2}\sqrt{MS_{Res}\left[\frac1n+\frac{(x_0-\bar x)^2}{S_{xx}}\right]}
+\begin{aligned}
+\text{CI}&=\hat y_0\pm t_{\alpha/2,n-2}\,SE(\hat y_0)\\
+SE(\hat y_0)&=\sqrt{MS_{Res}\left[\frac1n+\frac{(x_0-\bar x)^2}{S_{xx}}\right]}
+\end{aligned}
 $$
 
 $$
-\text{PI: }\hat y_0\pm t_{\alpha/2,n-2}\sqrt{MS_{Res}\left[1+\frac1n+\frac{(x_0-\bar x)^2}{S_{xx}}\right]}
+\begin{aligned}
+\text{PI}&=\hat y_0\pm t_{\alpha/2,n-2}\,SE(y_0-\hat y_0)\\
+SE(y_0-\hat y_0)&=\sqrt{MS_{Res}\left[1+\frac1n+\frac{(x_0-\bar x)^2}{S_{xx}}\right]}
+\end{aligned}
 $$
 
 ### Quick revision {.unnumbered}
@@ -873,7 +892,7 @@ $$
 ### Answers to fill in the blanks {.unnumbered}
 
 ::: {.answer-key}
-`1.` $S_{xy}/S_{xx}$ `2.` $(\bar x,\bar y)$ `3.` Zero `4.` $\sigma^2/S_{xx}$ `5.` $n-2$ `6.` $t$ `7.` Wider `8.` $\bar x$ `9.` $r_{xy}$ `10.` $\sum x_iy_i/\sum x_i^2$
+`1.` $S_{xy}/S_{xx}$ `2.` $(\bar x,\bar y)$ `3.` Zero `4.` $\sigma^2/S_{xx}$ `5.` $n-2$ `6.` $t$ `7.` Wider `8.` $\bar x$ `9.` $r$ (the correlation coefficient) `10.` $\sum x_iy_i/\sum x_i^2$
 :::
 
 ### Solutions to numerical and conceptual questions {.unnumbered}
@@ -892,7 +911,7 @@ $$
 
 7.  $b_{yx}=0.8(5/2)=2.0$, $b_{xy}=0.8(2/5)=0.32$.
 
-8.  $F=t^2=17.64$ with (1, 10) df.
+8.  $F=t^2=4.2^2=17.64$, compared with $F_{0.05}(1,10)$.
 
 9.  Two parameters ($\beta_0,\beta_1$) are estimated, imposing two linear constraints ($\sum e_i=0$, $\sum x_ie_i=0$) on the residuals.
 
